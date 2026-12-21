@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#f5f8fc">
 <title>Standard Preparation | Metrilite</title>
 <link rel="stylesheet" href="metrilite.css"></head><body class="calc"><header class="nav"><div class="wrap navin">
-<a class="brand" href="index.html#"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
-<nav class="links"><a href="index.html#">Home</a><a href="index.html#tools">Tools</a><a href="index.html#sectors">Sectors</a><a href="standards.html">Standard prep</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav>
-<div class="navtools"><a href="index.html#tools">All tools</a><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button></div>
+<a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav>
+<div class="navtools"><a class="smalltools" href="tools.html">Tools</a><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button></div>
 </div></header><script src="theme.js"></script><main><h1>Standard <span class="gradient">preparation</span></h1>
 <p>Plan a single-analyte calibration series from a weighed reference material. Values below start as an example.</p>
 <section class="card"><h2>01 &nbsp; Stock solution</h2>
@@ -20,7 +20,7 @@
 <p id="error" role="alert" hidden></p>
 <div id="output"><p id="info" aria-live="polite"></p>
 <div style="overflow:auto"><table><thead><tr><th>From (mg/L)</th><th>Target (mg/L)</th><th>Transfer (mL)</th><th>Make up to (mL)</th><th>Retain (mL)</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button><a id="link">Use source in dilution calculator →</a></div></div>
+<div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button><a id="calibrate">Use levels in calibration →</a><a id="link">Use source in dilution calculator →</a></div></div>
 <details><summary>Formulas and assumptions</summary><p>Stock (mg/L) = mass (mg) × purity (%) ÷ 100 × 1000 ÷ final volume (mL). Purity must represent the analyte mass fraction as weighed. No further moisture, salt or potency correction is applied.</p>
 <p>Transfer volume = target concentration × final volume ÷ source concentration. Bring each solution to its final volume. Serial plans work backwards, adding the transfer needed for the next level to the amount retained. Prepare in the order shown. No allowance for losses or dead volume. Check that your equipment can measure every specified volume. Prepare blanks separately.</p></details>
 <details class="refs"><summary>References</summary><p><a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax Chemistry 2e, §3.3 — Dilution</a><br><a href="https://www.bipm.org/en/publications/si-brochure">BIPM — SI Brochure</a></p></details>
@@ -43,6 +43,7 @@ function update(){
  $("stockSummary").innerHTML="<strong>"+fmt(stock)+" mg/L</strong> &nbsp; stock"+(useMid?"<br>Transfer "+fmt(intermediate)+" mL of stock and make up to "+fmt(inputs.midVol)+" mL for the intermediate.":"");
  $("info").textContent="Source required: "+fmt(needed)+" mL at "+fmt(source)+" mg/L. "+(inputs.serial?"Start at the highest level. Each following row uses the preceding solution.":"Prepare each level from the same source.");
  $("rows").innerHTML=rows.map(r=>"<tr>"+Object.values(r).map(v=>"<td>"+fmt(v)+"</td>").join("")+"</tr>").join("");
+ $("calibrate").href="calibration.html#"+new URLSearchParams({levels:inputs.levels.join(",")});
  $("link").href="dilution.html#"+new URLSearchParams({stock:source,unit:"mg/L"});
  report={schema:"metrilite.standards.v1",units:{mass:"mg",purity:"%",concentration:"mg/L",volume:"mL"},inputs,result};
  $("stockSummary").hidden=$("output").hidden=false;

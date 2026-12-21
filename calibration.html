@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>Calibration Curve | Metrilite</title>
+<link rel="stylesheet" href="metrilite.css"></head><body class="calc"><header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav>
+<div class="navtools"><a class="smalltools" href="tools.html">Tools</a><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button></div>
+</div></header><script src="theme.js"></script><main><h1>Calibration <span class="gradient">curve</span></h1>
+<p>Fit a straight line, inspect residuals and compare measured responses with nominal concentrations.</p>
+<section class="card"><div class="card-body"><div>
+<label for="pairs">Concentration (x) and response (y)</label>
+<textarea spellcheck="false" rows="7" id="pairs">1    105
+2    202
+5    508
+10   994
+20   2012</textarea>
+<p id="hint">Example data. Paste two columns, one pair per line. Use a decimal point and a tab, space or comma between values.</p>
+<div class="group"><label>Concentration unit<select id="unit"></select></label><label>Weighting<select id="weight"><option value="0">Unweighted</option><option value="1">1 / x</option><option value="2">1 / x²</option></select></label></div>
+<button id="example">Example</button> <button id="clear">Clear</button>
+</div><div class="outputs" aria-live="polite" id="fit"></div></div>
+<div id="analysis">
+<div class="controls"><button id="curve" aria-pressed="true">Calibration</button><button id="resid" aria-pressed="false">Residuals</button><button id="save">Save chart · SVG</button></div>
+<div class="plotwrap"><svg id="graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img"></svg></div>
+<h2>Back-calculated standards</h2><p id="caption"></p>
+<div class="plotwrap"><table><thead><tr><th>Nominal x</th><th>Response</th><th>Fitted y</th><th>Residual</th><th>Calculated x</th><th>Bias (%)</th></tr></thead><tbody id="bodyRows"></tbody></table></div>
+<div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button></div></div>
+<details><summary>Model, formulas and limitations</summary><p>Fit y = mx + b by minimizing Σw(y − mx − b)². The intercept is estimated. Each row counts separately, including repeats. Use at least three pairs and two distinct x values. Choosing units labels the inputs without converting them.</p>
+<p>With weighted means x̄ and ȳ, m = Σw(x − x̄)(y − ȳ) / Σw(x − x̄)² and b = ȳ − mx̄. R² = 1 − Σw(y − ŷ)² / Σw(y − ȳ)². Weights are scaled to a maximum of one. Choose weighting based on measurement variance and your method. R² alone does not demonstrate suitability.</p>
+<p>Residual = y − ŷ. Calculated x = (y − b) / m. Bias = 100 × (calculated x − nominal x) / nominal x, undefined at zero. The table assesses the standards used for fitting. No acceptance criteria or exclusions are applied.</p></details>
+<details class="refs"><summary>References</summary><p>NIST/SEMATECH e-Handbook · <a href="https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm">Least squares</a> · <a href="https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd432.htm">Weighted least squares</a></p></details></section></main>
+<div class="warning">Review residuals and independent quality controls before using a calibration.</div>
+<footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer><script src="metrilite-core.js"></script><script src="regression.js"></script><script src="calibration.js"></script></body></html>

@@ -24,3 +24,33 @@ body.calc .nav,body.calc .footer{line-height:1.5}
 @media(max-width:1050px){.nav .links{display:none}}
 @media(max-width:460px){.nav .navtools{gap:7px}.nav .wrap{padding:0 12px}.nav .brand{gap:6px;font-size:20px}.nav .brand small{font-size:9px}.nav .logo{transform:scale(.8)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+#graph{display:block;width:100%;min-width:640px;margin:18px 0}.calc .controls button[aria-pressed="true"]{color:var(--accent);border-color:var(--blue);background:var(--tint)}#pairs{font-variant-numeric:tabular-nums;tab-size:10}#fit h3{overflow-wrap:anywhere}
+/* Homepage and tools directory */
+.navtools .smalltools{display:none}
+.navin .links{margin-left:auto}
+.hub,.helpbox,.aboutline{scroll-margin-top:96px;padding-bottom:48px}
+.hub h2,.helpbox h2,.aboutline h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.045em;margin:0 0 16px}
+.tasks,.sectorLinks,.toolcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tasks .arrow{float:right}.tasks .tile p,.toolcards .home-card p{font-size:14px}
+.sectorLinks{gap:0 28px}
+.sectorLinks a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-size:15px;font-weight:550}
+.sectorLinks span,.helpbox a,.sectorLinks a:hover{color:var(--blue)}
+.dark .sectorLinks span,.dark .helpbox a,.dark .arrow,.dark .sectorLinks a:hover{color:#93beff}
+.helpbox details{border-top:1px solid var(--line);padding:16px 0}
+.helpbox summary{cursor:pointer;font-size:15px;font-weight:550}
+.helpbox p,.aboutline p,.directory #count{color:var(--muted);font-size:15px;margin:10px 0 0;max-width:72ch}
+.directory{padding:48px 0 24px;min-height:80vh}
+.directory h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;line-height:1.12;margin:0 0 30px}
+.filters{display:grid;grid-template-columns:1.5fr 1fr auto;gap:14px;align-items:end}
+.filters label{font-size:13px;color:var(--muted);font-weight:600;min-width:0}
+.filters input,.filters select{display:block;margin-top:6px;width:100%;background:white;color:var(--text);border:1px solid var(--line);font:400 16px system-ui;padding:10px 14px;border-radius:14px;height:48px}
+.dark .filters input,.dark .filters select{background:#172440;color-scheme:dark}
+.directory #count{margin:14px 0 36px}
+.toolcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.directory [hidden]{display:none!important}
+.collection:target h2{color:#246bff}.dark .collection:target h2{color:#98c1ff}
+.collection:target .home-card{border-color:#729aff}
+@media(max-width:1050px){.navtools .smalltools{display:inline;font-size:14px}.sectorLinks{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.tasks,.toolcards,.filters{grid-template-columns:1fr}.filters button{justify-self:start}.tasks .tile{min-height:0;padding:18px}.tasks .ico{float:left;margin:0 14px 10px 0}.toolcards .home-card{padding:16px}.hub,.helpbox,.aboutline{padding-bottom:34px}.directory{padding-top:30px}}
+@media(max-width:560px){.sectorLinks{grid-template-columns:1fr}.hero .visual{display:none}.hero .actions{margin-bottom:0}.hero .btn{padding:12px 14px}}
