@@ -14,8 +14,3 @@ function summarize(values){
  if(![mean,variance,range,rsd??0].every(Number.isFinite)||(range>0&&variance===0))throw Error("Rescale readings to a more suitable unit.");
  return {n,mean,median,sd,rsd,variance,min,max,range,se:sd/Math.sqrt(n)};
 }
-function readSeries(text){
- const tokens=text.trim().split(/[\s,;]+/);
- if(!tokens.every(t=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t)))throw Error("Use numeric readings only, with a decimal point and no units.");
- return tokens.map(Number);
-}

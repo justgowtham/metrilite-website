@@ -16,7 +16,7 @@
 <div class="outputs" id="stockSummary"></div></section>
 <section class="card"><h2>02 &nbsp; Calibration series</h2>
 <div class="group"><label>Preparation method<select id="mode"><option value="independent">Independent levels</option><option value="serial">Serial dilution</option></select></label><label>Retain per level (mL)<input id="vol" type="number" step="any" min="0" value="10"></label></div>
-<label>Target concentrations (mg/L), separated by commas<input style="margin:6px 0 16px" id="levels" value="1, 2, 5, 10, 20"></label>
+<label for="levels">Target concentrations (mg/L)</label><textarea id="levels" rows="3">1, 2, 5, 10, 20</textarea><div class="pastebar" id="pasteOptions"><p>Paste from Excel or Word. Rows and columns form one series. Empty cells are skipped. A pasted block replaces the current readings. Omit thousands separators.</p><div><select aria-label="Decimal format"><option value="dot">Decimal point · 1.25</option><option value="comma">Decimal comma · 1,25</option></select><label><input type="checkbox"> Skip first row</label><button type="button">Clear data</button></div><small>Separate readings with tabs, spaces, new lines or semicolons. In point mode commas also separate values.</small><output aria-live="polite"></output></div>
 <p id="error" role="alert" hidden></p>
 <div id="output"><p id="info" aria-live="polite"></p>
 <div style="overflow:auto"><table><thead><tr><th>From (mg/L)</th><th>Target (mg/L)</th><th>Transfer (mL)</th><th>Make up to (mL)</th><th>Retain (mL)</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -25,9 +25,9 @@
 <p>Transfer volume = target concentration × final volume ÷ source concentration. Bring each solution to its final volume. Serial plans work backwards, adding the transfer needed for the next level to the amount retained. Prepare in the order shown. No allowance for losses or dead volume. Check that your equipment can measure every specified volume. Prepare blanks separately.</p></details>
 <details class="refs"><summary>References</summary><p><a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax Chemistry 2e, §3.3 — Dilution</a><br><a href="https://www.bipm.org/en/publications/si-brochure">BIPM — SI Brochure</a></p></details>
 </section></main><div class="warning">Planning aid only. Confirm the certificate basis and your method requirements before use.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
-<script src="metrilite-core.js"></script><script src="standards.js"></script><script>
+<script src="metrilite-core.js"></script><script src="readings.js"></script><script src="standards.js"></script><script>
 const $=id=>document.getElementById(id);
-let report;
+const readValues=setupReadings("levels");let report;
 function update(){
  const useMid=$("source").value==="mid";
  for(const id of ["mid","midVol"])$(id).parentElement.hidden=!useMid;
@@ -37,7 +37,7 @@ function update(){
  const inputs={};
  for(const id of ["mass","purity","stockVol","mid","midVol","vol"])inputs[id]=!useMid&&id.startsWith("mid")?null:$(id).valueAsNumber;
  inputs.serial=$("mode").value==="serial";
- inputs.levels=$("levels").value.split(",").map(Number);
+ inputs.levels=readValues();
  const result=planStandards(inputs);
  const {stock,intermediate,source,needed,rows}=result;
  $("stockSummary").innerHTML="<strong>"+fmt(stock)+" mg/L</strong> &nbsp; stock"+(useMid?"<br>Transfer "+fmt(intermediate)+" mL of stock and make up to "+fmt(inputs.midVol)+" mL for the intermediate.":"");

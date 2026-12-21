@@ -2,20 +2,17 @@ const $=id=>document.getElementById(id);
 let residual=false,report;
 for(const u of [...massVolume.map(x=>x[0]),"mg/kg","µg/kg","ng/kg","µmol/L","mmol/L","mol/L","%","ppm","ppb","unitless"])$("unit").add(new Option(u,u));
 $("unit").value="mg/L";
+let importedLevels=null;
 const incoming=new URLSearchParams(location.hash.slice(1)).get("levels");
 if(incoming!==null){
  const levels=incoming.split(",").map(Number);
  $("pairs").value=levels.length<=100&&levels.every(x=>x>0&&Number.isFinite(x))?levels.map(x=>x+"\t").join("\n"):"";
- $("hint").textContent="Imported levels in mg/L. Enter a measured response beside each level, or paste both columns.";
+ if($("pairs").value){
+ importedLevels=levels;
+ $("hint").textContent="Imported levels in mg/L. Paste one response column in the same order, or replace both columns.";
 }
-function parsePairs(text){
- if(!text.trim())throw Error("Enter your concentration and response pairs.");
- return text.trim().split(/\r?\n/).map((line,i)=>{
- const pair=line.trim().split(/\s*,\s*|\s+/);
- if(pair.length!==2||!pair.every(t=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(t)))throw Error("Line "+(i+1)+" needs two numbers. Use a decimal point.");
- return pair.map(Number);
- });
 }
+const readValues=setupReadings("pairs",true,()=>importedLevels);
 function plot(){
  const {low,high,rows,unit,weight}=report;
  const ys=rows.flatMap(r=>residual?[0,r.residual]:[r.y,r.fitted]);
@@ -43,18 +40,18 @@ function update(){
  $("analysis").hidden=true;report=null;
  try{
  const power=Number($("weight").value),weight=["Unweighted","1/x","1/x²"][power],unit=$("unit").value;
- const fit=fitLine(parsePairs($("pairs").value),power);
+ const fit=fitLine(readValues(),power);
  report={schema:"metrilite.calibration.v1",unit,weight,...fit};
  const {slope,intercept,r2,rows}=fit;
  $("fit").innerHTML='<div class="result-label">'+weight+' · '+rows.length+' readings</div><div class="result-value">R² '+fmt(r2)+'</div><h3>y = '+fmt(slope)+'x '+(intercept<0?'−':'+')+' '+fmt(Math.abs(intercept))+'</h3><p>Slope · '+fmt(slope)+'<br>Intercept · '+fmt(intercept)+'</p>';
  $("caption").textContent="Concentrations in "+unit+". Residuals in response units. A dash indicates undefined bias.";
  $("bodyRows").innerHTML=rows.map(r=>"<tr>"+[r.x,r.y,r.fitted,r.residual,r.back,r.biasPercent].map(v=>"<td>"+(v===null?"—":fmt(v))+"</td>").join("")+"</tr>").join("");
- plot();$("analysis").hidden=false;
+ $("limitsLink").href="limits.html#"+new URLSearchParams({slope,unit});$("limitsLink").hidden=slope<=0;plot();$("analysis").hidden=false;
  }catch(e){$("fit").textContent=e.message}
 }
 $("pairs").oninput=$("weight").onchange=$("unit").onchange=update;
-$("clear").onclick=()=>{$("pairs").value="";$("hint").textContent="Paste two columns, one pair per line." ;update();$("pairs").focus()};
-$("example").onclick=()=>{$("pairs").value=$("pairs").defaultValue;$("unit").value="mg/L";$("weight").value="0";$("hint").textContent="Example data. Replace both columns with your readings.";update()};
+
+$("example").onclick=()=>{importedLevels=null;resetFormat();$("pairs").value=$("pairs").defaultValue;$("unit").value="mg/L";$("weight").value="0";$("hint").textContent="Example data. Replace both columns with your readings.";update()};
 for(const id of ["curve","resid"])$(id).onclick=()=>{
  residual=id==="resid";$("curve").setAttribute("aria-pressed",String(!residual));$("resid").setAttribute("aria-pressed",String(residual));plot()
 };

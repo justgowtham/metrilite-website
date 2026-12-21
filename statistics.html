@@ -18,8 +18,8 @@
 10.01
 9.99
 10.00</textarea>
-<p>Paste a column or separate values with spaces, commas or semicolons. Use a decimal point. Commas always separate readings.</p>
-<button id="example">Load example</button> <button id="clear">Clear</button>
+<div class="pastebar" id="pasteOptions"><p>Paste from Excel or Word. Rows and columns form one series. Empty cells are skipped. A pasted block replaces the current readings. Omit thousands separators.</p><div><select aria-label="Decimal format"><option value="dot">Decimal point · 1.25</option><option value="comma">Decimal comma · 1,25</option></select><label><input type="checkbox"> Skip first row</label><button type="button">Clear data</button></div><small>Separate readings with tabs, spaces, new lines or semicolons. In point mode commas also separate values.</small><output aria-live="polite"></output></div>
+<button id="example">Load example</button>
 </div><div class="outputs" aria-live="polite" id="summary"></div></div>
 <div id="results"><div class="group" id="metrics"></div>
 <h2>Readings in input order</h2><p>The dashed line marks the mean. The vertical scale fits your readings.</p>
@@ -29,10 +29,10 @@
 <p>RSD = 100 × s / |mean|. It is undefined at zero and unstable near zero. Interpret only for measurements with a meaningful zero. Variance uses squared units. No readings are excluded. Display values are rounded to eight significant digits.</p></details>
 <details class="refs"><summary>Statistical references</summary><p><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">NIST/SEMATECH — Measures of Location</a><br><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">NIST/SEMATECH — Measures of Scale</a></p></details>
 </section></main><div class="warning">Check the measurement units and sampling design before interpreting results.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
-<script src="metrilite-core.js"></script><script src="statistics.js"></script><script>
+<script src="metrilite-core.js"></script><script src="readings.js"></script><script src="statistics.js"></script><script>
 const $=id=>document.getElementById(id);
 const names={n:"Readings",mean:"Mean",median:"Median",sd:"Sample SD",rsd:"RSD (%)",variance:"Sample variance",min:"Minimum",max:"Maximum",range:"Range",se:"Standard error"};
-let record;
+const readValues=setupReadings("series");let record;
 function chart(v,r){
  const x=i=>145+490*i/(r.n-1),y=a=>r.range?184-150*((a-r.min)/r.range):109;
  const points=v.map((a,i)=>x(i)+","+y(a)).join(" ");
@@ -41,7 +41,7 @@ function chart(v,r){
 }
 function update(){
  try{
- const readings=readSeries($("series").value),r=summarize(readings);
+ const readings=readValues(),r=summarize(readings);
  record={schema:"metrilite.statistics.v1",readings,summary:r};
  $("summary").innerHTML='<div class="result-label">Mean</div><div class="result-value">'+fmt(r.mean)+'</div>'+r.n+' readings · Sample SD '+fmt(r.sd)+'<p>RSD '+(r.rsd===null?'undefined at zero mean':fmt(r.rsd)+'%')+'</p>';
  $("metrics").innerHTML=["median","variance","se","min","max","range"].map(k=>'<div><small>'+names[k]+'</small><h3>'+fmt(r[k])+'</h3></div>').join("");
@@ -49,8 +49,8 @@ function update(){
  }catch(e){record=null;$("summary").textContent=e.message;$("results").hidden=true}
 }
 $("series").oninput=update;
-$("clear").onclick=()=>{$("series").value="";update();$("series").focus()};
-$("example").onclick=()=>{$("series").value=$("series").defaultValue;update()};
+
+$("example").onclick=()=>{resetFormat();$("series").value=$("series").defaultValue;update()};
 for(const type of ["csv","json","svg"])$(type).onclick=()=>{
  if(!record)return;
  const csv=["observation,value,statistic,result",...Array.from({length:Math.max(10,record.readings.length)},(_,i)=>{

@@ -54,3 +54,11 @@ body.calc .nav,body.calc .footer{line-height:1.5}
 @media(max-width:1050px){.navtools .smalltools{display:inline;font-size:14px}.sectorLinks{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.tasks,.toolcards,.filters{grid-template-columns:1fr}.filters button{justify-self:start}.tasks .tile{min-height:0;padding:18px}.tasks .ico{float:left;margin:0 14px 10px 0}.toolcards .home-card{padding:16px}.hub,.helpbox,.aboutline{padding-bottom:34px}.directory{padding-top:30px}}
 @media(max-width:560px){.sectorLinks{grid-template-columns:1fr}.hero .visual{display:none}.hero .actions{margin-bottom:0}.hero .btn{padding:12px 14px}}
+.calc .pastebar{margin:8px 0 20px}.calc .pastebar p{font-size:13px;margin:6px 0 12px}
+.calc .pastebar>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.calc .pastebar select,.calc .pastebar button{width:auto;height:auto;padding:9px;font-size:13px}
+.calc .pastebar label{display:flex;align-items:center;gap:6px;margin:0}
+.calc .pastebar input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+.calc .pastebar small,.calc .pastebar output{display:block;margin:10px 0;overflow-wrap:anywhere}
+.calc .pastebar output{color:var(--accent);font-size:13px;font-weight:600}
+.calc #origin{display:block;margin:6px 0 12px}
