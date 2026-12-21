@@ -22,37 +22,52 @@ function draw(r){
  svg.append(node);return node
  }
  const n=r.points.length,lo=Math.min(r.lower,...r.points.map(p=>p.value)),hi=Math.max(r.upper,...r.points.map(p=>p.value));
- const x=i=>n===1?477:156+632*(i-1)/(n-1),y=v=>276-220*((v-lo)/(hi-lo));
- const label=(x,y,t)=>shape("text",{x,y,"font-size":14,"font-family":"system-ui",fill:"#334264"},t);
- shape("rect",{width:820,height:340,rx:18,fill:"#f5f8ff"});
- label(20,28,"Metrilite · Individuals chart "+r.unit);label(446,324,"Run");
- let last=43;
- for(const [t,v] of [["UCL",r.upper],["Mean",r.center],["LCL",r.lower]]){
- shape("line",{x1:155,x2:790,y1:y(v),y2:y(v),stroke:t==="Mean"?"#7652df":"#9c6b34","stroke-dasharray":t==="Mean"?"none":"6 5","stroke-width":1.6});
- last=Math.max(last+18,y(v)+4);label(9,last,t+" "+Number(v.toPrecision(5)));
- }
+ const x=i=>n===1?580:224+710*(i-1)/(n-1),y=v=>422-284*((v-lo)/(hi-lo));
+ const label=(x,y,t,size=15,color="#334264",anchor="start")=>shape("text",{x,y,"font-size":size,"font-family":"system-ui","text-anchor":anchor,fill:color},t);
+ shape("rect",{width:1000,height:530,rx:18,fill:"#f5f8ff"});
+ label(24,30,"METRILITE    /    INDIVIDUALS CHART",14,"#365db7");
+ label(974,30,r.rules==="weco"?"3 SD + WECO":"3 SD",14,"#365db7","end");
+ label(24,60,"Test · "+(r.test||"Unspecified"),20);
+ label(24,86,"Method · "+(r.method||"Unspecified"),16);
+ label(24,110,"Unit · "+(r.unit||"—")+"     /     SD · "+fmt(r.sd)+"     /     "+n+" runs",14);
+ const limits=[["UCL",r.upper],["UWL",r.uwl],["Mean",r.center],["LWL",r.lwl],["LCL",r.lower]];
+ let last=86;
+ limits.forEach(([t,v],i)=>{
+ const color=i===2?"#6753cb":i===0||i===4?"#bf4254":"#b57710";
+ const pos=Math.min(434-(4-i)*32,Math.max(last+32,y(v)));last=pos;
+ shape("line",{x1:207,x2:965,y1:y(v),y2:y(v),stroke:color,"stroke-dasharray":i===2?"none":i%2?"3 5":"9 5","stroke-width":1.6});
+ shape("line",{x1:184,x2:207,y1:pos,y2:y(v),stroke:color});
+ label(18,pos+5,t,15,color);label(69,pos+5,fmt(v),13);
+ });
  shape("polyline",{points:r.points.map(p=>x(p.run)+","+y(p.value)).join(" "),fill:"none",stroke:"#2566ed","stroke-width":1.7});
+ const stride=Math.max(1,Math.ceil((n-1)/6));
  for(const p of r.points){
  const a=x(p.run),b=y(p.value);
- const marker=p.flag==="Inside"?shape("circle",{cx:a,cy:b,r:n>120?1.7:4,fill:"#246bff"}):shape("path",{d:"M"+a+" "+(b-7)+"l7 7 -7 7 -7 -7z",fill:"#c6520a",stroke:"white"});
- const title=document.createElementNS(svg.namespaceURI,"title");title.textContent="Run "+p.run+" · "+p.value+" · "+p.flag;marker.append(title);
- if((p.run-1)%Math.max(1,Math.ceil(n/10))===0)label(a-5,301,p.run);
+ const marker=p.flag==="Inside"?shape("circle",{cx:a,cy:b,r:p.warning?5:n>120?2:4,fill:p.warning?"#ce8709":"#246bff"}):shape("path",{d:"M"+a+" "+(b-7)+"l7 7 -7 7 -7 -7z",fill:"#c63750",stroke:"white"});
+ const title=document.createElementNS(svg.namespaceURI,"title");title.textContent=[p.date,"Run "+p.run,p.value+" "+r.unit,p.status].filter(Boolean).join(" · ");marker.append(title);
+ if(n<=12&&String(Number(p.value.toPrecision(5))).length<=8)label(a,b-13,Number(p.value.toPrecision(5)),12,"#214a95","middle");
+ if(p.run===n||((p.run-1)%stride===0&&n-p.run>=stride))label(a,463,p.date||"Run "+p.run,13,"#334264","middle");
  }
+ label(24,497,"Amber · warning only (±2 SD)       Red diamond · investigate       Control limits · ±3 SD",15);
+ label(24,518,"Equal spacing by run order. Dates identify readings. Apply your approved release procedure.",13);
 }
 function update(){
  const panel=$("summary");report=null;$("qcResults").hidden=true;
  try{
- const r=qcStudy(historyMode?parse("baseline"):null,parse("monitoring"),$("qcMean").valueAsNumber,$("qcSD").valueAsNumber,$("rules").value);
- r.unit=$("unit").value.trim();
+ const dated=datedRuns($("monitoring").value,$("skip").checked,$("decimal").value==="comma");
+ const r=qcStudy(historyMode?parse("baseline"):null,dated?.values??parse("monitoring"),$("qcMean").valueAsNumber,$("qcSD").valueAsNumber,$("rules").value);
+ annotateQC(r,dated?.dates,$("testType").value.trim(),$("testMethod").value.trim(),$("unit").value.trim());
+ $("readingHeader").textContent="Reading"+(r.unit?" · "+r.unit:"");
  panel.replaceChildren();
  const row=(text,cls="")=>{const a=document.createElement("div");a.textContent=text;a.className=cls;panel.append(a)};
  row("Runs to investigate","result-label");row(r.signals+" of "+r.points.length,"result-value");
- for(const [label,value] of [["Upper limit",r.upper],["Center",r.center],["Lower limit",r.lower],["SD",r.sd]])row(label+" · "+fmt(value)+" "+r.unit);
+ for(const [label,value] of [["UCL",r.upper],["UWL",r.uwl],["Mean",r.center],["LWL",r.lwl],["LCL",r.lower],["SD",r.sd]])row(label+" · "+fmt(value)+" "+r.unit);
+ row("Warnings only · "+r.warnings);
  if(historyMode)row(r.base.length+" historical readings · Mean MR "+fmt(r.mr));
  row(r.signals?"Review flagged runs and investigate possible causes.":"No signals under the selected rules.");
  for(const p of r.points.filter(p=>p.flag!=="Inside").slice(0,4))row("Run "+p.run+" · "+p.flag);
  if(r.signals>4)row("See individual runs for the full list.");
- $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+fmt(p.value)+"</td><td>"+fmt(p.z)+"</td><td>"+p.flag+"</td></tr>").join("");
+ $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+(p.date||"—")+"</td><td>"+p.value+"</td><td>"+fmt(p.z)+"</td><td>"+p.status+"</td></tr>").join("");
  draw(r);report=r;$("qcResults").hidden=false;
  }catch(e){panel.textContent=e.message}
 }
@@ -63,12 +78,13 @@ function mode(b){
 }
 $("past").onclick=()=>mode(true);$("fixed").onclick=()=>mode(false);
 function reset(){
- for(const key of ["baseline","monitoring","qcMean","qcSD","unit"])$(key).value="";
+ for(const key of ["baseline","monitoring","qcMean","qcSD","unit","testType","testMethod"])$(key).value="";
  $("skip").checked=false;$("decimal").value="dot";$("importNote").textContent="Use historical readings in time order.";
 }
 $("example").onclick=()=>{
  reset();$("baseline").value="10.1 9.9 10.05 10 10.1 10.2 9.8 9.95 10 10.05 10.15 10.1 9.9 10 10.05 10.1 9.95 10.05 9.9 10.15";
- $("monitoring").value="10.05 10.15 9.95 10.02 10.1 10.6 10.04 10 9.95 10.1";$("unit").value="mg/L";$("qcMean").value=10;$("qcSD").value=0.12;update()
+ $("testType").value="Nitrate in water · example";$("testMethod").value="Ion chromatography · demo SOP 01";
+ $("monitoring").value=[10.05,10.15,9.95,10.02,10.29,10.6,10.04,10,9.95,10.1].map((v,i)=>"2026-12-"+String(i+1).padStart(2,"0")+"\t"+v).join("\n");$("unit").value="mg/L";$("qcMean").value=10;$("qcSD").value=0.12;update()
 };
 $("clear").onclick=()=>{reset();update()};
 for(const id of ["baseline","monitoring"])$(id).onpaste=e=>{const t=e.clipboardData?.getData("text/plain");if(t){e.preventDefault();$(id).value=t;update()}};
@@ -85,7 +101,7 @@ $("qcFile").onchange=async()=>{
 };
 for(const type of ["csv","json","svg"])$(type).onclick=()=>{
  if(!report)return;
- const r=report,csv=["series,run,value,center,SD,LCL,UCL,z,status,rules,unit",...(r.base||[]).map((v,i)=>["baseline",i+1,v].join(",")),...r.points.map(p=>["new",p.run,p.value,r.center,r.sd,r.lower,r.upper,p.z,p.flag,r.rules,'"'+(/^[=+@-]/.test(r.unit)?"'":"")+r.unit.replaceAll('"','""')+'"'].join(","))].join("\n");
+ const r=report,csv=qcCsv(r);
  const data=type==="csv"?csv:type==="json"?JSON.stringify(r,null,2):$("plot").outerHTML;
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",json:"application/json",svg:"image/svg+xml"}[type]}));a.download="metrilite-qc."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
