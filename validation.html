@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>Recovery and Precision | Metrilite</title>
+<link rel="stylesheet" href="metrilite.css?v=51"></head><body class="calc"><header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav><div class="navtools"><button class="theme compactSearch" id="openSearch" aria-label="Search" aria-controls="searchArea" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button><div class="searchArea" id="searchArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input class="search" aria-controls="matches" aria-expanded="false" id="search" type="search" aria-label="Search tools and sectors" placeholder="Search tools or sectors…" autocomplete="off"><div class="matches" id="matches" hidden></div></div><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button><button id="menu" aria-controls="mobile" aria-label="Navigation" aria-expanded="false" class="theme menuButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="mobileMenu" id="mobile" hidden><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav></div></div></header><script src="theme.js"></script><script src="navigation.js?v=51"></script><main><a class="eyebrow" href="tools.html#validation"><span class="dot"></span>Method validation &amp; uncertainty</a><h1>Recovery &amp; <span class="gradient">precision</span></h1>
+<p>Evaluate one material and concentration level at a time. Use the same units and measurement basis for all entries.</p>
+<section class="card">
+<div class="card-body"><div>
+<label for="mode">Study design</label>
+<select id="mode"><option value="spike">Spike recovery</option><option value="crm">Certified reference material</option><option value="repeat">Repeatability</option><option value="ip">Intermediate precision</option></select>
+<p id="guide"></p>
+<label for="data">Measured results</label>
+<textarea id="data" spellcheck="false" rows="6" placeholder="Paste Excel or Word data here"></textarea>
+<div id="pasteOptions" class="pastebar"><div>
+<select aria-label="Decimal format" id="decimal"><option value="dot">Decimal point · 1.25</option><option value="comma">Decimal comma · 1,25</option></select>
+<label><input id="skip" type="checkbox"> Skip first row</label></div>
+<small>Paste numbers only. Use tabs or spaces between columns and a new line for each row. In point mode, commas also separate numbers. Omit thousands separators. Pasting replaces the table.</small>
+<output id="preview"></output></div>
+<button id="example">Load example</button> <button id="clear">Clear</button>
+<div class="group"><label id="refbox"><span id="refLabel"></span><input type="number" step="any" id="ref"></label>
+<label>Unit<input id="unit" maxlength="24" placeholder="e.g. mg/kg"></label></div>
+<details><summary>Acceptance limits · optional</summary><p id="criteria"></p><div class="group"><label id="lowbox">Minimum (%)<input type="number" step="any" id="lower"></label><label>Maximum (%)<input type="number" step="any" id="upper"></label></div></details>
+</div><div class="outputs" aria-live="polite" id="report"></div></div>
+<div id="visual" hidden>
+<div class="plotwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 235" id="plot" role="img"></svg></div>
+<div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button><button id="svg">Save chart · SVG</button></div></div>
+<details><summary>Formulas and study assumptions</summary>
+<p>For paired spikes, d = spiked − unspiked. Use the concentration added in the final sample, correcting all results to the same dilution basis first. For a certified material, d is the measured result. With reference concentration C, mean recovery = 100 × mean(d) / C, signed bias = mean(d) − C and relative bias = 100 × bias / C. Recovery SD is in percentage points. This comparison does not test significance or account for reference uncertainty.</p>
+<p>Repeatability uses the sample SD of independent full determinations under repeatability conditions, with divisor n − 1. RSD = 100 × SD / |mean|. Use RSD only on ratio scales with a meaningful, nonzero mean. It is unstable near zero.</p>
+<p>Intermediate precision uses a balanced one-way random-effects design. Each row is an independent run in the same laboratory, with r independent replicates under repeatability conditions. Vary relevant conditions between runs. Within-run variance W is the mean of run variances. Between-run variance B = max(0, sample variance of run means − W/r). Intermediate SD for a single result = √(W + B). No separate analyst or day effects are estimated.</p>
+<p>Minimum input checks only establish that a statistic can be computed. Set study size, conditions and limits in your protocol. No outliers are removed. Displayed values are rounded. Comparisons use unrounded values.</p></details>
+<details class="refs"><summary>International references</summary>
+<p><a href="https://www.eurachem.org/images/stories/Guides/pdf/MV_guide_2nd_ed_EN.pdf">Eurachem · The Fitness for Purpose of Analytical Methods, 2nd edition (2014)</a> · §§6.5–6.6 and Annex C. Bias, recovery and precision by analysis of variance.</p>
+<p><a href="https://database.ich.org/sites/default/files/ICH_Q2(R2)_Guideline_2023_1130.pdf">ICH Q2(R2) · Validation of Analytical Procedures (2023)</a> · §3.3. Pharmaceutical guidance on accuracy and precision studies. Confirm applicability to your sector.</p></details></section></main>
+<footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer><script src="readings.js"></script><script src="metrilite-core.js"></script><script src="statistics.js"></script><script src="validation.js"></script><script src="validation-ui.js"></script></body></html>
