@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>Dilution Calculator | Metrilite</title>
+<style>
+:root{--bg:#f5f8ff;--panel:rgba(255,255,255,.78);--text:#101a39;--muted:#5c6b8d;--line:rgba(91,126,205,.16);--blue:#246bff;--cyan:#39c8ff;--violet:#7958ff;--shadow:0 18px 55px rgba(54,91,171,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,#d9e9ff 0,transparent 33%),radial-gradient(ellipse at 5% 45%,#e9e5ff 0,transparent 30%),var(--bg);line-height:1.5}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:0 28px}.nav{position:sticky;top:0;z-index:20;background:rgba(246,249,255,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:25px;letter-spacing:-1px}.logo{width:40px;height:36px;display:flex;align-items:center;gap:3px}.logo i{display:block;width:11px;height:29px;border-radius:8px;background:linear-gradient(160deg,#55d7ff,#2458ff);transform:skew(-25deg)}.logo i:nth-child(2){height:35px;background:linear-gradient(160deg,#7b75ff,#218cff)}.logo i:nth-child(3){height:25px;background:linear-gradient(160deg,#42d4ff,#7055ff)}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.1px;color:var(--muted);margin-top:-5px}.gradient{background:linear-gradient(100deg,#2375ff,#5a50f5 65%,#b34cff);-webkit-background-clip:text;background-clip:text;color:transparent}body.dark{--bg:#080f23;--panel:rgba(19,30,57,.78);--text:#edf3ff;--muted:#a1b1d2;--line:rgba(133,164,235,.18);--shadow:0 18px 55px rgba(0,0,0,.25);background:radial-gradient(ellipse at 78% 12%,#152e58 0,transparent 33%),radial-gradient(ellipse at 5% 45%,#1c1745 0,transparent 30%),var(--bg)}
+body{min-height:100vh;font-size:14px;--surface:#fff;--tint:#eef4ff;--accent:#205ad7}
+body.dark{color-scheme:dark;--surface:#131f3b;--tint:#1b3059;--accent:#97bcff}
+.dark .nav{background:#091229ea}.dark .gradient{background-image:linear-gradient(100deg,#69baff,#b694ff)}
+nav,.history-head{display:flex;align-items:center;gap:22px;justify-content:space-between}
+nav a,p,footer,.notice,.result-sub,small,.history-item span+span{color:var(--muted)}
+button,select,summary{cursor:pointer}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px}
+button:hover,.tab.active,nav a:hover,summary:hover,.refs a{color:var(--accent);border-color:var(--blue)}
+:focus-visible{outline:3px solid #529bff;outline-offset:2px}
+#theme,#swapBtn{font-size:22px;width:42px;height:42px;padding:0;border-radius:50%}
+main,footer{max-width:1096px;margin:auto;padding:0 28px}
+h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;line-height:1.12;margin:42px 0 26px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tab{background:transparent;border-color:transparent;color:var(--muted);font-weight:550;border-radius:24px}
+.tab.active{background:var(--surface);box-shadow:0 4px 15px #3561c311;border-color:var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);min-width:0}
+.card-body,.side-stack{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+.side-stack{margin-top:20px;gap:20px}
+h2,h3{margin:0;letter-spacing:-.035em;font-size:21px}h3{font-size:18px}p{margin:6px 0 16px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px 10px;align-items:end}
+.full,.wide{grid-column:1/-1}label{display:block;color:var(--muted);font-size:13px;font-weight:550;margin-bottom:6px}
+input,select{width:100%;height:48px;min-width:0}#amount{font-size:23px;font-weight:600;height:54px}
+#swapBtn{margin-bottom:3px;color:var(--accent)}
+.result{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,var(--tint),#8967ff14),var(--surface);border-radius:18px;padding:26px;min-height:260px;display:flex;flex-direction:column;justify-content:center;padding-bottom:76px}
+.result svg{position:absolute;bottom:0;left:0;width:100%;height:94px;z-index:-1}
+.result-label{font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.result-value{font-size:clamp(29px,3vw,42px);letter-spacing:-.05em;line-height:1.15;font-weight:700;overflow-wrap:anywhere;margin:12px 0 6px}
+.notice{font-size:13px;margin-top:14px}.notice:not(.ok){color:#b44314}.dark .notice:not(.ok){color:#ffbe85}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}summary{font-weight:550}
+.quick,.prefix-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick button,.action{font-size:13px;color:var(--accent)}
+.prefix-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.prefix,.history-item{display:flex;justify-content:space-between;gap:6px;padding:10px;background:var(--tint);border-radius:10px}.prefix span{color:var(--accent)}
+.history-item{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-size:13px;overflow-wrap:anywhere}
+footer{font-size:12px;padding-block:28px 40px}
+[hidden]{display:none!important}
+@media(max-width:860px){.card-body,.side-stack{grid-template-columns:100%;gap:18px}.result{min-height:198px}.result svg{height:65px}.tabs{gap:4px}.tab{padding:8px 11px;font-size:13px}}
+@media(max-width:540px){.wrap,main,footer{padding-inline:16px}.navin{height:67px}.brand{font-size:21px;gap:7px}.brand small{font-size:9px}.logo{transform:scale(.82)}nav{gap:10px;font-size:13px}h1{margin:26px 0 18px}.card,.result{padding:18px;border-radius:18px}.result{padding-bottom:55px;min-height:185px}.fields{gap:10px 6px}select{padding-inline:6px}.quick button{padding:10px 3px;font-size:12px}.tab{padding:8px}.history-item{flex-wrap:wrap}}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr) auto}.fields>.field:not(.full){grid-column:1}#swapBtn{grid-row:2/4;grid-column:2;align-self:center;transform:rotate(90deg)}.brand small{letter-spacing:0}nav{gap:6px}}.refs{overflow-wrap:anywhere}</style></head><body><header class="nav"><div class="wrap navin">
+<a class="brand" href="https://www.metrilite.com/"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav><a href="index.html#tools">← All tools</a><button id="theme" aria-label="Toggle dark mode">☾</button></nav></div></header><main><h1>Dilution <span class="gradient">calculator</span></h1>
+<section class="card"><div class="card-body"><div><h2>Prepare a working standard</h2>
+<p>Use mass per volume for the same solute in both solutions.</p><label for="stock">Stock concentration</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:10px;margin-bottom:14px"><input type="number" min="0" step="any" id="stock" value="1000"><select aria-label="Stock concentration unit" id="stockUnit"></select></div><label for="target">Target concentration</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:10px;margin-bottom:14px"><input type="number" min="0" step="any" id="target" value="10"><select aria-label="Target concentration unit" id="targetUnit"></select></div><label for="volume">Final volume</label><div style="display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:10px;margin-bottom:14px"><input type="number" min="0" step="any" id="volume" value="100"><select aria-label="Final volume unit" id="volumeUnit"></select></div></div><section class="result" aria-live="polite"><div class="result-label">Stock volume</div><div class="result-value" id="answer"></div><div id="instructions"></div><svg viewBox="0 0 460 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#27baff"/><stop offset=".55" stop-color="#366cff"/><stop offset="1" stop-color="#a753ff"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-opacity=".38" stroke-width=".8"><path d="M-10 55 C120 3 155 155 290 62 S420 25 480 35"/><path d="M-10 57 C120 9 155 150 290 60 S420 30 480 39"/><path d="M-10 59 C120 15 155 145 290 58 S420 35 480 43"/><path d="M-10 61 C120 21 155 140 290 56 S420 40 480 47"/><path d="M-10 63 C120 27 155 135 290 54 S420 45 480 51"/><path d="M-10 65 C120 33 155 130 290 52 S420 50 480 55"/><path d="M-10 67 C120 39 155 125 290 50 S420 55 480 59"/><path d="M-10 69 C120 45 155 120 290 48 S420 60 480 63"/><path d="M-10 71 C120 51 155 115 290 46 S420 65 480 67"/><path d="M-10 73 C120 57 155 110 290 44 S420 70 480 71"/><path d="M-10 75 C120 63 155 105 290 42 S420 75 480 75"/><path d="M-10 77 C120 69 155 100 290 40 S420 80 480 79"/><path d="M-10 79 C120 75 155 95 290 38 S420 85 480 83"/><path d="M-10 81 C120 81 155 90 290 36 S420 90 480 87"/><path d="M-10 83 C120 87 155 85 290 34 S420 95 480 91"/><path d="M-10 85 C120 93 155 80 290 32 S420 100 480 95"/><path d="M-10 87 C120 99 155 75 290 30 S420 105 480 99"/><path d="M-10 89 C120 105 155 70 290 28 S420 110 480 103"/><path d="M-10 91 C120 111 155 65 290 26 S420 115 480 107"/></g></svg></section></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px"><button class="action" id="save">Export JSON</button><button class="action" id="csv">Export CSV</button><a style="color:var(--accent)" href="metrilite-unit-converter.html">Unit converter →</a></div>
+<details><summary>Formula and assumptions</summary><p>C₁V₁ = C₂V₂. Convert both concentrations to g/L, then calculate V₁ = V₂ × C₂ / C₁. The dilution factor is C₁ / C₂. This assumes the solute is conserved. Use the specified final volume, since liquid volumes may not be additive. Displayed values use up to eight significant digits.</p></details>
+<details class="refs"><summary>References</summary><p><a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax Chemistry 2e, §3.3 — Dilution</a><br><a href="https://www.bipm.org/en/publications/si-brochure">BIPM — SI Brochure</a></p></details></section></main>
+<footer>Example values are editable. Check your method and volumetric equipment before use.</footer>
+<script src="metrilite-core.js"></script><script>
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.hash.slice(1));
+for(const key of ["stock","target","volume"]){
+ const list=key==="volume"?units.volume.items.slice(0,4):massVolume;
+ for(const [unit] of list)$(key+"Unit").add(new Option(unit,unit));
+ $(key+"Unit").value=key==="volume"?"mL":"mg/L";
+}
+if(massVolume.some(u=>u[0]===params.get("unit"))&&Number(params.get("stock"))>0){
+ $("stock").value=params.get("stock");$("stockUnit").value=params.get("unit");
+ $("target").value="";$("targetUnit").value=params.get("unit");
+}
+let record;
+function update(){
+ try{
+ record=dilution(...["stock","target","volume"].flatMap(k=>[$(k).valueAsNumber,$(k+"Unit").value]));
+ const {aliquot,volume,volumeUnit,ratio}=record;
+ $("answer").textContent=fmt(aliquot)+" "+volumeUnit;
+ $("instructions").textContent=ratio===1?"Same concentration. No dilution required.":"Bring to a final volume of "+volume+" "+volumeUnit+" with diluent. Dilution factor ×"+fmt(ratio)+".";
+ }catch(e){record=null;$("answer").textContent="—";$("instructions").textContent=e.message}
+ $("save").disabled=$("csv").disabled=!record;
+}
+document.addEventListener("input",update);update();
+function exportData(type){
+ if(!record)return;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([type==="json"?JSON.stringify(record,null,2):Object.keys(record).join(",")+"\n"+Object.values(record).join(",")],{type:type==="json"?"application/json":"text/csv"}));
+ a.download="metrilite-dilution."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$("save").onclick=()=>exportData("json");$("csv").onclick=()=>exportData("csv");
+$("theme").onclick=()=>{$("theme").textContent=document.body.classList.toggle("dark")?"☀":"☾"};
+</script></body></html>
