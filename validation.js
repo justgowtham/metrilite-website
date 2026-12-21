@@ -1,6 +1,6 @@
 // One material and concentration per evaluation. Each run is a row.
 function evaluateStudy(mode,rows,ref,lower,upper){
- const recovery=mode==="spike"||mode==="crm",ip=mode==="ip";
+ const recovery=mode==="spike"||mode==="crm",ip=mode==="ip"||mode==="lab";
  if(!rows.length||rows.flat().length>10000)throw Error("Enter up to 10,000 results.");
  if(recovery&&!(ref>0&&Number.isFinite(ref)))throw Error("Enter a positive reference or added concentration.");
  if(mode==="spike"&&rows.some(r=>r.length!==2))throw Error("Use one unspiked and one spiked result per row.");

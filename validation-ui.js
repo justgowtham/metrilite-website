@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 let record;
 const guides={
+ lab:"One laboratory per row. Use equal numbers of independent replicates of the same material and level under repeatability conditions. Only use qualified studies for uncertainty.",
  spike:"Paste two columns per row, unspiked first and spiked second. Use the same added concentration for every pair.",
  crm:"Paste independent results for the same certified material. Use a positive certified value.",
  repeat:"Paste independent results from one run under the same conditions.",
@@ -48,14 +49,22 @@ function update(){
  r.unit=$("unit").value.trim();
  const add=(tag,text,cls)=>{const el=document.createElement(tag);el.textContent=text;el.className=cls||"";box.append(el)};
  const key=r.results.recovery===undefined?"rsd":"recovery";
- add("div",names[key],"result-label");add("div",r.results[key]===null?"Undefined":fmt(r.results[key])+"%","result-value");
- for(const [k,v] of Object.entries(r.results))if(k!==key&&names[k])add("div",(mode==="spike"&&k==="mean"?"Mean recovered addition":names[k])+" · "+fmt(v)+(["mean","bias","sr","between","sip"].includes(k)?" "+r.unit:""));
+ add("div",mode==="lab"?"Reproducibility RSD (%)":names[key],"result-label");add("div",r.results[key]===null?"Undefined":fmt(r.results[key])+"%","result-value");
+ for(const [k,v] of Object.entries(r.results))if(k!==key&&names[k])add("div",(mode==="spike"&&k==="mean"?"Mean recovered addition":mode==="lab"?({runs:"Laboratories",perRun:"Replicates per lab",between:"Between-lab SD",sip:"Reproducibility SD"}[k]||names[k]):names[k])+" · "+fmt(v)+(["mean","bias","sr","between","sip"].includes(k)?" "+r.unit:""));
  if(r.results.clamped)add("p","Negative estimated between-run variance was set to zero.");
  add("p",r.decision);
- plot(r.series,mode==="ip"?"Run means by run":key==="rsd"?"Results by observation":"Recovery (%) by observation");
+ plot(r.series,mode==="lab"?"Laboratory means":mode==="ip"?"Run means by run":key==="rsd"?"Results by observation":"Recovery (%) by observation");
  const link=$("budgetLink");
- link.hidden=mode!=="crm"&&!(mode==="ip"&&r.results.rsd>0);
- if(!link.hidden)link.href="uncertainty.html#"+new URLSearchParams(mode==="crm"?{from:"crm",bias:r.results.relativeBias,s:r.results.sdRecovery,n:r.results.n}:{from:"ip",rw:r.results.rsd});
+ link.hidden=["ip","lab"].includes(mode)&&!(r.results.rsd>0);
+ if(!link.hidden){
+  const payload=transferStudy(r);
+  const hash=new URLSearchParams(payload);
+  link.href="uncertainty.html#"+hash;
+  link.onclick=e=>{
+   if(hash.toString().length>12000){e.preventDefault();alert("Export JSON, then use Import results on the uncertainty page for this large study.");return}
+   try{sessionStorage.setItem("metrilite.study."+mode,JSON.stringify(payload))}catch{}
+  };
+ }
  record=r;$("visual").hidden=false;
  }catch(e){box.textContent=e.message}
 }
@@ -65,7 +74,7 @@ $("data").onpaste=e=>{const text=e.clipboardData?.getData("text/plain");if(text)
 $("clear").onclick=setup;
 $("example").onclick=()=>{
  setup();const mode=$("mode").value;
- $("data").value={spike:"2\t11.8\n2.1\t12.2\n2\t12",crm:"9.9\n10.1\n10.0",repeat:"9.98\n10.02\n10\n10.01",ip:"10\t11\t12\n11\t12\t13\n9\t10\t11"}[mode];
+ $("data").value={spike:"2\t11.8\n2.1\t12.2\n2\t12",crm:"9.9\n10.1\n10.0",repeat:"9.98\n10.02\n10\n10.01",lab:"10\t11\t12\n11\t12\t13\n9\t10\t11",ip:"10\t11\t12\n11\t12\t13\n9\t10\t11"}[mode];
  if(!$("refbox").hidden)$("ref").value=10;$("unit").value="mg/kg";update()
 };
 for(const type of ["csv","json","svg"])$(type).onclick=()=>{
@@ -81,5 +90,5 @@ for(const type of ["csv","json","svg"])$(type).onclick=()=>{
  }
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{svg:"image/svg+xml",json:"application/json",csv:"text/csv"}[type]}));a.download="metrilite-"+record.mode+"."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 };
-setup();
+if(["ip","lab","crm","spike"].includes(location.hash.slice(1)))$("mode").value=location.hash.slice(1);setup();
 })();

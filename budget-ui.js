@@ -1,48 +1,100 @@
 (()=>{
- const $=id=>document.getElementById(id),drafts={};
- let mode="gum",record;
- const entries=$("entries");
- const configs={
- gum:["Component budget","Only uncorrelated inputs. Use A or B for standard u, R or T for rectangular or triangular half-width, or U for expanded uncertainty. Add a fifth column with the certificate k only for U. Enter signed sensitivities.","Name · code · magnitude · sensitivity [· certificate k]","Repeatability; A; 0.12; 1\nCalibration; U; 0.4; 1; 2\nResolution; R; 0.05; 1","mg/L"],
- one:["Single reference material","Enter the signed relative bias and CRM sample SD, both relative to the certified value. Supply the number of replicates and relative standard uncertainty of the certified value.","Bias (%) · SD (%) · n · reference u (%)","3.48; 2.2; 12; 2.16",""],
- many:["Multiple reference materials","Enter the signed relative bias and relative standard reference uncertainty for each CRM. Use representative, comparable materials.","Bias (%) · reference u (%)","3.48; 2.16\n-0.9; 1.8\n2.5; 1.8",""]
- };
+ const $=id=>document.getElementById(id);
+ const titles={gum:"Name, code, magnitude, sensitivity, certificate k",one:"Bias, SD, n, reference u",many:"Bias, reference u",lab:"Relative sR",spike:"Recoveries, stock u, volume u"};
+ let view="top",precision="within",bias="one",record=null,mode;
+ const set=(id,x)=>$(id).value=x??"";
+ const val=id=>$(id).valueAsNumber;
+ const status=t=>$("source").textContent=t;
+ 
  uncertaintyGuide.forEach(([name],i)=>$("field").add(new Option(name,i)));
- const sectors={clinical:1,mechanical:2,products:4,manufacturing:5,chemical:8,food:7};
- const selected=sectors[new URLSearchParams(location.search).get("field")];
- if(Number.isInteger(selected))$("field").value=String(selected);
+ const sector=new URLSearchParams(location.search).get("field");
+ set("field",({clinical:1,mechanical:2,products:4,manufacturing:5,chemical:8,food:7})[sector]||0);
  function advise(){
-  const [field,heading,why,refs,kind]=uncertaintyGuide[+$("field").value];
-  $("advice").textContent=heading;$("why").textContent=why;$("sources").replaceChildren();
-  refs.forEach((id,i)=>{const a=document.createElement("a");[a.textContent,a.href]=fieldRefs[id];a.target="_blank";a.rel="noopener";if(i)$("sources").append(" · ");$("sources").append(a)});
-  $("scope").textContent=kind==="clinical"&&mode!=="gum"?"Review model choice. These CRM equations are for environmental laboratories.":kind==="gum"&&mode!=="gum"?"Check whether the environmental CRM model fits this test. A GUM model is usually the starting point here.":kind==="nord"&&mode==="gum"?"For the CRM workflow, select one of the Nordtest models.":"Field guidance is advisory. Select the model separately.";
+ const [,title,note,refs]=uncertaintyGuide[+$("field").value];
+ $("advice").textContent=title;$("why").textContent=note;
+ $("sources").innerHTML=refs.map(key=>'<a target="_blank" rel="noopener" href="'+fieldRefs[key][1]+'">'+fieldRefs[key][0]+'</a>').join(" · ");
+ $("scope").textContent="Select a calculation tab when ready. Your inputs stay in place.";
  }
- function parseTable(text,comma,skip){
-  const lines=text.replace(/\r\n?/g,"\n").replace(/\n+$/,"").split("\n").slice(+skip);
-  if(!lines.join("").trim())throw Error("Paste your data or load the worked example.");
-  const number=(s,i)=>{
-   if(!s||/\s/.test(s)||(!comma&&s.includes(",")))throw Error("Check the numeric format on row "+i+".");
-   const ns=numericRows(s,comma);
-   if(ns.length!==1)throw Error("Check row "+i+".");
-   return ns[0];
-  };
-  return lines.map((line,j)=>{
-   const cells=line.split(/[;\t]/).map(x=>x.trim());
-   const i=j+1;
-   if(mode==="gum"){
-    const [name,code]=cells,kind=code?.toUpperCase();
-    if(!name||!["A","B","R","T","U"].includes(kind)||cells.length!==(kind==="U"?5:4))throw Error("Row "+i+" needs a name, code, magnitude and sensitivity. U also needs a certificate k.");
-    return [name,kind,...cells.slice(2).map(s=>number(s,i))];
-   }
-   if(cells.length!==(mode==="one"?4:2))throw Error("Check the column count on row "+i+".");
-   return cells.map(s=>number(s,i));
-  });
+ $("field").onchange=advise;advise();
+ function part(name="",kind="B",amount="",c=1,d=""){
+ const row=document.createElement("div");row.className="part";
+ row.innerHTML='<div class="group"><label>Source<input maxlength="60"></label><label>Basis<select><option value="A">A · Statistical u</option><option value="B">B · Standard u</option><option value="U">U · Certificate</option><option value="R">R · Rectangular</option><option value="T">T · Triangular</option></select></label><label><span>Value</span><input type="number" step="any"></label><label>Sensitivity<input type="number" step="any"></label><label>Certificate k<input type="number" step="any"></label></div><button>Remove</button>';
+ const fields=row.querySelectorAll("input,select");
+ [name,kind,amount,c,d].forEach((x,i)=>fields[i].value=x??"");
+ const refresh=()=>{fields[4].parentElement.hidden=fields[1].value!=="U";row.querySelector("span").textContent=({U:"Expanded U",R:"Half-width",T:"Half-width"})[fields[1].value]||"Standard u"};
+ fields[1].onchange=refresh;refresh();
+ row.querySelector("button").onclick=()=>{row.remove();update()};
+ $("components").append(row);return fields;
  }
- function render(r){
+ function defaults(){ $("components").replaceChildren();part("Repeatability","A");part("Calibration","U");part("Bias correction","B","",-1) }
+ function parse(text){
+ const comma=$("decimal").value==="comma";
+ return text.replace(/\r\n?/g,"\n").replace(/\n+$/,"").split("\n").slice(+$("skip").checked).map((line,i)=>{
+ const cells=line.split(/[;\t]/).map(s=>s.trim());
+ const nums=arr=>arr.map(x=>{const n=numericRows(x,comma);if(n.length!==1)throw Error("Check row "+(i+1));return n[0]});
+ if(view==="gum"){
+ const type=cells[1]?.toUpperCase();
+ if(!cells[0]||!["A","B","U","R","T"].includes(type)||cells.length!==(type==="U"?5:4))throw Error("Check the source, code and columns in row "+(i+1));
+ return [cells[0],type,...nums(cells.slice(2))];
+ }
+ if(cells.length!==2)throw Error("Enter one bias and reference u per row.");
+ return nums(cells);
+ });
+ }
+ $("apply").onclick=()=>{try{const rows=parse($("bulk").value);if(!rows.length||rows.length>200)throw Error("Use 1–200 rows.");$("components").replaceChildren();rows.forEach(r=>part(...r));$("tableIssue").textContent="Table applied.";update()}catch(e){$("tableIssue").textContent=e.message}};
+ $("add").onclick=()=>{part()[0].focus();update()};
+ function switchUI(){
+ mode=view==="gum"?"gum":precision==="between"?"lab":bias;
+ for(const [id,visible] of Object.entries({guide:view==="guide",work:view!=="guide",top:view==="top",gum:view==="gum",within:precision==="within",between:precision==="between",one:bias==="one",many:bias==="many",spike:bias==="spike"}))$(id).hidden=!visible;
+ for(const [id,key,active] of [["approaches","view",view],["precision","p",precision],["bias","b",bias]]){
+ for(const button of $(id).querySelectorAll("button")){
+  const on=button.dataset[key]===active;
+  button.classList.toggle("active",on);button.setAttribute("aria-pressed",String(on));
+  button.onclick=()=>{if(key==="view")view=button.dataset.view;else if(key==="p")precision=button.dataset.p;else bias=button.dataset.b;switchUI()}
+ }}
+ update()
+ }
+ function update(){
+ record=null;$("analysis").hidden=true;$("preview").textContent="";
+ if(view==="guide")return;
+ try{
+ let lines,rw=null;
+ if(mode==="gum"){
+ lines=[...$("components").children].flatMap((row,i)=>{
+ const [name,type,x,c,d]=row.querySelectorAll("input,select");
+ if(x.validity.badInput)throw Error("Check component "+(i+1));
+ if(!x.value)return [];
+ if(!name.value.trim())throw Error("Name component "+(i+1));
+ return [[name.value.trim(),type.value,x.valueAsNumber,c.valueAsNumber,...(type.value==="U"?[d.valueAsNumber]:[])]];
+ });
+ if(!lines.length)throw Error("Enter a standard uncertainty or certificate value. Blank sources are excluded.");
+ $("preview").textContent=lines.length+" active sources";
+ }else if(mode==="lab"){
+ rw=val("sr");lines=[[rw]];
+ if(!$("suitable").checked)throw Error("Review the study conditions before using between-lab reproducibility.");
+ }else{
+ rw=val("rw");if(!(rw>0))throw Error("Import intermediate precision or enter your within-lab RSD.");
+ if(mode==="one"){
+ lines=[["biasPct","sd","n","refU"].map(val)];
+ if(!lines[0].every(Number.isFinite))throw Error("Complete the CRM fields, including its reference uncertainty.");
+ }else if(mode==="many")lines=parse($("multi").value);
+ else{
+ if(!$("matrix").checked)throw Error("Check whether the recovery model applies.");
+ lines=[[numericRows($("recoveries").value,$("decimal").value==="comma",false,$("skip").checked),val("stockU"),val("volU")]];
+ }
+ }
+ const r=makeBudget(mode,lines,val("coverage"),rw);
+ r.unit=mode==="gum"?$("unit").value.trim():"%";r.field=uncertaintyGuide[+$("field").value][0];
+ r.reference=mode==="gum"?"JCGM 100:2008":"NT TR 537 ed. 4 §"+(mode==="lab"?"7":mode==="spike"?"6.3":"6.1");
+ render(r);record=r;$("analysis").hidden=false;
+ }catch(e){$("output").textContent=e.message}
+ }
+  function render(r){
   const area=$("output");area.replaceChildren();
   function add(c,t){const node=document.createElement("div");node.className=c;node.textContent=t;area.append(node)}
   add("result-label","Expanded uncertainty U");add("result-value",fmt(r.expanded)+" "+r.unit);
   add("","Combined standard u = "+fmt(r.uc)+" "+r.unit);
+  if(mode==="gum")add("",r.parts.length+" active sources · Blank rows excluded");
   if(r.uBias!==undefined)add("","u(bias) = "+fmt(r.uBias)+" %");
   add("","Coverage factor k = "+r.k);
   $("rows").replaceChildren();
@@ -67,54 +119,85 @@
    label(635,y+4,p.percent.toFixed(2)+"%");
   });
  }
- function update(){
-  record=null;$("analysis").hidden=true;$("preview").textContent="";advise();
-  try{
-   const lines=parseTable(entries.value,$("decimal").value==="comma",$("skip").checked);
-   $("preview").textContent=lines.length+" rows · First row: "+lines[0].join(" / ");
-   const r=makeBudget(mode,lines,$("coverage").valueAsNumber,mode==="gum"?null:$("rw").valueAsNumber);
-   r.unit=mode==="gum"?$("unit").value.trim():"%";
-   r.field=uncertaintyGuide[+$("field").value][0];r.guidanceReferences=uncertaintyGuide[+$("field").value][3].map(key=>fieldRefs[key]);r.reference=mode==="gum"?"JCGM 100:2008 §§4–6":"NT TR 537 ed. 4, p. 20";
-   render(r);record=r;$("analysis").hidden=false;
-  }catch(e){$("output").textContent=e.message}
- }
- function configure(){
-  const [title,intro,columns]=configs[mode];
-  $("title").textContent=title;$("intro").textContent=intro;$("columns").textContent=columns;
-  $("rwbox").hidden=mode==="gum";$("unitbox").hidden=mode!=="gum";
-  update();
- }
- function load(d={}){
-  entries.value=d.text||"";$("rw").value=d.rw||"";$("unit").value=d.unit||"";$("skip").checked=!!d.skip;$("decimal").value=d.decimal||"dot";$("coverage").value=d.k??2;
-  configure()
- }
- $("model").onchange=()=>{
-  drafts[mode]={text:entries.value,rw:$("rw").value,unit:$("unit").value,skip:$("skip").checked,decimal:$("decimal").value,k:$("coverage").value};
-  mode=$("model").value;load(drafts[mode])
- };
- document.querySelector("main").addEventListener("input",e=>{if(e.target!==$("model"))update()});
- $("field").onchange=update;
- entries.onpaste=e=>{const data=e.clipboardData?.getData("text/plain");if(data){e.preventDefault();entries.value=data;update()}};
- $("example").onclick=()=>load({text:configs[mode][3],unit:configs[mode][4],rw:"3"});
- $("clear").onclick=()=>load();
  for(const type of ["csv","json","svg"])$(type).onclick=()=>{
   if(!record)return;
   const r=record;
-  const rows=[["Model",mode],["Guidance field",r.field],["Reference",r.reference],["Unit",r.unit],["Coverage factor",r.k],["Combined u",r.uc],["Expanded U",r.expanded],["Within-lab u",r.rw],["u(bias)",r.uBias],[],["Input",configs[mode][2]],...r.lines,[],["Source","u","Sensitivity","Absolute contribution","Variance share (%)"],...r.parts.map(p=>Object.values(p))];
+  const rows=[["Model",mode],["Guidance field",r.field],["Reference",r.reference],["Unit",r.unit],["Coverage factor",r.k],["Combined u",r.uc],["Expanded U",r.expanded],[r.method==="lab"?"Reproducibility RSD":"Within-lab u",r.rw],["u(bias)",r.uBias],[],["Input",titles[r.method]],...r.lines,[],["Source","u","Sensitivity","Absolute contribution","Variance share (%)"],...r.parts.map(p=>Object.values(p))];
   const csv=rows.map(row=>row.map(x=>'"'+(typeof x==="string"&&/^[=+@-]/.test(x)?"'":"")+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n");
   const data=type==="svg"?$("plot").outerHTML:type==="json"?JSON.stringify(record,null,2):csv;
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",svg:"image/svg+xml",json:"application/json"}[type]}));a.download="metrilite-"+mode+"."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",svg:"image/svg+xml",json:"application/json"}[type]}));a.download="metrilite-"+r.method+"."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  };
+
+ function importItems(items){
+ const tags=[];
+ if($("source").textContent.includes("Illustrative"))clear();
+ set("decimal","dot");$("skip").checked=false;
+ for(const t of items){
+ if(t.from==="ip"||t.from==="lab"){
+ const target=t.from==="ip"?"decomp":"labcalc";
+ $(target).textContent=[t.within,t.between,t.total,t.mean].every(x=>Number.isFinite(Number(x)))?
+ "SD = √("+fmt(+t.within)+"² + "+fmt(+t.between)+"²) = "+fmt(+t.total)+" "+(t.unit||"")+". RSD = 100 × "+fmt(+t.total)+" / |"+fmt(+t.mean)+"| = "+fmt(+t.rw)+"%.":"";
+ }
+ if(t.from==="ip"){set("rw",t.rw);precision="within";view="top";tags.push("within-lab RSD")}
+ else if(t.from==="lab"){set("sr",t.rw);precision="between";view="top";$("suitable").checked=false;tags.push("between-lab RSD")}
+ else if(t.from==="crm"){view="top";precision="within";bias="one";set("biasPct",t.bias);set("sd",t.s);set("n",t.n);set("refU","");tags.push("CRM bias, SD and n")}
+ else if(t.from==="spike"){view="top";precision="within";bias="spike";set("recoveries",t.values.join("\n"));$("matrix").checked=false;set("stockU","");set("volU","");tags.push("spike recoveries")}
+ else if(["mean","repeat"].includes(t.from)){
+ view="gum";const label=t.from==="mean"?"Mean":"Repeatability";
+ const row=[...$("components").children].find(row=>row.querySelector("input").value===label);
+ if(row)row.remove();part(label,"A",t.u,1);set("unit",t.unit);tags.push(label+" standard uncertainty")
+ }
+ }
+ status("Imported "+tags.join(" + ")+". Check the material, level, units and study conditions before reporting.");switchUI();
+ }
+ $("pick").onclick=()=>$("file").click();
+ $("file").onchange=async()=>{
+ try{
+ const files=Array.from($("file").files);if(!files.length)return;
+ const items=await Promise.all(files.map(async f=>transferStudy(JSON.parse(await f.text()))));
+ if(items.length>1&&(items.length!==2||!items.some(t=>t.from==="ip")||!items.some(t=>["crm","spike"].includes(t.from))))throw Error("Import a single study or combine intermediate precision with one CRM or spike study.");
+ importItems(items)
+ }catch(e){status("Import failed. "+e.message)}finally{$("file").value=""}
+ };
+ function clear(){
+ $("decomp").textContent=$("labcalc").textContent=$("tableIssue").textContent="";
+ for(const id of ["rw","sr","biasPct","sd","n","refU","multi","recoveries","stockU","volU","unit","bulk"])set(id,"");
+ for(const id of ["matrix","suitable","skip"])$(id).checked=false;
+ set("coverage",2);set("decimal","dot");defaults();status("Enter results or import a study.");$("tableIssue").textContent="";
+ }
+ $("clear").onclick=()=>{clear();switchUI()};
+ $("example").onclick=()=>{
+ clear();status("Illustrative data only. Replace before reporting.");
+ if(mode==="gum"){$("components").replaceChildren();part("Repeatability","A",0.12);part("Calibration","U",0.4,1,2);part("Bias correction","B",0.05,-1);set("unit","mg/L")}
+ else if(mode==="lab")set("sr",10.4);
+ else{set("rw",3);if(mode==="one")["biasPct","sd","n","refU"].forEach((id,i)=>set(id,[3.48,2.2,12,2.16][i]));
+ if(mode==="many")set("multi","3.48;2.16\n-0.9;1.8\n2.5;1.8");
+ if(mode==="spike"){set("recoveries","95 98 97 96 99 96");set("stockU",0.6);set("volU",0.76)}}
+ switchUI()
+ };
+ $("work").addEventListener("input",e=>{if(e.target.id!=="file")update()});
+ $("rw").oninput=()=>$("decomp").textContent="";
+ $("sr").oninput=()=>$("labcalc").textContent="";
+ const recent=$("recent");
+ try{
+ for(const [id,title] of [["ip","Within-lab RSD"],["crm","CRM bias"],["spike","Recovery"],["lab","Between-lab RSD"]]){
+ const data=JSON.parse(sessionStorage.getItem("metrilite.study."+id)||"null");
+ if(!data||data.from!==id)continue;
+ const btn=document.createElement("button");
+ btn.textContent="Use "+title+" · "+(id==="spike"?data.values.length+" results":fmt(data.rw??data.bias)+"%");
+ btn.onclick=()=>importItems([data]);recent.append(btn);recent.hidden=false;
+ }
+ if(!recent.hidden){
+ const forget=document.createElement("button");forget.textContent="Forget saved studies";
+ forget.onclick=()=>{for(const id of ["ip","lab","spike","crm","repeat"])sessionStorage.removeItem("metrilite.study."+id);recent.hidden=true};
+ recent.append(forget)
+ }
+ }catch{}
+ defaults();switchUI();
  const q=new URLSearchParams(location.hash.slice(1));
- const num=k=>q.has(k)&&Number.isFinite(+q.get(k))?+q.get(k):NaN;
- if(q.get("from")==="mean"&&num("u")>0)load({text:"Mean; A; "+num("u")+"; 1",unit:(q.get("unit")||"").slice(0,30)});
- else if(q.get("from")==="crm"&&Number.isFinite(num("bias"))&&num("s")>=0&&num("n")>1){
-  mode=$("model").value="one";load({text:[num("bias"),num("s"),num("n"),""].join("; ")});
- }else if(q.get("from")==="ip"&&num("rw")>0){
-  mode=$("model").value="one";load({rw:String(num("rw"))});
- }else configure();
- if(["mean","crm","ip"].includes(q.get("from"))){
-  const note=document.createElement("p");note.textContent={mean:"Imported the uncertainty of the mean with sensitivity 1. Check the coefficient and add all other relevant sources before reporting.",crm:"Imported CRM bias, relative SD and n. Complete the fourth column with the relative standard reference uncertainty, then enter u(Rw).",ip:"Imported intermediate RSD as a candidate u(Rw). Confirm that it represents routine long-term performance for the reported result before use."}[q.get("from")];$("title").after(note);
-  $("model").addEventListener("change",()=>note.remove());for(const id of ["clear","example"])$(id).addEventListener("click",()=>note.remove());
+ if(q.has("from")){
+ const t=Object.fromEntries(q);
+ if(t.from==="spike")t.values=(t.values||"").split(",");
+ importItems([t]);
  }
 })();

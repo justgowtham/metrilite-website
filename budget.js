@@ -16,6 +16,9 @@ function makeBudget(method,lines,k,rw=null){
    if(!(div>0&&Number.isFinite(div)))throw Error("Check the type and divisor on row "+(i+1)+".");
    add(name,x/div,c);
   });
+ }else if(method==="lab"){
+  if(!(rw>0&&Number.isFinite(rw)))throw Error("Enter a positive reproducibility RSD.");
+  add("Reproducibility",rw);
  }else{
   if(!(Number.isFinite(rw)&&rw>0))throw Error("Enter the within-lab standard uncertainty in percent.");
   add("Within laboratory",rw);
@@ -24,6 +27,11 @@ function makeBudget(method,lines,k,rw=null){
    const [bias,s,n,ref]=lines[0];
    if(!(Number.isFinite(bias)&&s>=0&&Number.isSafeInteger(n)&&n>=2&&ref>=0))throw Error("Check SD, count and reference uncertainty.");
    add("Absolute bias",Math.abs(bias));add("SE of CRM mean",s/Math.sqrt(n));add("Reference",ref);
+  }else if(method==="spike"){
+   const [values,stock,volume]=lines[0];
+   if(values.length<2||!values.every(Number.isFinite)||![stock,volume].every(x=>Number.isFinite(x)&&x>=0))throw Error("Enter the recoveries and both standard uncertainties.");
+   add("RMS recovery bias",Math.hypot(...values.map(x=>x-100))/Math.sqrt(values.length));
+   add("Stock standard",stock);add("Delivery volume",volume);
   }else if(method==="many"){
    if(lines.length<2||lines.some(([b,u])=>!Number.isFinite(b)||!(u>=0)))throw Error("Enter at least two CRM rows with nonnegative reference uncertainties.");
    add("RMS bias",Math.hypot(...lines.map(r=>r[0]))/Math.sqrt(lines.length));

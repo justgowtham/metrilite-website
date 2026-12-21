@@ -5,39 +5,72 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f8fc">
 <title>Measurement uncertainty | Metrilite</title>
-<link rel="stylesheet" href="metrilite.css?v=51"></head><body class="calc"><header class="nav"><div class="wrap navin">
+<link rel="stylesheet" href="metrilite.css?v=51"><link rel="stylesheet" href="simple.css"></head><body class="calc"><header class="nav"><div class="wrap navin">
 <a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
 <nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav><div class="navtools"><button class="theme compactSearch" id="openSearch" aria-label="Search" aria-controls="searchArea" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button><div class="searchArea" id="searchArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input class="search" aria-controls="matches" aria-expanded="false" id="search" type="search" aria-label="Search tools and sectors" placeholder="Search tools or sectors…" autocomplete="off"><div class="matches" id="matches" hidden></div></div><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button><button id="menu" aria-controls="mobile" aria-label="Navigation" aria-expanded="false" class="theme menuButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="mobileMenu" id="mobile" hidden><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav></div></div></header><script src="theme.js"></script><script src="navigation.js?v=60"></script><main><a class="eyebrow" href="tools.html#validation"><span class="dot"></span>Method validation &amp; uncertainty</a><h1>Measurement <span class="gradient">uncertainty</span></h1>
-<p>Choose a model for the result you report. Check the method, matrix, working range and available evidence before calculating.</p>
-<section class="card">
-<div class="group"><label>Find guidance for your field<select id="field"></select></label><label>Evaluation model<select id="model"><option value="gum">GUM · uncorrelated inputs</option><option value="one">Nordtest · single CRM</option><option value="many">Nordtest · multiple CRMs</option></select></label></div>
-<div class="outputs" id="stockSummary"><strong id="advice"></strong><p id="why"></p><div class="refs" id="sources"></div></div>
-<p id="scope"></p>
+<div class="tabs" id="approaches" aria-label="Approach">
+<button class="tab active" data-view="top">Nordtest · Top-down</button>
+<button class="tab" data-view="gum">ISO GUM · Bottom-up</button>
+<button class="tab" data-view="guide">Eurachem · Guide</button></div>
+<section class="card" id="guide" hidden>
+<h2>Which approach fits my work?</h2><p>Eurachem supports using validation evidence and individual uncertainty components together, provided each effect is counted once. It does not prescribe a separate universal equation.</p>
+<label>Choose your field<select id="field"></select></label><div class="outputs" id="stockSummary"><strong id="advice"></strong><p id="why"></p><div class="refs" id="sources"></div></div><p id="scope"></p>
+<details open><summary>Three checks before combining data</summary>
+<p>1. Define the result, matrix, concentration range and reporting unit. Decide whether sampling is included.</p>
+<p>2. Check which effects the long-term precision study already covers. Include extra effects only if they are relevant and independent of those already captured.</p>
+<p>3. Investigate significant bias. Correct known systematic effects where appropriate and carry the uncertainty of the correction. Do not add an already corrected bias a second time.</p>
+<div class="refs"><a href="https://eurachem.org/index.php/publications/guides/quam">Eurachem/CITAC · Quantifying Uncertainty in Analytical Measurement, 3rd edition</a></div></details>
 </section>
-<section class="card"><div class="card-body"><div>
-<h2 id="title">Component budget</h2><p id="intro"></p>
-<label for="entries" id="columns"></label><textarea id="entries" rows="6" spellcheck="false" placeholder="Paste your table or load an example"></textarea>
-<div class="pastebar"><div><select id="decimal" aria-label="Decimal format"><option value="dot">Decimal point · 1.25</option><option value="comma">Decimal comma · 1,25</option></select><label><input id="skip" type="checkbox"> Skip first row</label></div><small>Paste tab-separated Excel or Word cells, or separate columns with semicolons. One row per line. Omit thousands separators. A paste replaces this table.</small><output id="preview"></output></div>
-<button id="example">Load example</button> <button id="clear">Clear</button>
-<div class="group"><label id="unitbox">Output unit<input id="unit" placeholder="e.g. mg/kg" maxlength="30"></label><label id="rwbox" hidden>Within-lab u(Rw) (%)<input id="rw" type="number" step="any"></label><label>Coverage factor k<input type="number" id="coverage" value="2" step="any"></label></div>
-<p>k = 2 is an editable starting value. A 95% coverage claim needs justification from the distribution and degrees of freedom.</p>
+<section class="card" id="work">
+<div class="controls" style="margin-top:0"><a href="validation.html">Recovery &amp; precision ↗</a><a href="type-a.html">Type A ↗</a><button id="pick">Import results</button><input type="file" id="file" hidden accept=".json" multiple></div>
+<p id="source">Import one or more Metrilite validation or Type A JSON files, or enter values below.</p>
+<div class="controls" id="recent" hidden></div><div class="card-body"><div>
+<div id="top">
+<h2>1 · Precision</h2>
+<div class="controls" id="precision"><button data-p="within">Within lab</button><button data-p="between">Between labs</button></div>
+<div id="within"><p id="decomp"></p><p>Use long-term intermediate precision covering routine conditions.</p>
+<label>Within-laboratory RSD (%)<input type="number" step="any" id="rw" placeholder="From intermediate precision"></label>
+<details><summary>How is reproducibility calculated?</summary>
+<p>For balanced runs with r independent replicates each, W = average of the run variances. B = max(0, sample variance of run means − W/r). Within-lab SD s<sub>Rw</sub> = √(W + B). Relative u(Rw) = 100 × s<sub>Rw</sub> / |grand mean| for one routine result.</p>
+<p>Use one row per run in <a href="validation.html#ip">Intermediate precision</a>. A repeatability SD from one run alone cannot represent long-term variation. Avoid relative estimates near zero.</p></details>
+<h2 style="margin-top:24px">2 · Bias evidence</h2>
+<div class="controls" id="bias"><button data-b="one">One CRM</button><button data-b="many">Several CRMs</button><button data-b="spike">Spike recovery</button></div>
+<div id="one"><p>CRM means certified reference material. The first three values can come from validation.</p><div class="group">
+<label>Signed bias (%)<input id="biasPct" type="number" step="any"></label><label>CRM SD (% of certified value)<input id="sd" type="number" step="any"></label>
+<label>Replicates n<input id="n" type="number" min="2"></label><label>Reference standard u (%)<input id="refU" type="number" step="any"></label></div>
+<p>If the certificate gives expanded U in %, divide it by the certificate’s k. For absolute U, use 100 × U / (k × certified value).</p></div>
+<div id="many" hidden><p>One row per CRM, tab or semicolon between values. Use comparable levels.</p><label>Signed bias (%) · Reference standard u (%)<textarea id="multi" rows="4"></textarea></label></div>
+<div id="spike" hidden><p>For uncorrected results only. Use representative recovery studies across different matrices. Repeated spikes on one sample alone are insufficient.</p><label>Recoveries (%)<textarea id="recoveries" rows="4"></textarea></label>
+<div class="group"><label>Stock standard u (%)<input type="number" step="any" id="stockU"></label><label>Delivery volume u (%)<input type="number" step="any" id="volU"></label></div>
+<label><input type="checkbox" id="matrix"> I checked matrix coverage, lack of recovery correction and other bias sources.</label></div>
+<details><summary>Bias formulas and combination</summary><p>Single CRM · b = 100 × (mean − certified) / certified. s = 100 × sample SD / certified. u(bias) = √(b² + s²/n + u(ref)²).</p>
+<p>Multiple CRMs · u(bias) = √[mean(b²) + mean(u(ref))²].</p>
+<p>Recovery · u(bias) = √[mean((recovery − 100)²) + u(stock)² + u(volume)²]. This covers the spike-related contribution only.</p>
+<p>Combined relative u = √[u(Rw)² + u(bias)²]. All terms must be in percent. Include additional sources separately if your method needs them.</p></details></div>
+<div id="between" hidden><p id="labcalc"></p><p>Use a qualified collaborative study for the same method, matrix, level and result definition. Check that your laboratory matches its performance.</p>
+<label>Between-laboratory reproducibility RSD (%)<input type="number" id="sr" step="any"></label>
+<p>For equal replicates per laboratory, W = mean laboratory variance, B = max(0, variance of lab means − W/r), where r is replicates per lab. For balanced laboratory data, sR = √(within-lab variance + between-lab variance). Relative sR = 100 × sR / |grand mean|. If only the conventional 95% reproducibility limit R is available, use sR ≈ R / 2.8 only when the method defines that relationship.</p>
+<p>Nordtest §7 uses a suitable relative sR directly as a combined estimate. Do not add within-lab precision or covered bias again. Review any common method bias separately.</p>
+<label><input type="checkbox" id="suitable"> I verified study applicability and considered any common bias.</label></div></div>
+<div id="gum" hidden><h2>Uncorrelated components</h2><p>Each row represents one independent effect. Give the sensitivity in output units per input unit.</p><div id="components"></div>
+<div class="controls"><button id="add">+ Add source</button></div>
+<details><summary>Paste a component table</summary><p>One row per source. Separate name, code, value and sensitivity with tabs or semicolons. For U add the certificate k. Applying replaces the rows above.</p>
+<textarea id="bulk" aria-label="Component table" rows="4"></textarea><button id="apply">Apply table</button><p id="tableIssue"></p></details>
+<label>Output unit<input id="unit" maxlength="30" placeholder="e.g. mg/L"></label>
+<details><summary>Bias correction and formula</summary><p>For additive bias b, a corrected result is x − b. Supply the standard uncertainty of the estimated bias, with sensitivity −1. The signed bias itself is not its standard uncertainty. Avoid duplicating precision or certificate components. Other correction models require their own sensitivities.</p>
+<p>A and B are standard uncertainties. For symmetric half-width a, R uses a/√3 and T uses a/√6. U uses expanded uncertainty divided by its certificate k. Combined u = √Σ(cᵢuᵢ)². This first-order model excludes correlated inputs.</p></details></div>
+<div class="group"><label>Coverage factor k<input id="coverage" type="number" step="any" value="2"></label></div>
+<p>U = k × combined u. Justify k before reporting a coverage probability.</p>
+<div class="controls"><button id="example">Replace with example</button><button id="clear">Clear all</button></div>
+<details><summary>Paste settings</summary><div class="pastebar"><div><select id="decimal" aria-label="Decimal format"><option value="dot">Decimal point</option><option value="comma">Decimal comma</option></select><label><input id="skip" type="checkbox"> Skip first row</label></div></div></details>
 </div><div class="outputs" id="output" aria-live="polite"></div></div>
 <div id="analysis" hidden><h2>Variance contributions</h2>
 <div class="plotwrap"><svg id="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="Percentage of combined variance per component"></svg></div>
 <div class="plotwrap"><table><thead><tr><th>Source</th><th>Standard u</th><th>Sensitivity</th><th>|c × u|</th><th>Share (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button><button id="svg">Save chart · SVG</button></div></div>
-<details><summary>Which approach should I use?</summary>
-<p>Start with the test procedure and the definition of the reported quantity. The field suggestions are practical starting points. Follow applicable regulatory, accreditation and customer requirements.</p>
-<p>Type A uses statistical evaluation. Type B uses other information, such as a certificate or a stated tolerance. Both may contribute to one budget. Top-down evaluations can also use Type A and B components. Avoid counting the same source twice.</p>
-<p>Use the GUM model here for first-order propagation with uncorrelated inputs. Significant covariance, strong nonlinearity or asymmetric coverage needs another evaluation. For Nordtest, use representative long-term within-laboratory evidence and appropriate certified reference materials (CRMs). Check bias corrections and additional sources, including sampling where applicable. No conformity decision is made.</p></details>
-<details><summary>Formulas, units and assumptions</summary>
-<p>GUM · A and B are standard uncertainties. For a symmetric half-width a, rectangular R gives a/√3 and triangular T gives a/√6. For a certificate U, divide the expanded value by its own coverage factor. The sensitivity coefficient c is the partial derivative of the measurement model at the input estimate. Supply it in output units per input unit. For independent inputs, u<sub>c</sub> = √Σ(cᵢuᵢ)². Use the same output basis throughout.</p>
-<p>Nordtest · Use percentages throughout. For each CRM, b = 100(mean − reference)/reference. Standard reference uncertainty r = 100u(reference)/reference. Convert expanded certificate uncertainties to standard values first.</p>
-<p>Single CRM · u(bias)² = b² + s²/n + r², where s is the SD of individual CRM results as a percentage of the certified value, and n is the number of independent observations. Multiple CRMs · u(bias)² = mean(b²) + mean(r)². Enter one row per representative material at a comparable level.</p>
-<p>Nordtest combined u = √[u(Rw)² + u(bias)²]. Expanded uncertainty U = k × combined u. Shares use squared contributions divided by combined variance. Display values are rounded. The guide does not establish that all sources have been included.</p></details>
 <details class="refs"><summary>International references</summary>
 <p><a href="https://doi.org/10.59161/JCGM100-2008E">JCGM 100:2008 · GUM</a> · §§4–6, evaluation, propagation and expanded uncertainty.</p>
-<p><a href="https://www.nordtest.info/wp/wp-content/uploads/2017/11/NT_TR_537_edition4_English_Handbook_for_calculation_of_measurement_uncertainty_in_environmental_laboratories.pdf">Nordtest NT TR 537, edition 4 (2017)</a> · Environmental laboratories, single and several CRM examples on page 20. This implementation covers those relative CRM routes only.</p>
+<p><a href="https://www.nordtest.info/wp/wp-content/uploads/2017/11/NT_TR_537_edition4_English_Handbook_for_calculation_of_measurement_uncertainty_in_environmental_laboratories.pdf">Nordtest NT TR 537, edition 4 (2017)</a> · Environmental laboratories, single and several CRM examples on page 20. See also §6.3 on recovery and §7 on reproducibility.</p>
 <p>NIST · <a href="https://physics.nist.gov/cuu/Uncertainty/typeb.html">Type B</a> · <a href="https://physics.nist.gov/cuu/Uncertainty/combination.html">Combination</a> · <a href="https://physics.nist.gov/cuu/Uncertainty/coverage.html">Coverage</a></p>
 </details></section></main>
-<footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer><script src="metrilite-core.js"></script><script src="readings.js"></script><script src="field-guide.js"></script><script src="budget.js"></script><script src="budget-ui.js"></script></body></html>
+<footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer><script src="metrilite-core.js"></script><script src="readings.js"></script><script src="field-guide.js"></script><script src="statistics.js"></script><script src="validation.js?v=61"></script><script src="transfer.js"></script><script src="budget.js?v=61"></script><script src="budget-ui.js?v=61"></script></body></html>

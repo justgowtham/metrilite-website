@@ -1,0 +1,17 @@
+#work input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:var(--blue)}
+#work [hidden]{display:none!important}
+#work .controls button[aria-pressed=true]{background:var(--tone);color:white}
+#work .controls{margin:12px 0}
+#work .controls button{font-size:13px;padding:8px 13px}
+#work label{margin-top:12px}
+#work label input:not([type=checkbox]),#work label select,#work label textarea{margin-top:6px}
+#work .part{background:var(--quiet);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+#work .part .group{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:10px}
+#work .part .group label{margin:0}
+#work .part button{min-height:32px;font-size:12px;padding:6px 12px;margin-top:8px}
+#work .part select{font-size:14px}
+#source{color:var(--accent);overflow-wrap:anywhere}
+#work .outputs>div:not(.result-value){margin:4px 0}
+#work .outputs{position:static}
+@media(min-width:861px){#work .outputs{position:sticky}}
+@media(max-width:480px){#work .part .group{grid-template-columns:1fr}}
