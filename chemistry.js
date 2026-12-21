@@ -7,6 +7,12 @@ function chemistry(mode,x,basis="aqueous"){
  if(x.purity>100||x.assay>100||x.percent>100)throw Error("Percentage cannot exceed 100.");
  const p=x.purity/100,m=x.mw,V=x.ml/1000;
  let a;
+ if(mode==="weighN")a={"Material to weigh (g)":x.normal*V*m/(x.z*p),"Target molarity (mol/L)":x.normal/x.z,"Equivalent mass (g/eq)":m/x.z};
+ if(mode==="ratio"){
+ const f=x.a/(x.a+x.b),g=x.b/(x.a+x.b);
+ if(!(f>0&&g>0))throw Error("Check the ratio scale.");
+ a={"Measure A (mL)":x.ml*f,"Measure B (mL)":x.ml*g,"A (%)":100*f,"B (%)":100*g};
+ }
  if(mode==="molar")a={"Molarity (mol/L)":x.mass*p/m/V,"Amount (mmol)":x.mass*p/m*1000,"Active solute (g/L)":x.mass*p/V,"Mass/volume (%)":x.mass*p/V/10};
  if(mode==="weigh")a={"Material to weigh (g)":x.molar*V*m/p,"Pure solute (g)":x.molar*V*m,"Amount (mmol)":x.molar*V*1000};
  if(mode==="molal")a={"Molality (mol/kg)":x.mass*p/m*1000/x.solvent,"Amount (mmol)":x.mass*p/m*1000};

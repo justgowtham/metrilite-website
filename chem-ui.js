@@ -17,6 +17,8 @@
     }
    }
    const notes=[];
+   if(["weigh","weighN","acid","acidN","salt"].includes(active.id))notes.push("Final solution volume · "+x.ml+" mL. Follow the method for dissolution or dilution and adjust to volume after cooling.");
+   if(active.id==="pair")notes.push("Stock volumes HA : base = 1 : "+fmt(results["Conjugate base stock (mL)"]/results["Weak acid stock (mL)"])+". Verify pH and make up to "+x.ml+" mL per method.");
    if(active.id==="pair"&&Math.abs(x.ph-x.pka)>1)notes.push("Outside the usual pKa ± 1 working range. Consider another buffer system.");
    if(active.id==="blend"&&x.buffer>0)notes.push("Confirm buffer solubility at this organic fraction before mixing.");
    if(results["Stock aliquot (mL)"]<0.1)notes.push("Small transfer. Check pipette capability or plan an intermediate dilution.");

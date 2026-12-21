@@ -42,14 +42,16 @@ function draw(r){
 function update(){
  const panel=$("summary");report=null;$("qcResults").hidden=true;
  try{
- const r=qcStudy(historyMode?parse("baseline"):null,parse("monitoring"),$("qcMean").valueAsNumber,$("qcSD").valueAsNumber);
+ const r=qcStudy(historyMode?parse("baseline"):null,parse("monitoring"),$("qcMean").valueAsNumber,$("qcSD").valueAsNumber,$("rules").value);
  r.unit=$("unit").value.trim();
  panel.replaceChildren();
  const row=(text,cls="")=>{const a=document.createElement("div");a.textContent=text;a.className=cls;panel.append(a)};
- row("Outside limits","result-label");row(r.signals+" of "+r.points.length,"result-value");
+ row("Runs to investigate","result-label");row(r.signals+" of "+r.points.length,"result-value");
  for(const [label,value] of [["Upper limit",r.upper],["Center",r.center],["Lower limit",r.lower],["SD",r.sd]])row(label+" · "+fmt(value)+" "+r.unit);
  if(historyMode)row(r.base.length+" historical readings · Mean MR "+fmt(r.mr));
- row(r.signals?"Review flagged runs and investigate possible causes.":"No points beyond 3σ. Other patterns are not assessed.");
+ row(r.signals?"Review flagged runs and investigate possible causes.":"No signals under the selected rules.");
+ for(const p of r.points.filter(p=>p.flag!=="Inside").slice(0,4))row("Run "+p.run+" · "+p.flag);
+ if(r.signals>4)row("See individual runs for the full list.");
  $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+fmt(p.value)+"</td><td>"+fmt(p.z)+"</td><td>"+p.flag+"</td></tr>").join("");
  draw(r);report=r;$("qcResults").hidden=false;
  }catch(e){panel.textContent=e.message}
@@ -83,7 +85,7 @@ $("qcFile").onchange=async()=>{
 };
 for(const type of ["csv","json","svg"])$(type).onclick=()=>{
  if(!report)return;
- const r=report,csv=["series,run,value,center,SD,LCL,UCL,z,status,unit",...(r.base||[]).map((v,i)=>["baseline",i+1,v].join(",")),...r.points.map(p=>["new",p.run,p.value,r.center,r.sd,r.lower,r.upper,p.z,p.flag,'"'+(/^[=+@-]/.test(r.unit)?"'":"")+r.unit.replaceAll('"','""')+'"'].join(","))].join("\n");
+ const r=report,csv=["series,run,value,center,SD,LCL,UCL,z,status,rules,unit",...(r.base||[]).map((v,i)=>["baseline",i+1,v].join(",")),...r.points.map(p=>["new",p.run,p.value,r.center,r.sd,r.lower,r.upper,p.z,p.flag,r.rules,'"'+(/^[=+@-]/.test(r.unit)?"'":"")+r.unit.replaceAll('"','""')+'"'].join(","))].join("\n");
  const data=type==="csv"?csv:type==="json"?JSON.stringify(r,null,2):$("plot").outerHTML;
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",json:"application/json",svg:"image/svg+xml"}[type]}));a.download="metrilite-qc."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };

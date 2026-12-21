@@ -63,7 +63,7 @@
   if(id==="pairs"&&byId("hint")?.textContent.startsWith("Imported"))return "Paste one response per imported level in order, or replace both columns.";
   return hints[id]||(!id&&e.type==="checkbox"?hints.skip:"");
  }
- const selector="input,select,textarea";
+ const selector="input,select,textarea,button[data-help]";
  const tip=document.createElement("div");
  tip.id="mlTip";tip.hidden=true;tip.setAttribute("aria-hidden","true");document.body.append(tip);
  const descriptions=new WeakMap();
@@ -78,7 +78,7 @@
  }
  function hide(){clearTimeout(timer);active=null;tip.hidden=true}
  function show(e,delay){
-  hide();const text=describe(e);if(!text||e.disabled)return;
+  hide();if(e.matches("button.active,button[aria-pressed=true]"))return;const text=describe(e);if(!text||e.disabled)return;
   active=e;timer=setTimeout(()=>{
    if(!e.isConnected||!e.getClientRects().length)return;
    const r=e.getBoundingClientRect(),v=window.visualViewport;
@@ -97,7 +97,7 @@
  document.addEventListener("pointerover",e=>{if(e.pointerType!=="touch"&&e.target.matches(selector))show(e.target,280)});
  document.addEventListener("pointerout",e=>{if(active===e.target&&e.pointerType!=="touch")hide()});
  document.addEventListener("focusin",e=>{if(e.target.matches(selector))show(e.target,120);else hide()});
- document.addEventListener("focusout",hide);
+ document.addEventListener("focusout",hide);document.addEventListener("click",e=>{if(e.target.closest("button"))hide()});
  document.addEventListener("pointerdown",e=>{if(!e.target.matches(selector))hide();else if(e.pointerType==="touch")show(e.target,200)});
  document.addEventListener("keydown",hide);
  document.addEventListener("input",hide,true);
