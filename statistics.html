@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>Descriptive Statistics | Metrilite</title>
+<link rel="stylesheet" href="metrilite.css"></head><body class="calc"><header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html#"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav class="links"><a href="index.html#">Home</a><a href="index.html#tools">Tools</a><a href="index.html#sectors">Sectors</a><a href="standards.html">Standard prep</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav>
+<div class="navtools"><a href="index.html#tools">All tools</a><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button></div>
+</div></header><script src="theme.js"></script><main><h1>Descriptive <span class="gradient">statistics</span></h1>
+<p>Explore the spread of repeated measurements. Replace the example with your own readings.</p>
+<section class="card"><div class="card-body"><div>
+<label for="series">Measurements in one unit</label>
+<textarea id="series" rows="5" spellcheck="false">9.98
+10.02
+10.01
+9.99
+10.00</textarea>
+<p>Paste a column or separate values with spaces, commas or semicolons. Use a decimal point. Commas always separate readings.</p>
+<button id="example">Load example</button> <button id="clear">Clear</button>
+</div><div class="outputs" aria-live="polite" id="summary"></div></div>
+<div id="results"><div class="group" id="metrics"></div>
+<h2>Readings in input order</h2><p>The dashed line marks the mean. The vertical scale fits your readings.</p>
+<div class="plotwrap"><svg id="plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" role="img" aria-label="Readings by observation number with mean line"></svg></div>
+<div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button><button id="svg">Save chart · SVG</button></div></div>
+<details><summary>Formulas and assumptions</summary><p>Mean = Σxᵢ / n. Sample variance s² = Σ(xᵢ − mean)² / (n − 1). Sample SD = √s². Standard error of the mean = s / √n for independent observations with the same variance. Range = maximum − minimum. The median is the middle ordered value or the average of the two middle values.</p>
+<p>RSD = 100 × s / |mean|. It is undefined at zero and unstable near zero. Interpret only for measurements with a meaningful zero. Variance uses squared units. No readings are excluded. Display values are rounded to eight significant digits.</p></details>
+<details class="refs"><summary>Statistical references</summary><p><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm">NIST/SEMATECH — Measures of Location</a><br><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">NIST/SEMATECH — Measures of Scale</a></p></details>
+</section></main><div class="warning">Check the measurement units and sampling design before interpreting results.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
+<script src="metrilite-core.js"></script><script src="statistics.js"></script><script>
+const $=id=>document.getElementById(id);
+const names={n:"Readings",mean:"Mean",median:"Median",sd:"Sample SD",rsd:"RSD (%)",variance:"Sample variance",min:"Minimum",max:"Maximum",range:"Range",se:"Standard error"};
+let record;
+function chart(v,r){
+ const x=i=>145+490*i/(r.n-1),y=a=>r.range?184-150*((a-r.min)/r.range):109;
+ const points=v.map((a,i)=>x(i)+","+y(a)).join(" ");
+ const labels=(r.range?[r.max,r.min]:[r.mean]).map(a=>'<text x="130" y="'+(y(a)+5)+'" text-anchor="end">'+fmt(a)+'</text>').join("");
+ $("plot").innerHTML=`<rect width="660" height="230" rx="16" fill="#f5f8ff"/><g font-family="system-ui" font-size="15" fill="#334264">${labels}<text x="144" y="216">1</text><text x="390" y="216" text-anchor="middle">Observation</text><text x="640" y="216" text-anchor="end">${r.n}</text><text x="145" y="20">Mean · ${fmt(r.mean)}</text></g><path d="M145 ${y(r.mean)}H635" stroke="#8852d6" stroke-width="2" stroke-dasharray="6 5"/><polyline points="${points}" stroke="#246bff" stroke-width="2" fill="none"/>`+(v.length<90?v.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a)}" r="4" fill="#246bff"><title>${i+1} · ${a}</title></circle>`).join(""):"");
+}
+function update(){
+ try{
+ const readings=readSeries($("series").value),r=summarize(readings);
+ record={schema:"metrilite.statistics.v1",readings,summary:r};
+ $("summary").innerHTML='<div class="result-label">Mean</div><div class="result-value">'+fmt(r.mean)+'</div>'+r.n+' readings · Sample SD '+fmt(r.sd)+'<p>RSD '+(r.rsd===null?'undefined at zero mean':fmt(r.rsd)+'%')+'</p>';
+ $("metrics").innerHTML=["median","variance","se","min","max","range"].map(k=>'<div><small>'+names[k]+'</small><h3>'+fmt(r[k])+'</h3></div>').join("");
+ chart(readings,r);$("results").hidden=false;
+ }catch(e){record=null;$("summary").textContent=e.message;$("results").hidden=true}
+}
+$("series").oninput=update;
+$("clear").onclick=()=>{$("series").value="";update();$("series").focus()};
+$("example").onclick=()=>{$("series").value=$("series").defaultValue;update()};
+for(const type of ["csv","json","svg"])$(type).onclick=()=>{
+ if(!record)return;
+ const csv=["observation,value,statistic,result",...Array.from({length:Math.max(10,record.readings.length)},(_,i)=>{
+ const k=Object.keys(names)[i];return [i<record.readings.length?i+1:"",record.readings[i],names[k],record.summary[k]??(k?"undefined":"")].join(",")})].join("\n");
+ const data=type==="svg"?$("plot").outerHTML:type==="csv"?csv:JSON.stringify(record,null,2);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",json:"application/json",svg:"image/svg+xml"}[type]}));a.download="metrilite-statistics."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+update();
+</script></body></html>

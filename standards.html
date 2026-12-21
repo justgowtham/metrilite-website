@@ -5,58 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f8fc">
 <title>Standard Preparation | Metrilite</title>
-<style>
-:root{--bg:#f5f8ff;--panel:rgba(255,255,255,.78);--text:#101a39;--muted:#5c6b8d;--line:rgba(91,126,205,.16);--blue:#246bff;--cyan:#39c8ff;--violet:#7958ff;--shadow:0 18px 55px rgba(54,91,171,.11)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 78% 12%,#d9e9ff 0,transparent 33%),radial-gradient(ellipse at 5% 45%,#e9e5ff 0,transparent 30%),var(--bg);line-height:1.5}
-a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{max-width:1240px;margin:auto;padding:0 28px}.nav{position:sticky;top:0;z-index:20;background:rgba(246,249,255,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:25px;letter-spacing:-1px}.logo{width:40px;height:36px;display:flex;align-items:center;gap:3px}.logo i{display:block;width:11px;height:29px;border-radius:8px;background:linear-gradient(160deg,#55d7ff,#2458ff);transform:skew(-25deg)}.logo i:nth-child(2){height:35px;background:linear-gradient(160deg,#7b75ff,#218cff)}.logo i:nth-child(3){height:25px;background:linear-gradient(160deg,#42d4ff,#7055ff)}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.1px;color:var(--muted);margin-top:-5px}.gradient{background:linear-gradient(100deg,#2375ff,#5a50f5 65%,#b34cff);-webkit-background-clip:text;background-clip:text;color:transparent}body.dark{--bg:#080f23;--panel:rgba(19,30,57,.78);--text:#edf3ff;--muted:#a1b1d2;--line:rgba(133,164,235,.18);--shadow:0 18px 55px rgba(0,0,0,.25);background:radial-gradient(ellipse at 78% 12%,#152e58 0,transparent 33%),radial-gradient(ellipse at 5% 45%,#1c1745 0,transparent 30%),var(--bg)}
-body{min-height:100vh;font-size:14px;--surface:#fff;--tint:#eef4ff;--accent:#205ad7}
-body.dark{color-scheme:dark;--surface:#131f3b;--tint:#1b3059;--accent:#97bcff}
-.dark .nav{background:#091229ea}.dark .gradient{background-image:linear-gradient(100deg,#69baff,#b694ff)}
-nav,.history-head{display:flex;align-items:center;gap:22px;justify-content:space-between}
-nav a,p,footer,.notice,.result-sub,small,.history-item span+span{color:var(--muted)}
-button,select,summary{cursor:pointer}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px}
-button:hover,.tab.active,nav a:hover,summary:hover,.refs a{color:var(--accent);border-color:var(--blue)}
-:focus-visible{outline:3px solid #529bff;outline-offset:2px}
-#theme,#swapBtn{font-size:22px;width:42px;height:42px;padding:0;border-radius:50%}
-main,footer{max-width:1096px;margin:auto;padding:0 28px}
-h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;line-height:1.12;margin:42px 0 26px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.tab{background:transparent;border-color:transparent;color:var(--muted);font-weight:550;border-radius:24px}
-.tab.active{background:var(--surface);box-shadow:0 4px 15px #3561c311;border-color:var(--line)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow);min-width:0}
-.card-body,.side-stack{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
-.side-stack{margin-top:20px;gap:20px}
-h2,h3{margin:0;letter-spacing:-.035em;font-size:21px}h3{font-size:18px}p{margin:6px 0 16px}
-.fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px 10px;align-items:end}
-.full,.wide{grid-column:1/-1}label{display:block;color:var(--muted);font-size:13px;font-weight:550;margin-bottom:6px}
-input,select{width:100%;height:48px;min-width:0}#amount{font-size:23px;font-weight:600;height:54px}
-#swapBtn{margin-bottom:3px;color:var(--accent)}
-.result{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,var(--tint),#8967ff14),var(--surface);border-radius:18px;padding:26px;min-height:260px;display:flex;flex-direction:column;justify-content:center;padding-bottom:76px}
-.result svg{position:absolute;bottom:0;left:0;width:100%;height:94px;z-index:-1}
-.result-label{font-size:12px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.result-value{font-size:clamp(29px,3vw,42px);letter-spacing:-.05em;line-height:1.15;font-weight:700;overflow-wrap:anywhere;margin:12px 0 6px}
-.notice{font-size:13px;margin-top:14px}.notice:not(.ok){color:#b44314}.dark .notice:not(.ok){color:#ffbe85}
-details{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}summary{font-weight:550}
-.quick,.prefix-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick button,.action{font-size:13px;color:var(--accent)}
-.prefix-grid{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.prefix,.history-item{display:flex;justify-content:space-between;gap:6px;padding:10px;background:var(--tint);border-radius:10px}.prefix span{color:var(--accent)}
-.history-item{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-size:13px;overflow-wrap:anywhere}
-footer{font-size:12px;padding-block:28px 40px}
-[hidden]{display:none!important}
-@media(max-width:860px){.card-body,.side-stack{grid-template-columns:100%;gap:18px}.result{min-height:198px}.result svg{height:65px}.tabs{gap:4px}.tab{padding:8px 11px;font-size:13px}}
-@media(max-width:540px){.wrap,main,footer{padding-inline:16px}.navin{height:67px}.brand{font-size:21px;gap:7px}.brand small{font-size:9px}.logo{transform:scale(.82)}nav{gap:10px;font-size:13px}h1{margin:26px 0 18px}.card,.result{padding:18px;border-radius:18px}.result{padding-bottom:55px;min-height:185px}.fields{gap:10px 6px}select{padding-inline:6px}.quick button{padding:10px 3px;font-size:12px}.tab{padding:8px}.history-item{flex-wrap:wrap}}
-@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr) auto}.fields>.field:not(.full){grid-column:1}#swapBtn{grid-row:2/4;grid-column:2;align-self:center;transform:rotate(90deg)}.brand small{letter-spacing:0}nav{gap:6px}}.refs{overflow-wrap:anywhere}
-.group{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0}
-.group label{min-width:0}.group input,.group select{margin-top:6px;color:var(--text);font-size:16px}
-section.card{margin-bottom:18px}.outputs{background:var(--tint);padding:20px;border-radius:16px;overflow-wrap:anywhere}
-.outputs strong{font-size:25px;letter-spacing:-.04em;color:var(--accent)}
-table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
-th,td{padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:13px}
-td:nth-child(3){color:var(--accent);font-weight:650}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
-.controls a{color:var(--accent)}#error{color:var(--text);border-left:3px solid #ed9756;padding:14px}
-</style></head><body><header class="nav"><div class="wrap navin">
-<a class="brand" href="https://www.metrilite.com/"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
-<nav><a href="index.html#tools">← All tools</a><button id="theme" aria-label="Toggle dark mode">☾</button></nav></div></header><main><h1>Standard <span class="gradient">preparation</span></h1>
+<link rel="stylesheet" href="metrilite.css"></head><body class="calc"><header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html#"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav class="links"><a href="index.html#">Home</a><a href="index.html#tools">Tools</a><a href="index.html#sectors">Sectors</a><a href="standards.html">Standard prep</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav>
+<div class="navtools"><a href="index.html#tools">All tools</a><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button></div>
+</div></header><script src="theme.js"></script><main><h1>Standard <span class="gradient">preparation</span></h1>
 <p>Plan a single-analyte calibration series from a weighed reference material. Values below start as an example.</p>
 <section class="card"><h2>01 &nbsp; Stock solution</h2>
 <div class="group"><label>Material weighed (mg)<input id="mass" type="number" step="any" min="0" value="100"></label><label>Certified purity (%)<input id="purity" type="number" step="any" min="0" value="99.5"></label><label>Final stock volume (mL)<input id="stockVol" type="number" step="any" min="0" value="100"></label></div><div class="group"><label>Source for calibration<select id="source"><option value="mid">Intermediate solution</option><option value="stock">Direct from stock</option></select></label><label>Intermediate (mg/L)<input id="mid" type="number" step="any" min="0" value="100"></label><label>Final intermediate volume (mL)<input id="midVol" type="number" step="any" min="0" value="100"></label></div>
@@ -71,7 +24,7 @@ td:nth-child(3){color:var(--accent);font-weight:650}
 <details><summary>Formulas and assumptions</summary><p>Stock (mg/L) = mass (mg) × purity (%) ÷ 100 × 1000 ÷ final volume (mL). Purity must represent the analyte mass fraction as weighed. No further moisture, salt or potency correction is applied.</p>
 <p>Transfer volume = target concentration × final volume ÷ source concentration. Bring each solution to its final volume. Serial plans work backwards, adding the transfer needed for the next level to the amount retained. Prepare in the order shown. No allowance for losses or dead volume. Check that your equipment can measure every specified volume. Prepare blanks separately.</p></details>
 <details class="refs"><summary>References</summary><p><a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax Chemistry 2e, §3.3 — Dilution</a><br><a href="https://www.bipm.org/en/publications/si-brochure">BIPM — SI Brochure</a></p></details>
-</section></main><footer>Planning aid only. Confirm the certificate basis and your method requirements before use.</footer>
+</section></main><div class="warning">Planning aid only. Confirm the certificate basis and your method requirements before use.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
 <script src="metrilite-core.js"></script><script src="standards.js"></script><script>
 const $=id=>document.getElementById(id);
 let report;
@@ -102,5 +55,5 @@ for(const type of ["json","csv"])$(type).onclick=()=>{
  const csv=["mass_mg,purity_percent,stock_mL,stock_mg_L,intermediate_mg_L,intermediate_mL,stock_transfer_mL,mode,from_mg_L,target_mg_L,transfer_mL,prepare_mL,retain_mL",...r.rows.map(row=>[i.mass,i.purity,i.stockVol,r.stock,i.mid,i.midVol,r.intermediate,i.serial?"serial":"independent",...Object.values(row)].join(","))].join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([type==="csv"?csv:JSON.stringify(report,null,2)],{type:type==="csv"?"text/csv":"application/json"}));a.download="standards."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 };
-$("theme").onclick=()=>{$("theme").textContent=document.body.classList.toggle("dark")?"☀":"☾"};
+
 </script></body></html>
