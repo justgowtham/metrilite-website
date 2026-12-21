@@ -22,7 +22,10 @@ function makeBudget(method,lines,k,rw=null){
  }else{
   if(!(Number.isFinite(rw)&&rw>0))throw Error("Enter the within-lab standard uncertainty in percent.");
   add("Within laboratory",rw);
-  if(method==="one"){
+  if(method==="known"){
+   if(!(lines[0][0]>=0&&Number.isFinite(lines[0][0])))throw Error("Enter the evaluated standard uncertainty of bias.");
+   add("Bias uncertainty",lines[0][0]);
+  }else if(method==="one"){
    if(lines.length!==1)throw Error("Use one row for a single CRM.");
    const [bias,s,n,ref]=lines[0];
    if(!(Number.isFinite(bias)&&s>=0&&Number.isSafeInteger(n)&&n>=2&&ref>=0))throw Error("Check SD, count and reference uncertainty.");

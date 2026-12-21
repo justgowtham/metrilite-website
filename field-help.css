@@ -1,0 +1,12 @@
+/* Keep a dedicated arrow gutter even when controls wrap to a new line. */
+body.calc main select,body .directory .filters select{padding-inline-end:44px;background-position:right 14px center;background-size:16px 16px;box-sizing:border-box;max-inline-size:100%;min-inline-size:0}
+body.calc main .pastebar select[aria-label="Decimal format"]{width:min(100%,16rem);flex:0 1 16rem;max-width:100%;min-width:0;padding:0 44px 0 14px;height:42px;line-height:normal;white-space:nowrap;background-position:right 14px center}
+body.calc main .pastebar>div{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;min-width:0}
+body.calc main .pastebar label{margin:0}
+body.calc main .pastebar label input[type=checkbox]{margin:0}
+body.calc main .pastebar button{min-height:42px}
+#mlTip{position:fixed;z-index:10000;pointer-events:none;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;background:#142446;color:#f8fbff;border:1px solid #698bce6b;box-shadow:0 6px 24px #16275729;border-radius:13px;font:500 13px/1.45 system-ui;overflow-wrap:anywhere;letter-spacing:0}
+#mlTip[hidden]{display:none}
+.dark #mlTip{background:#e7efff;color:#10224c;border-color:#afc2ff}
+@media(max-width:500px){body.calc main .pastebar select[aria-label="Decimal format"]{flex-basis:100%;width:100%;font-size:16px}}
+@media(forced-colors:active){body.calc main select,body .directory .filters select{appearance:auto;background-image:none;padding-inline-end:8px}}
