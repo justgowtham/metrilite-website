@@ -6,6 +6,8 @@
  function filter(){
   const terms=query.value.toLowerCase().trim().split(/\s+/);
   let count=0;
+  const guide=document.querySelector('a[href^="uncertainty.html"]');
+  if(guide)guide.href="uncertainty.html"+(sector.value?"?field="+encodeURIComponent(sector.value):"");
   for(const group of document.querySelectorAll(".collection")){
    let shown=0;
    for(const item of group.querySelectorAll(".home-card")){

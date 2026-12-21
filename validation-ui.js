@@ -53,6 +53,9 @@ function update(){
  if(r.results.clamped)add("p","Negative estimated between-run variance was set to zero.");
  add("p",r.decision);
  plot(r.series,mode==="ip"?"Run means by run":key==="rsd"?"Results by observation":"Recovery (%) by observation");
+ const link=$("budgetLink");
+ link.hidden=mode!=="crm"&&!(mode==="ip"&&r.results.rsd>0);
+ if(!link.hidden)link.href="uncertainty.html#"+new URLSearchParams(mode==="crm"?{from:"crm",bias:r.results.relativeBias,s:r.results.sdRecovery,n:r.results.n}:{from:"ip",rw:r.results.rsd});
  record=r;$("visual").hidden=false;
  }catch(e){box.textContent=e.message}
 }

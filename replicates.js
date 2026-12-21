@@ -32,6 +32,10 @@ function update(){
  sub.textContent=results.n+" readings · "+(limits?"Blank response SD ":"Sample SD ")+fmt(results.sd)+(limits?"":" · df "+(results.n-1));
  box.append(sub);
  record={schema:limits?"metrilite.limits.v1":"metrilite.typeA.v1",unit,readings,results};
+ if(!limits){
+ const a=$("budgetLink");a.hidden=!(results.uMean>0);
+ a.href="uncertainty.html#"+new URLSearchParams({from:"mean",u:results.uMean,unit});
+ }
  $("exports").hidden=false;
  }catch(e){box.textContent=e.message}
 }
