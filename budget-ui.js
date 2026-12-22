@@ -185,6 +185,14 @@
  else if(t.from==="lab"){set("sr",t.rw);precision="between";view="top";$("suitable").checked=false;tags.push("between-lab RSD")}
  else if(t.from==="crm"){view="top";precision="within";bias="one";set("biasPct",t.bias);set("sd",t.s);set("n",t.n);set("refU","");tags.push("CRM bias, SD and n")}
  else if(t.from==="spike"){view="top";precision="within";bias="spike";set("recoveries",t.values.join("\n"));$("matrix").checked=false;set("stockU","");set("volU","");tags.push("spike recoveries")}
+ else if(t.from==="equipment"){
+ if(!Number.isFinite(t.amount))throw Error("Choose a GUM source JSON.");
+ const unit=$("unit").value.trim();
+ if(unit&&unit!==t.unit)throw Error("Certificate uses "+t.unit+". Check unit conversion and sensitivity before combining sources.");
+ const components=[...$("components").children];
+ if(components.some(row=>row.querySelector("input").value===t.label))throw Error("This certificate point is already in the budget.");
+ view="gum";part(t.label,"U",t.amount,1,t.k);set("unit",t.unit);tags.push(t.label+" · "+t.unit+" · confirm sensitivity 1 and avoid double counting")
+ }
  else if(["mean","repeat"].includes(t.from)){
  view="gum";const label=t.from==="mean"?"Mean":"Repeatability";
  const row=[...$("components").children].find(row=>row.querySelector("input").value===label);
@@ -239,7 +247,7 @@
  }catch{}
  defaults();switchUI();
  const q=new URLSearchParams(location.hash.slice(1));
- if(q.has("from")){
+ if(q.has("from")&&q.get("from")!=="equipment"){
  const t=Object.fromEntries(q);
  if(t.from==="spike")t.values=(t.values||"").split(",");
  importItems([t]);

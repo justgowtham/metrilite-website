@@ -104,7 +104,7 @@
  document.addEventListener("change",()=>document.querySelectorAll(selector).forEach(describe));
  document.addEventListener("scroll",hide,true);
  window.addEventListener("resize",hide);
- const host=document.getElementById("components");
+ const host=document.getElementById("components")||document.getElementById("entries");
  if(host)new MutationObserver(changes=>{
   for(const change of changes){
    for(const n of change.removedNodes)n.querySelectorAll?.(selector).forEach(e=>descriptions.get(e)?.remove());

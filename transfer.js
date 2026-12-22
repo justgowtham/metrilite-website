@@ -1,4 +1,13 @@
 function transferStudy(r){
+ if(r.schema==="metrilite.material.v1"){
+ const day=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+ if(r.kind!=="CRM"||r.basis!=="mg/L"||!(r.value>0&&Number.isFinite(r.value))||!r.until||r.until<day||!/^\d{4}-\d{2}-\d{2}$/.test(r.until)||new Date(r.until).toISOString().slice(0,10)!==r.until)throw Error("Select a current CRM concentration with expanded uncertainty.");
+ r={schema:"metrilite.certificate.v1",unit:r.basis,id:r.id,cert:r.ref,point:r.value+" mg/L",U:r.U,k:r.k}
+ }
+ if(r.schema==="metrilite.certificate.v1"){
+ if(![r.unit,r.id,r.cert,r.point].every(x=>typeof x==="string"&&x.trim())||r.unit.length>30||![r.U,r.k,r.U/r.k].every(n=>Number.isFinite(n)&&n>0))throw Error("Invalid certificate component.");
+ return {from:"equipment",unit:r.unit.trim(),amount:r.U,k:r.k,label:[r.id,r.cert,r.point].join(" · ")};
+ }
  if(r.schema==="metrilite.typeA.v1"){
  const s=summarize(r.readings);return {from:"mean",u:s.se,unit:String(r.unit||"").slice(0,30)};
  }
