@@ -8,7 +8,7 @@
  function render(){
   const terms=field.value.trim().toLowerCase().split(/\s+/);
   popup.replaceChildren();
-  const rows=(globalThis.MLSector?.search(items)||items).filter(([label,url,tags])=>terms.every(t=>(label+" "+tags).toLowerCase().includes(t)));
+  const rows=(globalThis.MLSector?.search(items)||items).filter(([label,url,tags])=>terms.every(t=>(globalThis.mlMatch||((a,b)=>a.toLowerCase().includes(b)))(label+" "+tags+" "+(globalThis.mlText?.(label)||""),t)));
   for(const [label,url,tags,category] of rows){
    const a=document.createElement("a"),small=document.createElement("small");
    a.href=url;a.textContent=label;small.textContent=category;a.append(small);popup.append(a);

@@ -1,6 +1,7 @@
 (()=>{
  const query=document.getElementById("query"),sector=document.getElementById("sector");
  const scope=globalThis.MLSector;
+ 
  if(scope){
  const heading=document.querySelector('main h1');
  heading.innerHTML=scope.name.split(' & ').map((s,i)=>i?'<span class="gradient">'+s+'</span>':s).join(' &amp; ');
@@ -18,6 +19,7 @@
  for(const a of quality.querySelectorAll('a[href*="audit.html"],a[href="dashboard.html"]'))audit.lastChild.append(a);
  quality.after(audit);
  }
+ for(const card of document.querySelectorAll('.home-card'))card.dataset.english=card.textContent;
  const params=new URLSearchParams(location.search);
  sector.value=params.get("sector")||"";
  if(!sector.value)sector.value="";
@@ -30,8 +32,8 @@
    let shown=0;
    for(const item of group.querySelectorAll(".home-card")){
     const sectors=item.dataset.sectors.split(" ");
-    const text=(group.querySelector("h2").textContent+" "+item.textContent+" "+item.dataset.tags).toLowerCase();
-    item.hidden=!((scope||!sector.value||sectors.includes("all")||sectors.includes(sector.value))&&terms.every(t=>text.includes(t)));
+    const text=(group.querySelector("h2").textContent+" "+item.textContent+" "+item.dataset.english+" "+item.dataset.tags).toLowerCase();
+    item.hidden=!((scope||!sector.value||sectors.includes("all")||sectors.includes(sector.value))&&terms.every(t=>globalThis.mlMatch?mlMatch(text,t):text.includes(t)));
     if(!item.hidden)shown++;
    }
    group.hidden=!shown;count+=shown;

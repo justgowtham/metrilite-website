@@ -1,0 +1,36 @@
+.nav .mlToggle{display:flex;gap:3px;width:auto;min-width:36px;padding:0 7px;font-size:11px;font-weight:700;align-items:center;justify-content:center}
+.nav .mlToggle svg{width:18px;height:18px}
+#mlLanguages{width:min(440px,92vw);max-height:88dvh;border:1px solid var(--line);background:var(--surface,#fff);color:inherit;border-radius:22px;padding:24px;box-shadow:0 18px 80px #10215433;font:inherit}
+.dark #mlLanguages{background:#121e36;color:#eff4ff;color-scheme:dark}
+#mlLanguages::backdrop{background:#08163077;backdrop-filter:blur(4px)}
+#mlLanguages button,#mlLanguages select{color:inherit;font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:transparent;padding:12px;text-align:start;min-width:0;height:auto}
+#mlLanguages select{width:100%;margin-block:18px;padding-inline-end:35px;appearance:auto;background-image:none}
+#mlLanguages div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+#mlLanguages button:hover,#mlLanguages button[aria-pressed=true]{border-color:#688aff;background:#6385ff1a}
+#mlLanguages .mlClose{float:inline-end;padding:0 8px;font-size:21px}
+#mlLanguages p{font-size:13px;line-height:1.55;margin:16px 0 0}
+html:not([lang=en]) :is(h1,h2,h3,.home-card,.btn,.tab){overflow-wrap:anywhere;white-space:normal}
+html:not([lang=en]) .nav .links{gap:13px}
+html:not([lang=en]) .navin{gap:10px}
+html:not([lang=en]) .tabs{flex-wrap:wrap}
+[dir=rtl] :is(input,textarea,.result-value,svg,code,pre){direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(input[type=search],input[type=text]){direction:rtl;text-align:start}
+[dir=rtl] select{background-position:left 14px center!important;padding-inline:12px 40px!important}
+[dir=rtl] .matches{left:0;right:auto}
+[dir=rtl] :is(h1,h2,h3,p,button){line-height:1.5}
+@media(max-width:1250px){.nav .links{display:none!important}.nav .menuButton{display:flex!important}.nav .mobileMenu:not([hidden]){display:flex;flex-direction:column}}
+@media(max-width:650px){.nav .mlToggle span{display:none}.nav .mlToggle{padding:0;min-width:30px}.nav .navtools{gap:4px}.nav .navin{gap:4px}}
+@media(max-width:390px){.nav .brand small{display:none}.nav .brand{font-size:16px}.nav .navtools button{width:31px;min-width:28px}.nav .wrap{padding-inline:8px}}
+html[lang=ar] body{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:normal}
+html[lang=ar] body :is(h1,h2,h3,.eyebrow,.btn,.brand,.tab,button,.logo,.result-label){letter-spacing:normal;text-transform:none}
+html[lang=ar] .nav .brand small{line-height:1.55;margin-top:0}
+html[lang=ar] :is(.lead,.home-card p,main p,main label,main li){line-height:1.8}
+html[lang=ar] :is(.nav .brand,.nav .brand small,.result-value,code,pre,svg,.nav .mlToggle){unicode-bidi:isolate}
+html[lang=ar] .nav .brand,html[lang=ar] .nav .mlToggle{direction:ltr}
+html[lang=ar] :is(.result-value,td:has(input[type=number]),.outputs input[type=number]){direction:ltr;text-align:right}
+html[lang=ar] :is(.tab,.btn,main button){height:auto;min-height:40px;white-space:normal}
+html[lang=ar] :is(.nav .links,.nav .mobileMenu,.sectorNav,main label){text-align:right}
+html[lang=ar] #mlLanguages select{background-image:none!important}
+html[lang=ar] :is(.nav .search,.finder input){padding-inline:38px 14px!important;text-align:right}
+html[lang=ar] :is(.searchArea,.finder)>svg{right:12px;left:auto}
+html[lang=ar] .nav .mobileMenu{left:0;right:auto}

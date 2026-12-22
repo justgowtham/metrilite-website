@@ -16,7 +16,8 @@ function draw(){
  for(const k of (group.value==='all'?Object.values(groups).flat():groups[group.value].slice()).sort((a,b)=>Number(b===focus)-Number(a===focus))){
  const [title,desc]=topics[k];
  const keywords={whys:'5 why five whys RCA CAPA',fishbone:'ishikawa RCA diagram CAPA',register:'NC NCR CAPA',effectiveness:'CAPA closure',investigation:'CAPA NCR',reference:'CRM lot inventory',interval:'equipment calibration',asset:'qualification equipment',checks:'equipment verification',certificate:'calibration traceability',cause:'rca investigation why',capa:'capa nonconformity effectiveness',sop:'procedure approval',trace:'calibration certificate uncertainty',method:'validation verification protocol'};
- if(!terms.every(t=>[title,desc,k,keywords[k],test,change].join(' ').toLowerCase().includes(t)))continue;
+ const fields=[title,desc,k,keywords[k],test,change],haystack=fields.concat(fields.map(x=>globalThis.mlText?.(x)||x)).join(' ');
+ if(!terms.every(t=>globalThis.mlMatch?mlMatch(haystack,t):haystack.toLowerCase().includes(t)))continue;
  const card=add(grid,'article','','card');card.id=k;
  add(card,'small',String(grid.children.length).padStart(2,'0')+'   /   WORD · DOCX');add(card,'h2',title);add(card,'p',desc);
  add(card,'small','Example · '+((k==='method'||groups.assets.includes(k))?test:change));

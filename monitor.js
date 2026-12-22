@@ -1,5 +1,5 @@
 function datedRuns(text,skip,comma){
- const lines=text.trim().split(/\r\n?|\n/).slice(+skip);
+ const lines=(typeof mlNumbers==='function'?mlNumbers(text):text).trim().split(/\r\n?|\n/).slice(+skip);
  if(!lines.some(s=>/^\s*\d{1,4}[-/]/.test(s)))return null;
  const dates=[],values=[];
  for(const line of lines){

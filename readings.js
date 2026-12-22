@@ -1,6 +1,9 @@
+function mlNumbers(text){
+ return text.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/٫/g,'.').replace(/[؛،]/g,';').replace(/[\u061c\u200e\u200f]/g,'');
+}
 // Read the plain-text clipboard representation only. Preserve tabs in paired data.
 function numericRows(text,comma=false,pairs=false,skip=false){
- let lines=text.replace(/\r\n?/g,"\n").replace(/\u2212/g,"-").replace(/\u0007/g,"\t").split("\n");
+ let lines=mlNumbers(text).replace(/\r\n?/g,"\n").replace(/\u2212/g,"-").replace(/\u0007/g,"\t").split("\n");
  if(skip)lines.shift();
  const out=[];
  for(let i=0;i<lines.length;i++){
