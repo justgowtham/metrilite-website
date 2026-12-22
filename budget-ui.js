@@ -7,9 +7,9 @@
  const val=id=>$(id).valueAsNumber;
  const status=t=>$("source").textContent=t;
  
- uncertaintyGuide.forEach(([name],i)=>$("field").add(new Option(name,i)));
+ uncertaintyGuide.forEach(([name],i)=>(!globalThis.MLSector||MLSector.fields.includes(i))&&$("field").add(new Option(name,i)));
  const sector=new URLSearchParams(location.search).get("field");
- set("field",({clinical:1,mechanical:2,products:4,manufacturing:5,chemical:8,food:7})[sector]||0);
+ set("field",globalThis.MLSector?.fields[0]||({clinical:1,mechanical:2,products:4,manufacturing:5,chemical:8,food:7})[sector]||0);
  function advise(){
  const [,title,note,refs]=uncertaintyGuide[+$("field").value];
  $("advice").textContent=title;$("why").textContent=note;
@@ -175,6 +175,7 @@
 
  function importItems(items){
  const tags=[];
+ if(globalThis.MLSector?.physical&&items.some(t=>!['equipment','mean','repeat'].includes(t.from))){status("Choose a Type A result or equipment certificate for this GUM budget.");return}
  if(fromExample)clear();
  set("decimal","dot");$("skip").checked=false;
  for(const t of items){
@@ -228,7 +229,7 @@
  known:"A routine RSD of 3% and independently evaluated u(bias) of 2% give √(3² + 2²) = 3.606% before expansion.",
  spike:"Six recoveries are compared with 100%. Assume representative matrices, no recovery correction and independent stock and delivery contributions for this example only.",
  lab:"Each row represents a laboratory testing the same material in duplicate. This example assumes the study covers routine conditions and no extra common bias term is needed.",
- gum:"At one concentration, combine independent terms in mg/L. Divide certificate U by 2, convert the rectangular half-width using √3 and propagate the bias correction with sensitivity −1."
+ gum:"Combine independent terms in "+(globalThis.MLSector?.qc[2]||"mg/L")+". Divide certificate U by 2, convert the rectangular half-width using √3 and propagate the bias correction with sensitivity −1."
  };
  function loadExample(target){
  clear();
@@ -236,7 +237,7 @@
  if(view==="top"&&precision==="within")bias=target;
  sample=target;fromExample=true;
  if(target==="gum"){
- $("components").replaceChildren();part("Repeatability","A",0.12);part("Calibration","U",0.4,1,2);part("Resolution","R",0.05);part("Bias correction","B",0.05,-1);set("unit","mg/L")
+ $("components").replaceChildren();part("Repeatability","A",0.12);part("Calibration","U",0.4,1,2);part("Resolution","R",0.05);part("Bias correction","B",0.05,-1);set("unit",globalThis.MLSector?.qc[2]||"mg/L")
  }else if(target==="lab"){
  choose("sr","labs");set("srData","99\t101\n102\t104\n98\t100\n100\t102\n97\t99\n101\t103")
  }else{
@@ -263,7 +264,7 @@
  const recent=$("recent");
  try{
  for(const [id,title] of [["ip","Within-lab RSD"],["crm","CRM bias"],["spike","Recovery"],["lab","Between-lab RSD"]]){
- const data=JSON.parse(sessionStorage.getItem("metrilite.study."+id)||"null");
+ const data=JSON.parse(sessionStorage.getItem("metrilite.study."+(globalThis.MLSector?MLSector.id+".":"")+id)||"null");
  if(!data||data.from!==id)continue;
  const btn=document.createElement("button");
  btn.textContent="Use "+title+" · "+(id==="spike"?data.values.length+" results":fmt(data.rw??data.bias)+"%");
@@ -271,11 +272,11 @@
  }
  if(!recent.hidden){
  const forget=document.createElement("button");forget.textContent="Forget saved studies";
- forget.onclick=()=>{for(const id of ["ip","lab","spike","crm","repeat"])sessionStorage.removeItem("metrilite.study."+id);recent.hidden=true};
+ forget.onclick=()=>{for(const id of ["ip","lab","spike","crm","repeat"])sessionStorage.removeItem("metrilite.study."+(globalThis.MLSector?MLSector.id+".":"")+id);recent.hidden=true};
  recent.append(forget)
  }
  }catch{}
- defaults();switchUI();
+ if(globalThis.MLSector?.gum)view="gum";defaults();switchUI();
  const q=new URLSearchParams(location.hash.slice(1));
  if(q.has("from")&&q.get("from")!=="equipment"){
  const t=Object.fromEntries(q);

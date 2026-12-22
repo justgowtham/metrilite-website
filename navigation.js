@@ -8,12 +8,12 @@
  function render(){
   const terms=field.value.trim().toLowerCase().split(/\s+/);
   popup.replaceChildren();
-  const rows=items.filter(([label,url,tags])=>terms.every(t=>(label+" "+tags).toLowerCase().includes(t)));
+  const rows=(globalThis.MLSector?.search(items)||items).filter(([label,url,tags])=>terms.every(t=>(label+" "+tags).toLowerCase().includes(t)));
   for(const [label,url,tags,category] of rows){
    const a=document.createElement("a"),small=document.createElement("small");
    a.href=url;a.textContent=label;small.textContent=category;a.append(small);popup.append(a);
   }
-  if(!rows.length){const a=document.createElement("a");a.href="tools.html";a.textContent="No matches · Explore all tools →";popup.append(a)}
+  if(!rows.length){const a=document.createElement("a");a.href="tools.html";a.textContent=globalThis.MLSector?"No matches · Sector tools →":"No matches · Explore all tools →";popup.append(a)}
   popup.hidden=false;field.setAttribute("aria-expanded","true");
  }
  field.addEventListener("input",e=>{e.stopPropagation();render()});

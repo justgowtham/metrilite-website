@@ -42,7 +42,7 @@ function update(){
 $("example").onclick=()=>{
  resetFormat();$("values").value=limits?"0.10\n0.12\n0.09\n0.11\n0.13\n0.10":"9.98\n10.02\n10.01\n9.99\n10.00";
  if(limits){$("slope").value=2;$("origin").textContent="Example slope";}
- $("units").value="mg/L";update()
+ $("units").value=globalThis.MLSector?.qc[2]||"mg/L";update()
 };
 document.addEventListener("input",update);update();
 for(const type of ["csv","json"])$(type).onclick=()=>{

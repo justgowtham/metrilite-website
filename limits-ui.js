@@ -48,7 +48,7 @@
  for(const b of buttons)b.onclick=()=>select(b.dataset.limit);
  series.onpaste=e=>{const t=e.clipboardData?.getData("text/plain");if(t){e.preventDefault();series.value=t;update()}};
  q("button").onclick=()=>{series.value="";update()};
- $("example").onclick=()=>{series.value=modes[mode][1];skip.checked=false;decimal.value="dot";slope.value=2;units.value="mg/L";$("origin").textContent="Illustrative data. Verify all inputs.";update()};
+ $("example").onclick=()=>{series.value=modes[mode][1];skip.checked=false;decimal.value="dot";slope.value=2;units.value=globalThis.MLSector?.qc[2]||"mg/L";$("origin").textContent="Illustrative data. Verify all inputs.";update()};
  document.querySelector("main").oninput=e=>{if(e.target===slope)$("origin").textContent="";update()};
  for(const type of ["csv","json"])$(type).onclick=()=>{
  if(!record)return;

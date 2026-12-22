@@ -84,7 +84,8 @@ function reset(){
 $("example").onclick=()=>{
  reset();$("baseline").value="10.1 9.9 10.05 10 10.1 10.2 9.8 9.95 10 10.05 10.15 10.1 9.9 10 10.05 10.1 9.95 10.05 9.9 10.15";
  $("testType").value="Nitrate in water · example";$("testMethod").value="Ion chromatography · demo SOP 01";
- $("monitoring").value=[10.05,10.15,9.95,10.02,10.29,10.6,10.04,10,9.95,10.1].map((v,i)=>"2026-12-"+String(i+1).padStart(2,"0")+"\t"+v).join("\n");$("unit").value="mg/L";$("qcMean").value=10;$("qcSD").value=0.12;update()
+ $("monitoring").value=[10.05,10.15,9.95,10.02,10.29,10.6,10.04,10,9.95,10.1].map((v,i)=>"2026-12-"+String(i+1).padStart(2,"0")+"\t"+v).join("\n");$("unit").value="mg/L";if(globalThis.MLSector){const [t,m,u]=MLSector.qc;$("testType").value=t+" · example";$("testMethod").value=m+" · demo SOP 01";$("unit").value=u}
+ $("qcMean").value=10;$("qcSD").value=0.12;update()
 };
 $("clear").onclick=()=>{reset();update()};
 for(const id of ["baseline","monitoring"])$(id).onpaste=e=>{const t=e.clipboardData?.getData("text/plain");if(t){e.preventDefault();$(id).value=t;update()}};

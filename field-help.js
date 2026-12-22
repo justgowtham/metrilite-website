@@ -1,7 +1,7 @@
 (()=>{
  const hints={
- search:"Find a calculator or sector. Use the arrow keys and Enter to open a match.",
- query:"Type a tool name or keyword to filter this directory.",sector:"Show tools suggested for the selected field.",
+ search:globalThis.MLSector?"Find tools in this sector. Use the arrow keys and Enter to open a match.":"Find a calculator or sector. Use the arrow keys and Enter to open a match.",
+ query:"Type a tool name or keyword to filter this directory.",sector:"Open the chosen sector or return to all tools.",
  decimal:"Match the decimal separator in your pasted numbers. Choose point for 1.25 or comma for 1,25.",
  skip:"Ignore the first pasted row if it contains headings.",
  series:"Paste one set of measurements in the same unit. Each number counts as a reading.",

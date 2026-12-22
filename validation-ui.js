@@ -62,7 +62,7 @@ function update(){
   link.href="uncertainty.html#"+hash;
   link.onclick=e=>{
    if(hash.toString().length>12000){e.preventDefault();alert("Export JSON, then use Import results on the uncertainty page for this large study.");return}
-   try{sessionStorage.setItem("metrilite.study."+mode,JSON.stringify(payload))}catch{}
+   try{sessionStorage.setItem("metrilite.study."+(globalThis.MLSector?MLSector.id+".":"")+mode,JSON.stringify(payload))}catch{}
   };
  }
  record=r;$("visual").hidden=false;
