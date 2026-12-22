@@ -1,6 +1,7 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const titles={known:"Standard uncertainty of bias (%)",gum:"Name, code, magnitude, sensitivity, certificate k",one:"Bias, SD, n, reference u",many:"Bias, reference u",lab:"Relative sR",spike:"Recoveries, stock u, volume u"};
+ let sample=null,fromExample=false;
  let view="top",precision="within",bias="one",record=null,mode;
  const set=(id,x)=>$(id).value=x??"";
  const val=id=>$(id).valueAsNumber;
@@ -45,6 +46,8 @@
  $("add").onclick=()=>{part()[0].focus();update()};
  function switchUI(){
  mode=view==="gum"?"gum":precision==="between"?"lab":bias;
+ $("demoModel").value=mode;
+ if(sample&&mode!==sample){sample=null;status("Example inputs remain. Load this model’s example or clear all for a new study.")}
  for(const [id,visible] of Object.entries({guide:view==="guide",work:view!=="guide",top:view==="top",gum:view==="gum",within:precision==="within",between:precision==="between",known:bias==="known",one:bias==="one",many:bias==="many",spike:bias==="spike"}))$(id).hidden=!visible;
  for(const [id,key,active] of [["approaches","view",view],["precision","p",precision],["bias","b",bias]]){
  for(const button of $(id).querySelectorAll("button")){
@@ -61,7 +64,7 @@
   $(key+"Manual").hidden=choice!=="manual";$(key+"Calc").hidden=choice==="manual";
   for(const b of $(key+"Choice").querySelectorAll("button")){
    b.setAttribute("aria-pressed",String(choice===b.dataset.choice));
-   b.onclick=()=>{choose(key,b.dataset.choice);update()};
+   b.onclick=()=>{sample=null;choose(key,b.dataset.choice);update()};
   }
   if(key!=="crm"){
    $(key+"Label").textContent=choice==="series"?"Long-term readings · one level, one routine result per occasion":"One row per "+(key==="rw"?"run":"laboratory")+" · equal replicate counts";
@@ -112,7 +115,7 @@
  $("preview").textContent=lines.length+" active sources";
  }else if(mode==="lab"){
  rw=choices.sr==="manual"?val("sr"):evidence.sr?.rsd;lines=[[rw]];
- if(!$("suitable").checked)throw Error("Review the study conditions before using between-lab reproducibility.");
+ if(sample!=="lab"&&!$("suitable").checked)throw Error("Review the study conditions before using between-lab reproducibility.");
  }else{
  rw=choices.rw==="manual"?val("rw"):evidence.rw?.rsd;if(!(rw>0))throw Error("Complete the precision section with a positive RSD.");
  if(mode==="one"){
@@ -120,12 +123,12 @@
  if(!lines[0].every(Number.isFinite))throw Error("Complete the CRM fields, including its reference uncertainty.");
  }else if(mode==="known")lines=[[val("knownBias")]];else if(mode==="many")lines=parse($("multi").value);
  else{
- if(!$("matrix").checked)throw Error("Check whether the recovery model applies.");
+ if(sample!=="spike"&&!$("matrix").checked)throw Error("Check whether the recovery model applies.");
  lines=[[numericRows($("recoveries").value,$("decimal").value==="comma",false,$("skip").checked),val("stockU"),val("volU")]];
  }
  }
  const r=makeBudget(mode,lines,val("coverage"),rw);
- r.evidence=evidence;r.unit=mode==="gum"?$("unit").value.trim():"%";r.field=uncertaintyGuide[+$("field").value][0];
+ r.example=fromExample;r.evidence=evidence;r.unit=mode==="gum"?$("unit").value.trim():"%";r.field=uncertaintyGuide[+$("field").value][0];
  r.reference=mode==="known"?"User-supplied standard uncertainty":mode==="gum"?"JCGM 100:2008":"NT TR 537 ed. 4 §"+(mode==="lab"?"7":mode==="spike"?"6.3":"6.1");
  render(r);record=r;$("analysis").hidden=false;
  }catch(e){partial(e.message)}
@@ -133,7 +136,7 @@
   function render(r){
   const area=$("output");area.replaceChildren();
   function add(c,t){const node=document.createElement("div");node.className=c;node.textContent=t;area.append(node)}
-  add("result-label","Expanded uncertainty U");add("result-value",fmt(r.expanded)+" "+r.unit);
+  if(r.example)add("result-label","Illustrative example · verify before use");add("result-label","Expanded uncertainty U");add("result-value",fmt(r.expanded)+" "+r.unit);
   add("","Combined standard u = "+fmt(r.uc)+" "+r.unit);
   if(mode==="gum")add("",r.parts.length+" active sources · Blank rows excluded");
   if(r.uBias!==undefined)add("","u(bias) = "+fmt(r.uBias)+" %");
@@ -148,7 +151,7 @@
   svg.setAttribute("viewBox","0 0 720 "+ht);
   draw("rect",{width:720,height:ht,fill:"#f5f8ff",rx:18});
   function label(x,y,text){draw("text",{x,y,fill:"#334264","font-family":"system-ui","font-size":14},text)}
-  label(20,25,"Metrilite · Variance share (%)");
+  label(20,25,(r.example?"Illustrative · ":"")+"Metrilite · Variance share (%)");
   r.parts.forEach((p,i)=>{
    const tr=document.createElement("tr");
    for(const x of [p.label,p.u,p.c,p.term,p.percent]){const td=document.createElement("td");td.textContent=typeof x==="string"?x:fmt(x);tr.append(td)}
@@ -163,7 +166,7 @@
  for(const type of ["csv","json","svg"])$(type).onclick=()=>{
   if(!record)return;
   const r=record;
-  const rows=[["Model",mode],["Guidance field",r.field],["Reference",r.reference],["Unit",r.unit],["Coverage factor",r.k],["Combined u",r.uc],["Expanded U",r.expanded],[r.method==="lab"?"Reproducibility RSD":"Within-lab u",r.rw],["u(bias)",r.uBias],[],["Input",titles[r.method]],...r.lines,[],["Source","u","Sensitivity","Absolute contribution","Variance share (%)"],...r.parts.map(p=>Object.values(p))];
+  const rows=[["Example data",String(r.example)],["Model",mode],["Guidance field",r.field],["Reference",r.reference],["Unit",r.unit],["Coverage factor",r.k],["Combined u",r.uc],["Expanded U",r.expanded],[r.method==="lab"?"Reproducibility RSD":"Within-lab u",r.rw],["u(bias)",r.uBias],[],["Input",titles[r.method]],...r.lines,[],["Source","u","Sensitivity","Absolute contribution","Variance share (%)"],...r.parts.map(p=>Object.values(p))];
   for(const [key,e] of Object.entries(r.evidence)){rows.push([],["Raw study",key,e.style,"Reference",e.ref],...e.data)}
   const csv=rows.map(row=>row.map(x=>'"'+(typeof x==="string"&&/^[=+@-]/.test(x)?"'":"")+String(x??"").replaceAll('"','""')+'"').join(",")).join("\n");
   const data=type==="svg"?$("plot").outerHTML:type==="json"?JSON.stringify(record,null,2):csv;
@@ -172,7 +175,7 @@
 
  function importItems(items){
  const tags=[];
- if($("source").textContent.includes("Illustrative"))clear();
+ if(fromExample)clear();
  set("decimal","dot");$("skip").checked=false;
  for(const t of items){
  if(t.from==="ip")choose("rw","manual");if(t.from==="lab")choose("sr","manual");if(t.from==="crm")choose("crm","manual");
@@ -211,6 +214,7 @@
  }catch(e){status("Import failed. "+e.message)}finally{$("file").value=""}
  };
  function clear(){
+ sample=null;fromExample=false;
  for(const k of Object.keys(choices)){choose(k,"manual");set(k+"Data","")}set("crmValue","");set("knownBias","");
  $("decomp").textContent=$("labcalc").textContent=$("tableIssue").textContent="";
  for(const id of ["rw","sr","biasPct","sd","n","refU","multi","recoveries","stockU","volU","unit","bulk"])set(id,"");
@@ -218,16 +222,42 @@
  set("coverage",2);set("decimal","dot");defaults();status("Enter results or import a study.");$("tableIssue").textContent="";
  }
  $("clear").onclick=()=>{clear();switchUI()};
- $("example").onclick=()=>{
- clear();status("Illustrative data only. Replace before reporting.");
- if(mode==="gum"){$("components").replaceChildren();part("Repeatability","A",0.12);part("Calibration","U",0.4,1,2);part("Bias correction","B",0.05,-1);set("unit","mg/L")}
- else if(mode==="lab")set("sr",10.4);
- else{set("rw",3);if(mode==="known")set("knownBias",2);if(mode==="one")["biasPct","sd","n","refU"].forEach((id,i)=>set(id,[3.48,2.2,12,2.16][i]));
- if(mode==="many")set("multi","3.48;2.16\n-0.9;1.8\n2.5;1.8");
- if(mode==="spike"){set("recoveries","95 98 97 96 99 96");set("stockU",0.6);set("volU",0.76)}}
- switchUI()
+ const examples={
+ one:"A CRM certified at 100 units and six measured values give signed bias and the standard error of the CRM mean. Combine these with reference u and routine precision.",
+ many:"Use the RMS of three signed biases and the mean of their reference standard uncertainties, combined with within-lab precision.",
+ known:"A routine RSD of 3% and independently evaluated u(bias) of 2% give √(3² + 2²) = 3.606% before expansion.",
+ spike:"Six recoveries are compared with 100%. Assume representative matrices, no recovery correction and independent stock and delivery contributions for this example only.",
+ lab:"Each row represents a laboratory testing the same material in duplicate. This example assumes the study covers routine conditions and no extra common bias term is needed.",
+ gum:"At one concentration, combine independent terms in mg/L. Divide certificate U by 2, convert the rectangular half-width using √3 and propagate the bias correction with sensitivity −1."
  };
- $("work").addEventListener("input",e=>{if(e.target.id!=="file")update()});
+ function loadExample(target){
+ clear();
+ view=target==="gum"?"gum":"top";precision=target==="lab"?"between":"within";
+ if(view==="top"&&precision==="within")bias=target;
+ sample=target;fromExample=true;
+ if(target==="gum"){
+ $("components").replaceChildren();part("Repeatability","A",0.12);part("Calibration","U",0.4,1,2);part("Resolution","R",0.05);part("Bias correction","B",0.05,-1);set("unit","mg/L")
+ }else if(target==="lab"){
+ choose("sr","labs");set("srData","99\t101\n102\t104\n98\t100\n100\t102\n97\t99\n101\t103")
+ }else{
+ set("rw",3);
+ if(target==="known")set("knownBias",2);
+ if(target==="one"){
+ choose("rw","runs");set("rwData","98\t100\n102\t104\n99\t101\n97\t99\n101\t103");
+ choose("crm","crm");set("crmValue",100);set("crmData","101 103 100 102 104 102");set("refU",0.8)
+ }
+ if(target==="many")set("multi","3.48\t2.16\n-0.9\t1.8\n2.5\t1.8");
+ if(target==="spike"){set("recoveries","95 98 97 96 99 96");set("stockU",0.6);set("volU",0.76)}
+ }
+ status("Illustrative data only. "+examples[target]);switchUI();
+ }
+ $("example").onclick=()=>loadExample(mode);
+ $("demoLoad").onclick=()=>loadExample($("demoModel").value);
+ $("work").addEventListener("input",e=>{
+ if(["file","demoModel"].includes(e.target.id))return;
+ if(sample){sample=null;status("Edited example. Clear all before entering a real study or verify every input and review the assumptions.")}
+ update()
+ });
  $("rw").oninput=()=>$("decomp").textContent="";
  $("sr").oninput=()=>$("labcalc").textContent="";
  const recent=$("recent");

@@ -69,7 +69,7 @@ function update(){
  }catch(e){box.textContent=e.message}
 }
 $("mode").onchange=setup;
-document.addEventListener("input",e=>{if(e.target!==$("mode"))update()});
+document.addEventListener("input",e=>{if(e.target!==$("mode")&&$("ip").contains(e.target))update()});
 $("data").onpaste=e=>{const text=e.clipboardData?.getData("text/plain");if(text){e.preventDefault();$("data").value=text;update()}};
 $("clear").onclick=setup;
 $("example").onclick=()=>{

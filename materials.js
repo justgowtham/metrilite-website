@@ -127,7 +127,7 @@ function listing(){
  if(usable(a)&&(a.kind==='Stock'||a.kind==='CRM'&&a.basis==='mg/L')){
  const box=node(p,'div','','controls');button(box,'Download lot JSON',()=>{try{download('Metrilite-lot.json',lotFile(a))}catch(e){$('msg').textContent=e.message}},'Export this source for the linked calculators.');
  if(a.kind==='Stock')node(box,'a','Standard preparation ↗').href='standards.html';
- else{node(box,'a','CRM recovery ↗').href='validation.html';if(a.U)node(box,'a','GUM uncertainty ↗').href='uncertainty.html'}
+ else{node(box,'a','CRM recovery ↗').href='validation.html#crm';if(a.U)node(box,'a','GUM uncertainty ↗').href='uncertainty.html'}
  node(p,'p','Save your register, then import the lot JSON in the linked calculator. '+(a.U?'Standard u = '+fmt(a.U/a.k)+' mg/L. Use Import results for GUM.':''))
  }
  }

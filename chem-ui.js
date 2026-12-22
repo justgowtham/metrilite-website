@@ -12,11 +12,11 @@
     $("toSalt").hidden=false;
     $("toSalt").onclick=()=>{
      $("salt-mm").value=results["Aqueous buffer (mM)"];$("salt-ml").value=results["Aqueous phase (mL)"];
-     $("salt-mw").value=$("salt-purity").value="";
+     $("salt").preset("");$("salt-purity").value="";
      $("salt").dataset.demo="Transferred aqueous values. Confirm that the method defines concentration as salt molarity.";activate("salt");
     }
    }
-   const notes=[];
+   const notes=active.dataset.reagent?[active.dataset.reagent]:[];
    if(["weigh","weighN","acid","acidN","salt"].includes(active.id))notes.push("Final solution volume · "+x.ml+" mL. Follow the method for dissolution or dilution and adjust to volume after cooling.");
    if(active.id==="pair")notes.push("Stock volumes HA : base = 1 : "+fmt(results["Conjugate base stock (mL)"]/results["Weak acid stock (mL)"])+". Verify pH and make up to "+x.ml+" mL per method.");
    if(active.id==="pair"&&Math.abs(x.ph-x.pka)>1)notes.push("Outside the usual pKa ± 1 working range. Consider another buffer system.");
@@ -37,11 +37,13 @@
   for(const b of choices){const on=b.dataset.method===id;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on))}
   $("exampleNote").textContent=active.dataset.demo||"";update()
  }
+ for(const p of document.querySelectorAll("[data-panel]"))setupReagents(p,update);
  const choices=[...$("methods").querySelectorAll("button")];
  for(const b of choices)b.onclick=()=>activate(b.dataset.method);
  document.querySelector("main").oninput=()=>{if(active.dataset.demo)$("exampleNote").textContent=active.dataset.demo="Started from example values. Verify every field.";update()};
  for(const id of ["example","clear"])$(id).onclick=()=>{
   if(active.id==="blend")$("blendBasis").value="aqueous";for(const input of active.querySelectorAll("input"))input.value=id==="clear"?"":input.dataset.example;
+  if(active.preset)active.preset(id==="clear"?"":({molar:"NaCl",weigh:"NaCl",weighN:"NaOH",molal:"NaCl",normal:"H2SO4",inverse:"H2SO4",acid:"HCl",acidN:"HCl",salt:"C2H7NO2",pair:"acetate"})[active.id]);
   $("exampleNote").textContent=active.dataset.demo=id==="clear"?"":"Illustrative values only. Check your method and certificate.";update()
  };
  for(const type of ["csv","json"])$(type).onclick=()=>{

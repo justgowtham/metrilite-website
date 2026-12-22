@@ -1,6 +1,6 @@
 (()=>{
  const key='metrilite.counts.v1',page=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
- const allowed=["index", "tools", "guides", "percentage-guide", "concentration-guide", "uncertainty-guide", "everyday", "metrilite-unit-converter", "dilution", "chemistry", "mobile-phase", "standards", "statistics", "calibration", "limits", "validation", "type-a", "uncertainty", "quality", "proficiency"];
+ const allowed=["index", "tools", "guides", "percentage-guide", "concentration-guide", "uncertainty-guide", "everyday","water", "metrilite-unit-converter", "dilution", "chemistry", "mobile-phase", "standards", "statistics", "calibration", "limits", "validation", "type-a", "uncertainty", "quality", "proficiency"];
  const box=document.getElementById('countChoice'),status=document.getElementById('countInfo');
  const production=['https://www.metrilite.com','https://metrilite.com'].includes(location.origin)&&window.self===window.top;
  const privateMode=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
