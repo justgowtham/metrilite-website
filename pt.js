@@ -14,7 +14,11 @@ function ptScore(en,x,ref,a,b){
  const ref=$("assigned").valueAsNumber,a=$(en?"labU":"sigmaPT").valueAsNumber,b=$("refU").valueAsNumber;
  const values=numericRows($("lab").value,$("ptDecimal").value==="comma");
  rows=values.map(x=>ptScore(en,x,ref,a,b));
- $("ptRows").innerHTML=rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("");
+ $("ptRows").innerHTML=rows.map(r=>"<tr>"+r.map((v,i)=>{
+ if(en||i<2)return "<td>"+v+"</td>";
+ const [fg,bg]={Satisfactory:["#08633d","#dbf8e9"],Questionable:["#704800","#fff1a3"],Unsatisfactory:["#a2182c","#ffe1e6"]}[r[3]];
+ return '<td><span style="display:inline-block;padding:4px 9px;border-radius:9px;font-weight:700;color:'+fg+';background:'+bg+'">'+v+'</span></td>';
+ }).join("")+"</tr>").join("");
  $("feedback").textContent=(en?"Eₙ":"z")+" · "+values.length+" assessed · "+rows.filter(r=>!["Within criterion","Satisfactory"].includes(r[3])).length+" to review. Apply the scheme’s rules.";
  $("ptReport").hidden=false;
  $("ptCSV").onclick=()=>{

@@ -34,3 +34,46 @@ html[lang=ar] #mlLanguages select{background-image:none!important}
 html[lang=ar] :is(.nav .search,.finder input){padding-inline:38px 14px!important;text-align:right}
 html[lang=ar] :is(.searchArea,.finder)>svg{right:12px;left:auto}
 html[lang=ar] .nav .mobileMenu{left:0;right:auto}
+
+/* Shared navigation metrics are independent of calculator button rules. */
+html body .nav .navtools button.theme.mlToggle{
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ inline-size:64px;min-inline-size:64px;block-size:40px;min-block-size:40px;padding:0;gap:5px;
+ border-radius:24px;direction:ltr;white-space:nowrap;font:700 11px/1 Arial,sans-serif;letter-spacing:0;
+}
+html body .nav .navtools .mlToggle svg{display:block;width:18px;height:18px;flex:none;margin:0}
+html body .nav .navtools .mlToggle span{display:block;font:inherit;letter-spacing:.025em;min-width:16px;text-align:center}
+html body #mlLanguages{font:400 14px/1.55 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;box-sizing:border-box}
+html body #mlTitle{font:700 17px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+html body #mlLanguages :is(div button,select){font:500 14px/1.5 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;min-height:44px;padding:10px 12px;letter-spacing:normal;box-sizing:border-box}
+html body #mlLanguages select{padding-inline-end:36px}
+html body #mlLanguages .mlClose{font:400 21px/30px Arial,sans-serif;width:32px;height:32px;padding:0;text-align:center}
+html[lang=ar] body :is(main,.footer,.nav) :is(h1,h2,h3,h4,p,small,button,a,label,summary,select,th,td,.result-label){font-family:"Segoe UI",Tahoma,Arial,sans-serif;letter-spacing:normal;word-break:normal}
+html[lang=ar] body.calc main h1{font-size:clamp(28px,4.3vw,46px);line-height:1.45;text-wrap:balance}
+html[lang=ar] body.calc main h2{font-size:clamp(19px,2.3vw,24px);line-height:1.55}
+html[lang=ar] body.calc main h3{font-size:17px;line-height:1.6}
+html[lang=ar] body.calc main :is(label,.tab,.result-label,summary){font-size:14px;line-height:1.65}
+html[lang=ar] body.calc main :is(.tab,.btn,button){font-size:14px;line-height:1.55;max-inline-size:100%;overflow-wrap:break-word}
+html[lang=ar] body.calc main :is(.tabs,.controls){flex-wrap:wrap}
+html[lang=ar] body.calc main :is(.group,.card,.outputs,label){min-inline-size:0}
+html[lang=ar] main :is(input[type=number],input[type=date],textarea){direction:ltr;unicode-bidi:isolate}
+html[lang=ar] main textarea::placeholder{direction:rtl;text-align:start}
+html[lang=ar] main :is(.gradient,h1,h2){padding-block:.04em}
+html[lang=ar] main :is(summary,p,li,small){overflow-wrap:break-word}
+html[lang=ar] main select{max-width:100%;text-overflow:ellipsis}
+@media(max-width:650px){
+ html body .nav .navtools button.theme.mlToggle{inline-size:38px;min-inline-size:38px;block-size:38px;min-block-size:38px}
+ html body .nav .navtools .mlToggle span{display:none}
+ html body .nav .navtools{gap:4px}
+ html body #mlLanguages{padding:16px}
+}
+@media(max-width:390px){
+ html body .nav .navtools button.theme{inline-size:31px;min-inline-size:31px;block-size:32px;min-block-size:32px}
+ html body .nav .navtools button.theme.mlToggle{inline-size:32px;min-inline-size:32px;block-size:32px;min-block-size:32px}
+ html body .nav .navtools{gap:3px}
+}
+html[lang=ar] body .nav .navtools button.theme.mlToggle,html[lang=ar] body .nav .navtools button.theme.mlToggle span{font:700 11px/1 Arial,sans-serif;letter-spacing:.025em}
+html[lang=ar] body #mlTip{font:400 13px/1.65 "Segoe UI",Tahoma,Arial,sans-serif;text-align:start;direction:rtl}
+html[lang=ar] body .directory h1{font-size:clamp(28px,4.3vw,46px);line-height:1.45}
+html[lang=ar] .nav .links{font-size:14px;line-height:1.55}
+html[lang=ar] main :is(.result-value,#dailyResult){unicode-bidi:isolate;overflow-wrap:anywhere}

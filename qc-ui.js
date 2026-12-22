@@ -1,6 +1,6 @@
 (()=>{
 const $=id=>document.getElementById(id);
-let historyMode=true,report;
+let runDates;let historyMode=true,report;
 function parse(id){
  const s=$(id).value.replace(/\r\n?/g,"\n").trim();
  const lines=s.split("\n").slice(+$("skip").checked);
@@ -49,14 +49,14 @@ function draw(r){
  if(p.run===n||((p.run-1)%stride===0&&n-p.run>=stride))label(a,463,p.date||"Run "+p.run,13,"#334264","middle");
  }
  label(24,497,"Amber · warning only (±2 SD)       Red diamond · investigate       Control limits · ±3 SD",15);
- label(24,518,"Equal spacing by run order. Dates identify readings. Apply your approved release procedure.",13);
+ label(24,518,"Equal spacing by run order. Apply your approved release procedure.",13);
 }
 function update(){
  const panel=$("summary");report=null;$("qcResults").hidden=true;
  try{
  const dated=datedRuns($("monitoring").value,$("skip").checked,$("decimal").value==="comma");
  const r=qcStudy(historyMode?parse("baseline"):null,dated?.values??parse("monitoring"),$("qcMean").valueAsNumber,$("qcSD").valueAsNumber,$("rules").value);
- annotateQC(r,dated?.dates,$("testType").value.trim(),$("testMethod").value.trim(),$("unit").value.trim());
+ annotateQC(r,dated?.dates??runDates,$("testType").value.trim(),$("testMethod").value.trim(),$("unit").value.trim());
  $("readingHeader").textContent="Reading"+(r.unit?" · "+r.unit:"");
  panel.replaceChildren();
  const row=(text,cls="")=>{const a=document.createElement("div");a.textContent=text;a.className=cls;panel.append(a)};
@@ -77,19 +77,31 @@ function mode(b){
  update()
 }
 $("past").onclick=()=>mode(true);$("fixed").onclick=()=>mode(false);
-function reset(){
+function reset(){runDates=null;
  for(const key of ["baseline","monitoring","qcMean","qcSD","unit","testType","testMethod"])$(key).value="";
  $("skip").checked=false;$("decimal").value="dot";$("importNote").textContent="Use historical readings in time order.";
 }
 $("example").onclick=()=>{
  reset();$("baseline").value="10.1 9.9 10.05 10 10.1 10.2 9.8 9.95 10 10.05 10.15 10.1 9.9 10 10.05 10.1 9.95 10.05 9.9 10.15";
  $("testType").value="Nitrate in water · example";$("testMethod").value="Ion chromatography · demo SOP 01";
- $("monitoring").value=[10.05,10.15,9.95,10.02,10.29,10.6,10.04,10,9.95,10.1].map((v,i)=>"2026-12-"+String(i+1).padStart(2,"0")+"\t"+v).join("\n");$("unit").value="mg/L";if(globalThis.MLSector){const [t,m,u]=MLSector.qc;$("testType").value=t+" · example";$("testMethod").value=m+" · demo SOP 01";$("unit").value=u}
+ $("monitoring").value=[10.05,10.15,9.95,10.02,10.29,10.6,10.04,10,9.95,10.1].join("\n");$("unit").value="mg/L";if(globalThis.MLSector){const [t,m,u]=MLSector.qc;$("testType").value=t+" · example";$("testMethod").value=m+" · demo SOP 01";$("unit").value=u}
  $("qcMean").value=10;$("qcSD").value=0.12;update()
 };
 $("clear").onclick=()=>{reset();update()};
-for(const id of ["baseline","monitoring"])$(id).onpaste=e=>{const t=e.clipboardData?.getData("text/plain");if(t){e.preventDefault();$(id).value=t;update()}};
-document.querySelector("main").addEventListener("input",e=>{if(e.target.id!=="qcFile")update()});
+for(const id of ["baseline","monitoring"])$(id).onpaste=e=>{const t=e.clipboardData?.getData("text/plain");if(t){e.preventDefault();$(id).value=t;
+ if(id==="monitoring"){
+ runDates=null;
+ try{
+ const comma=$("decimal").value==="comma",skip=$("skip").checked;
+ const data=datedRuns(t,skip,comma);
+ if(data){
+ runDates=data.dates;
+ $(id).value=(skip?"#\n":"")+data.values.map(v=>comma?String(v).replace(".",","):v).join("\n");
+ }
+ }catch{ /* update displays the original input error */ }
+ }
+ update()}};
+document.querySelector("main").addEventListener("input",e=>{if(["monitoring","skip","decimal"].includes(e.target.id))runDates=null;if(e.target.id!=="qcFile")update()});
 $("import").onclick=()=>$("qcFile").click();
 $("qcFile").onchange=async()=>{
  try{
