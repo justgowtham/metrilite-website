@@ -13,54 +13,129 @@
 <meta property="og:url" content="https://www.metrilite.com/standards">
 <meta property="og:site_name" content="Metrilite">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://www.metrilite.com/standards", "name": "Stock Solution and Calibration Standard Calculator", "description": "Calculate purity-corrected stock concentrations and plan calibration levels using direct or serial dilutions. Import a stock from your register.", "inLanguage": "en", "operatingSystem": "Any", "applicationCategory": "UtilitiesApplication"}</script>
-<link rel="stylesheet" href="metrilite.css?v=51"><link rel="stylesheet" href="field-help.css"><link rel="stylesheet" href="language.css?v=440"></head><body class="calc"><header class="nav"><div class="wrap navin">
+<link rel="stylesheet" href="metrilite.css?v=51"><link rel="stylesheet" href="field-help.css"><link rel="stylesheet" href="language.css?v=440"><style>.calc main #stockSummary{min-height:0;padding:16px 20px;display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:8px}
+.calc main .prep46{padding-block:18px;border-bottom:1px solid var(--line)}
+.calc main .prep46:last-child{border:0;padding-bottom:0}
+.calc main .prep46 .group{margin:10px 0 14px}
+.calc main .prep46 h3{margin:0;font-size:16px}
+.calc main .take46{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border-radius:15px;background:var(--tint);padding:14px 18px;overflow-wrap:anywhere;font-size:14px}
+.calc main .take46 strong{font-size:19px;color:var(--accent);font-variant-numeric:tabular-nums}
+.calc main .take46 small{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+.calc main .warn46:not(:empty){padding:10px 12px;margin-top:8px;border-inline-start:3px solid #dd942d;line-height:1.55;font-size:14px}
+.calc main .prep46 select,.calc main #source,.calc main #count46{padding-inline-end:36px;max-width:100%}
+.calc main [data-p46]{overflow-wrap:anywhere}
+@media(max-width:660px){.calc main .prep46 .group{grid-template-columns:1fr}.calc main .take46 small{margin-inline-start:0;flex-basis:100%}}
+</style></head><body class="calc"><header class="nav"><div class="wrap navin">
 <a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
 <nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav><div class="navtools"><button class="theme compactSearch" id="openSearch" aria-label="Search" aria-controls="searchArea" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button><div class="searchArea" id="searchArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input class="search" aria-controls="matches" aria-expanded="false" id="search" type="search" aria-label="Search tools and sectors" placeholder="Search tools or sectors…" autocomplete="off"><div class="matches" id="matches" hidden></div></div><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button><button id="menu" aria-controls="mobile" aria-label="Navigation" aria-expanded="false" class="theme menuButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="mobileMenu" id="mobile" hidden><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav></div></div></header><script src="theme.js?v=290"></script><script src="sector.js?v=290"></script><script src="navigation.js?v=360"></script><main><a class="eyebrow" href="tools.html#prepare"><span class="dot"></span>Solution preparation</a><h1>Standard <span class="gradient">preparation</span></h1><div class="controls"><button id="useLot" title="Choose a lot file from the materials register">Import stock preparation</button><input type="file" hidden id="lotFile" data-help="Choose a single lot JSON exported from Materials." accept=".json"><a href="materials.html">Materials ↗</a></div><p id="lotStatus" role="status"></p>
 <p>Plan a single-analyte calibration series from a weighed reference material. Values below start as an example.</p>
 <section class="card"><h2>01 &nbsp; Stock solution</h2>
-<div class="group"><label>Material weighed (mg)<input id="mass" type="number" step="any" min="0" value="100"></label><label>Certified purity (%)<input id="purity" type="number" step="any" min="0" value="99.5"></label><label>Final stock volume (mL)<input id="stockVol" type="number" step="any" min="0" value="100"></label></div><div class="group"><label>Source for calibration<select id="source"><option value="mid">Intermediate solution</option><option value="stock">Direct from stock</option></select></label><label>Intermediate (mg/L)<input id="mid" type="number" step="any" min="0" value="100"></label><label>Final intermediate volume (mL)<input id="midVol" type="number" step="any" min="0" value="100"></label></div>
-<div class="outputs" id="stockSummary"></div></section>
+<div class="group"><label>Material weighed (mg)<input id="mass" type="number" step="any" min="0" value="100"></label><label>Certified purity (%)<input id="purity" type="number" step="any" min="0" value="99.5"></label><label>Final stock volume (mL)<input id="stockVol" type="number" step="any" min="0" value="100"></label></div><div class="outputs" id="stockSummary" data-local aria-live="polite"></div><div class="group"><label><span data-local data-p46="count"></span><select id="count46" data-local data-tip46="count"><option data-local value="0">0</option><option data-local value="1">1</option><option data-local value="2">2</option><option data-local value="3">3</option></select></label></div><div class="prep46" id="stage1"><h3><span data-local data-p46="mid"></span> 1</h3><div class="group"><label><span data-local data-p46="conc"></span> <bdi>(mg/L)</bdi><input id="mid" type="number" min="0" step="any" value="100" data-tip46="conc"></label><label><span data-local data-p46="volume"></span> <bdi>(mL)</bdi><input id="midVol" type="number" min="0" step="any" value="100" data-tip46="volume"></label></div><div class="take46" data-local aria-live="polite" id="take1"></div><div class="warn46" data-local role="status" id="warn1"></div></div><div class="prep46" id="stage2"><h3><span data-local data-p46="mid"></span> 2</h3><div class="group"><label><span data-local data-p46="from"></span><select id="from2" data-local data-tip46="from"><option data-local value="0">0</option><option data-local value="1">1</option></select></label><label><span data-local data-p46="conc"></span> <bdi>(mg/L)</bdi><input id="mid2" type="number" min="0" step="any" value="10" data-tip46="conc"></label><label><span data-local data-p46="volume"></span> <bdi>(mL)</bdi><input id="midVol2" type="number" min="0" step="any" value="10" data-tip46="volume"></label></div><div class="take46" data-local aria-live="polite" id="take2"></div><div class="warn46" data-local role="status" id="warn2"></div></div><div class="prep46" id="stage3"><h3><span data-local data-p46="mid"></span> 3</h3><div class="group"><label><span data-local data-p46="from"></span><select id="from3" data-local data-tip46="from"><option data-local value="0">0</option><option data-local value="1">1</option><option data-local value="2">2</option></select></label><label><span data-local data-p46="conc"></span> <bdi>(mg/L)</bdi><input id="mid3" type="number" min="0" step="any" value="1" data-tip46="conc"></label><label><span data-local data-p46="volume"></span> <bdi>(mL)</bdi><input id="midVol3" type="number" min="0" step="any" value="10" data-tip46="volume"></label></div><div class="take46" data-local aria-live="polite" id="take3"></div><div class="warn46" data-local role="status" id="warn3"></div></div></section>
 <section class="card"><h2>02 &nbsp; Calibration series</h2>
-<div class="group"><label>Preparation method<select id="mode"><option value="independent">Independent levels</option><option value="serial">Serial dilution</option></select></label><label>Retain per level (mL)<input id="vol" type="number" step="any" min="0" value="10"></label></div>
+<div class="group"><label><span data-local data-p46="source"></span><select id="source" data-local data-tip46="source"><option data-local value="stock">stock</option><option data-local value="mid">mid</option><option data-local value="mid2">mid2</option><option data-local value="mid3">mid3</option></select></label><label>Preparation method<select id="mode"><option value="independent">Independent levels</option><option value="serial">Serial dilution</option></select></label><label>Retain per level (mL)<input id="vol" type="number" step="any" min="0" value="10"></label></div>
 <label for="levels">Target concentrations (mg/L)</label><textarea id="levels" rows="3">1, 2, 5, 10, 20</textarea><div class="pastebar" id="pasteOptions"><p>Paste from Excel or Word. Rows and columns form one series. Empty cells are skipped. A pasted block replaces the current readings. Omit thousands separators.</p><div><select aria-label="Decimal format"><option value="dot">Decimal point · 1.25</option><option value="comma">Decimal comma · 1,25</option></select><label><input type="checkbox"> Skip first row</label><button type="button">Clear data</button></div><small>Separate readings with tabs, spaces, new lines or semicolons. In point mode commas also separate values.</small><output aria-live="polite"></output></div>
-<p id="error" role="alert" hidden></p>
-<div id="output"><p id="info" aria-live="polite"></p>
+<p id="error" data-local role="alert" hidden></p>
+<div id="output"><p id="info" data-local aria-live="polite"></p>
 <div style="overflow:auto"><table><thead><tr><th>From (mg/L)</th><th>Target (mg/L)</th><th>Transfer (mL)</th><th>Make up to (mL)</th><th>Retain (mL)</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="controls"><button id="csv">Export CSV</button><button id="json">Export JSON</button><a id="calibrate">Use levels in calibration →</a><a id="link">Use source in dilution calculator →</a></div></div>
 <details><summary>Formulas and assumptions</summary><p>Stock (mg/L) = mass (mg) × purity (%) ÷ 100 × 1000 ÷ final volume (mL). Purity must represent the analyte mass fraction as weighed. No further moisture, salt or potency correction is applied.</p>
 <p>Transfer volume = target concentration × final volume ÷ source concentration. Bring each solution to its final volume. Serial plans work backwards, adding the transfer needed for the next level to the amount retained. Prepare in the order shown. No allowance for losses or dead volume. Check that your equipment can measure every specified volume. Prepare blanks separately.</p></details>
 <details class="refs"><summary>References</summary><p><a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax Chemistry 2e, §3.3 — Dilution</a><br><a href="https://www.bipm.org/en/publications/si-brochure">BIPM — SI Brochure</a></p></details>
 </section></main><div class="warning">Planning aid only. Confirm the certificate basis and your method requirements before use.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div><nav aria-label="Site information" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px"><a href="documents-library.html">Documents</a><a href="guides.html">Guides</a><a href="about.html">About Metrilite</a><a href="editorial.html">Editorial standards</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact</a></nav></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
-<script src="metrilite-core.js?v=290"></script><script src="readings.js?v=360"></script><script src="standards.js?v=290"></script><script>
-const $=id=>document.getElementById(id);
-const readValues=setupReadings("levels");let report;
-function update(){
- const useMid=$("source").value==="mid";
- for(const id of ["mid","midVol"])$(id).parentElement.hidden=!useMid;
- $("output").hidden=$("error").hidden=$("stockSummary").hidden=true;
- report=null;
- try{
- const inputs={};
- for(const id of ["mass","purity","stockVol","mid","midVol","vol"])inputs[id]=!useMid&&id.startsWith("mid")?null:$(id).valueAsNumber;
- inputs.serial=$("mode").value==="serial";
- inputs.levels=readValues();
- const result=planStandards(inputs);
- const {stock,intermediate,source,needed,rows}=result;
- $("stockSummary").innerHTML="<strong>"+fmt(stock)+" mg/L</strong> &nbsp; stock"+(useMid?"<br>Transfer "+fmt(intermediate)+" mL of stock and make up to "+fmt(inputs.midVol)+" mL for the intermediate.":"");
- $("info").textContent="Source required: "+fmt(needed)+" mL at "+fmt(source)+" mg/L. "+(inputs.serial?"Start at the highest level. Each following row uses the preceding solution.":"Prepare each level from the same source.");
- $("rows").innerHTML=rows.map(r=>"<tr>"+Object.values(r).map(v=>"<td>"+fmt(v)+"</td>").join("")+"</tr>").join("");
- $("calibrate").href="calibration.html#"+new URLSearchParams({levels:inputs.levels.join(",")});
- $("link").href="dilution.html#"+new URLSearchParams({stock:source,unit:"mg/L"});
- report={schema:"metrilite.standards.v1",units:{mass:"mg",purity:"%",concentration:"mg/L",volume:"mL"},inputs,result};
- $("stockSummary").hidden=$("output").hidden=false;
- }catch(e){$("error").textContent=e.message;$("error").hidden=false}
+<script src="metrilite-core.js?v=290"></script><script src="readings.js?v=360"></script><script src="standards.js?v=460"></script><script>
+(()=>{
+const $=id=>document.getElementById(id),readValues=setupReadings('levels');
+const dict={en: "Intermediates|Stock|Intermediate|Prepare from|Target concentration|Final volume|Calibration source|Take|Make up to|Available|Required|Use positive values and purity up to 100%.|Complete the source preparation first.|Enter positive values.|Target exceeds source concentration.|Insufficient source volume.|Check the numeric range.|Enter 1–100 distinct positive levels.|Use the same source for each level.|Use the previous level for each subsequent dilution.|Choose how many intermediate solutions to prepare.|Choose the solution to pipette from.|Concentration after dilution.|Total volume after dilution, including the transfer.|Choose the solution for the calibration series.",
+ar:"المحاليل الوسيطة|المحلول الأم|محلول وسيط|حضّر من|التركيز المستهدف|الحجم النهائي|مصدر المعايرة|اسحب|أكمل الحجم إلى|المتاح|المطلوب|أدخل قيمًا موجبة ونقاوة لا تتجاوز 100%.|أكمل تحضير المحلول المصدر أولًا.|أدخل قيمًا موجبة.|التركيز المستهدف يتجاوز تركيز المصدر.|حجم المصدر غير كافٍ.|تحقق من نطاق الأعداد.|أدخل من 1 إلى 100 مستوى موجب دون تكرار.|استخدم المصدر نفسه لكل مستوى.|استخدم المستوى السابق لكل تخفيف لاحق.|اختر عدد المحاليل الوسيطة المراد تحضيرها.|اختر المحلول الذي ستسحب منه بالماصة.|التركيز بعد التخفيف.|الحجم الكلي بعد التخفيف بما فيه الحجم المنقول.|اختر المحلول لسلسلة المعايرة.",
+nl:"Tussenoplossingen|Stamoplossing|Tussenoplossing|Bereiden uit|Doelconcentratie|Eindvolume|Kalibratiebron|Neem|Vul aan tot|Beschikbaar|Nodig|Gebruik positieve waarden en maximaal 100% zuiverheid.|Voltooi eerst de bronoplossing.|Vul positieve waarden in.|Doelconcentratie hoger dan bronconcentratie.|Onvoldoende bronvolume.|Controleer het getalbereik.|Vul 1–100 verschillende positieve niveaus in.|Gebruik steeds dezelfde bron.|Gebruik voor elke volgende verdunning het vorige niveau.|Kies het aantal tussenoplossingen.|Kies de oplossing waaruit u pipetteert.|Concentratie na verdunning.|Totaal eindvolume inclusief overgebracht volume.|Kies de oplossing voor de kalibratiereeks.",
+es:"Soluciones intermedias|Solución madre|Intermedia|Preparar a partir de|Concentración objetivo|Volumen final|Fuente de calibración|Tomar|Completar hasta|Disponible|Necesario|Use valores positivos y una pureza máxima del 100%.|Complete primero la solución de origen.|Introduzca valores positivos.|La concentración objetivo supera la de origen.|Volumen de origen insuficiente.|Revise el intervalo numérico.|Introduzca de 1 a 100 niveles positivos distintos.|Use la misma fuente para cada nivel.|Use el nivel anterior para cada dilución posterior.|Elija el número de soluciones intermedias.|Elija la solución de la que va a pipetear.|Concentración tras la dilución.|Volumen total tras diluir, incluido el volumen transferido.|Elija la solución para la serie de calibración.",
+"pt-BR":"Soluções intermediárias|Solução estoque|Intermediária|Preparar a partir de|Concentração alvo|Volume final|Fonte da calibração|Transferir|Completar até|Disponível|Necessário|Use valores positivos e pureza de até 100%.|Conclua primeiro a solução de origem.|Insira valores positivos.|A concentração alvo supera a de origem.|Volume de origem insuficiente.|Verifique a faixa numérica.|Insira de 1 a 100 níveis positivos distintos.|Use a mesma fonte para cada nível.|Use o nível anterior em cada diluição seguinte.|Escolha quantas soluções intermediárias preparar.|Escolha a solução da qual vai pipetar.|Concentração após a diluição.|Volume total após a diluição, incluindo o volume transferido.|Escolha a solução para a série de calibração.",
+fr:"Solutions intermédiaires|Solution mère|Intermédiaire|Préparer à partir de|Concentration cible|Volume final|Source d’étalonnage|Prélever|Compléter à|Disponible|Requis|Saisissez des valeurs positives et une pureté de 100 % au maximum.|Terminez d’abord la solution source.|Saisissez des valeurs positives.|La concentration cible dépasse celle de la source.|Volume source insuffisant.|Vérifiez la plage numérique.|Saisissez de 1 à 100 niveaux positifs distincts.|Utilisez la même source pour chaque niveau.|Utilisez le niveau précédent pour chaque dilution suivante.|Choisissez le nombre de solutions intermédiaires.|Choisissez la solution à prélever à la pipette.|Concentration après dilution.|Volume total après dilution, prélèvement compris.|Choisissez la solution pour la gamme d’étalonnage.",
+"zh-Hans":"中间液数量|储备液|中间液|配制来源|目标浓度|最终体积|校准液来源|移取|定容至|可用|需要|请输入正值，纯度不得超过 100%。|请先完成来源溶液的配制。|请输入正值。|目标浓度高于来源溶液浓度。|来源溶液体积不足。|请检查数值范围。|请输入 1 至 100 个不同的正浓度值。|各浓度均使用同一来源溶液。|后续稀释均使用上一浓度的溶液。|选择要配制的中间液数量。|选择要从中移取的溶液。|稀释后的浓度。|稀释后的总体积，包括移取的体积。|选择用于配制校准系列的溶液。",
+de:"Zwischenlösungen|Stammlösung|Zwischenlösung|Herstellen aus|Zielkonzentration|Endvolumen|Kalibrierquelle|Entnehmen|Auffüllen auf|Verfügbar|Benötigt|Positive Werte und höchstens 100 % Reinheit eingeben.|Zuerst die Ausgangslösung fertigstellen.|Positive Werte eingeben.|Zielkonzentration über der Ausgangskonzentration.|Zu wenig Ausgangslösung.|Zahlenbereich prüfen.|1–100 verschiedene positive Stufen eingeben.|Für jede Stufe dieselbe Quelle verwenden.|Für jede weitere Verdünnung die vorherige Stufe verwenden.|Anzahl der Zwischenlösungen wählen.|Lösung für die Entnahme per Pipette wählen.|Konzentration nach Verdünnung.|Endvolumen einschließlich des übertragenen Volumens.|Lösung für die Kalibrierreihe wählen.",
+it:"Soluzioni intermedie|Soluzione madre|Intermedia|Preparare da|Concentrazione desiderata|Volume finale|Fonte di taratura|Prelevare|Portare a|Disponibile|Richiesto|Usare valori positivi e purezza fino al 100%.|Completare prima la soluzione di origine.|Inserire valori positivi.|La concentrazione desiderata supera quella di origine.|Volume di origine insufficiente.|Controllare l’intervallo numerico.|Inserire da 1 a 100 livelli positivi distinti.|Usare la stessa fonte per ogni livello.|Usare il livello precedente per ogni diluizione successiva.|Scegliere il numero di soluzioni intermedie.|Scegliere la soluzione da cui pipettare.|Concentrazione dopo la diluizione.|Volume totale dopo la diluizione, incluso il prelievo.|Scegliere la soluzione per la serie di taratura.",
+pl:"Roztwory pośrednie|Roztwór podstawowy|Roztwór pośredni|Przygotuj z|Stężenie docelowe|Objętość końcowa|Źródło do kalibracji|Pobierz|Dopełnij do|Dostępne|Wymagane|Wprowadź dodatnie wartości i czystość do 100%.|Najpierw przygotuj roztwór źródłowy.|Podaj wartości dodatnie.|Stężenie docelowe przekracza stężenie źródła.|Za mała objętość źródła.|Sprawdź zakres liczbowy.|Podaj 1–100 różnych dodatnich poziomów.|Użyj tego samego źródła dla każdego poziomu.|Do kolejnych rozcieńczeń użyj poprzedniego poziomu.|Wybierz liczbę roztworów pośrednich.|Wybierz roztwór do pobrania pipetą.|Stężenie po rozcieńczeniu.|Łączna objętość po rozcieńczeniu z objętością pobraną.|Wybierz roztwór do serii kalibracyjnej.",
+te:"మధ్యంతర ద్రావణాలు|స్టాక్ ద్రావణం|మధ్యంతర ద్రావణం|మూల ద్రావణం|లక్ష్య గాఢత|తుది ఘనపరిమాణం|కాలిబ్రేషన్ మూలం|తీసుకోవాల్సిన పరిమాణం|ఈ పరిమాణం వరకు నింపండి|అందుబాటులో ఉంది|అవసరం|ధన విలువలు నమోదు చేయండి. స్వచ్ఛత 100% మించకూడదు.|ముందుగా మూల ద్రావణం తయారీ పూర్తి చేయండి.|సున్నా కంటే ఎక్కువ విలువలు ఇవ్వండి.|లక్ష్య గాఢత మూల ద్రావణ గాఢతను మించింది.|మూల ద్రావణం సరిపోదు.|సంఖ్యల పరిధి తనిఖీ చేయండి.|సున్నా కంటే ఎక్కువగా ఉన్న 1–100 వేర్వేరు స్థాయిలు ఇవ్వండి.|ప్రతి స్థాయికి ఒకే మూలం వాడండి.|ప్రతి తదుపరి పలుచనకు మునుపటి స్థాయి వాడండి.|ఎన్ని మధ్యంతర ద్రావణాలు కావాలో ఎంచుకోండి.|పిపెట్‌తో ఏ ద్రావణం నుంచి తీసుకోవాలో ఎంచుకోండి.|పలుచన తర్వాత గాఢత.|తీసుకున్న పరిమాణంతో సహా పలుచన తర్వాత మొత్తం ఘనపరిమాణం.|కాలిబ్రేషన్ శ్రేణికి ద్రావణాన్ని ఎంచుకోండి.",
+hi:"मध्यवर्ती विलयन|स्टॉक विलयन|मध्यवर्ती विलयन|स्रोत विलयन|लक्षित सांद्रता|अंतिम आयतन|अंशांकन का स्रोत|लें|यहाँ तक भरें|उपलब्ध|आवश्यक|धनात्मक मान और अधिकतम 100% शुद्धता दें।|पहले स्रोत विलयन तैयार करें।|धनात्मक मान दें।|लक्षित सांद्रता स्रोत से अधिक है।|स्रोत विलयन का आयतन अपर्याप्त है।|संख्या सीमा जाँचें।|1–100 अलग-अलग धनात्मक स्तर दें।|हर स्तर के लिए एक ही स्रोत लें।|हर अगली तनुता के लिए पिछला स्तर लें।|मध्यवर्ती विलयनों की संख्या चुनें।|पिपेट से लेने के लिए स्रोत विलयन चुनें।|तनुकरण के बाद सांद्रता।|लिए गए आयतन सहित तनुकरण के बाद कुल आयतन।|अंशांकन शृंखला के लिए विलयन चुनें।",
+ml:"ഇടത്തരം ലായനികൾ|സ്റ്റോക്ക് ലായനി|ഇടത്തരം ലായനി|ഉറവിട ലായനി|ലക്ഷ്യ സാന്ദ്രത|അന്തിമ വ്യാപ്തം|കാലിബ്രേഷൻ ഉറവിടം|എടുക്കുക|ഇത്ര വരെ നിറയ്ക്കുക|ലഭ്യം|ആവശ്യം|പൂജ്യത്തേക്കാൾ വലിയ മൂല്യങ്ങളും 100% വരെ ശുദ്ധതയും നൽകുക.|ആദ്യം ഉറവിട ലായനി തയ്യാറാക്കുക.|പൂജ്യത്തേക്കാൾ വലിയ മൂല്യങ്ങൾ നൽകുക.|ലക്ഷ്യ സാന്ദ്രത ഉറവിടത്തേക്കാൾ കൂടുതലാണ്.|ഉറവിട ലായനിയുടെ അളവ് പോരാ.|സംഖ്യകളുടെ പരിധി പരിശോധിക്കുക.|പൂജ്യത്തേക്കാൾ വലിയ 1–100 വ്യത്യസ്ത നിലകൾ നൽകുക.|ഓരോ നിലയ്ക്കും ഒരേ ഉറവിടം ഉപയോഗിക്കുക.|അടുത്ത ഓരോ നേർപ്പിക്കലിനും മുൻനില ഉപയോഗിക്കുക.|ഇടത്തരം ലായനികളുടെ എണ്ണം തിരഞ്ഞെടുക്കുക.|പിപ്പറ്റിൽ എടുക്കേണ്ട ലായനി തിരഞ്ഞെടുക്കുക.|നേർപ്പിച്ച ശേഷമുള്ള സാന്ദ്രത.|എടുത്ത അളവ് ഉൾപ്പെടെ നേർപ്പിച്ച ശേഷമുള്ള ആകെ വ്യാപ്തം.|കാലിബ്രേഷൻ ശ്രേണിക്കുള്ള ലായനി തിരഞ്ഞെടുക്കുക.",
+ta:"இடைநிலைக் கரைசல்கள்|மூலக் கரைசல்|இடைநிலைக் கரைசல்|எடுக்கும் கரைசல்|இலக்குச் செறிவு|இறுதிக் கனஅளவு|அளவுத்திருத்த மூலம்|எடுக்கவும்|இது வரை நிரப்பவும்|கிடைப்பது|தேவை|நேர்ம மதிப்புகளையும் அதிகபட்சம் 100% தூய்மையையும் தரவும்.|முதலில் தேர்ந்தெடுத்த கரைசலைத் தயாரிக்கவும்.|பூஜ்ஜியத்தை விட அதிகமான மதிப்புகளைத் தரவும்.|இலக்குச் செறிவு தேர்ந்தெடுத்த கரைசலின் செறிவை மீறுகிறது.|தேர்ந்தெடுத்த கரைசலின் அளவு போதாது.|எண் வரம்பைச் சரிபார்க்கவும்.|1–100 வெவ்வேறு நேர்ம நிலைகளைத் தரவும்.|ஒவ்வொரு நிலைக்கும் ஒரே கரைசலைப் பயன்படுத்தவும்.|அடுத்தடுத்த நீர்த்தலுக்கு முந்தைய நிலையைப் பயன்படுத்தவும்.|இடைநிலைக் கரைசல்களின் எண்ணிக்கையைத் தேர்ந்தெடுக்கவும்.|பிப்பெட்டில் எடுக்க வேண்டிய கரைசலைத் தேர்ந்தெடுக்கவும்.|நீர்த்த பின் செறிவு.|எடுத்த அளவு உட்பட நீர்த்த பின் மொத்தக் கனஅளவு.|அளவுத்திருத்தத் தொடருக்கான கரைசலைத் தேர்ந்தெடுக்கவும்."
+};
+const keys='count stock mid from conc volume source take fill available need stockError parentError positive high shortage range levels independent serial countHelp fromHelp concHelp volumeHelp sourceHelp'.split(' ');
+let t,report;
+const name=i=>i?t.mid+' '+i:t.stock;
+const ml=x=>fmt(x)+' mL';
+const number=id=>$(id).valueAsNumber;
+$('count46').value='1';$('source').value='mid';$('from2').value='1';$('from3').value='2';
+function localize(){
+ const values=(dict[document.documentElement.lang]||dict.en).split('|');
+ t=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));
+ for(const el of document.querySelectorAll('[data-p46]'))el.textContent=t[el.dataset.p46];
+ for(const el of document.querySelectorAll('[data-tip46]'))el.dataset.help=t[el.dataset.tip46+'Help'];
+ for(const id of ['source','from2','from3'])Array.from($(id).options).forEach((o,i)=>{o.textContent=name(i);o.label=name(i)});
+ update();
 }
-document.addEventListener("input",update);update();
-for(const type of ["json","csv"])$(type).onclick=()=>{
+function line(id,parts){
+ const box=$(id);box.replaceChildren();
+ for(const [tag,value] of parts){
+  const el=document.createElement(tag);el.textContent=value;box.append(el);
+ }
+}
+function update(){
+ const count=+$('count46').value,source=$('source');
+ if(source.selectedIndex>count)source.selectedIndex=count;
+ Array.from(source.options).forEach((o,i)=>{o.hidden=o.disabled=i>count});
+ const stages=[];
+ for(let i=1;i<=3;i++){
+  $('stage'+i).hidden=i>count;
+  if(i>count)continue;
+  const suffix=i===1?'':i;
+  stages.push({from:i===1?0:+$('from'+i).value,concentration:number('mid'+suffix),volume:number('midVol'+suffix)});
+ }
+ const inputs={mass:number('mass'),purity:number('purity'),stockVol:number('stockVol'),stages,selected:source.selectedIndex,vol:number('vol'),serial:$('mode').value==='serial'};
+ const solutions=prepareSolutions(inputs);
+ report=null;$('output').hidden=true;$('error').hidden=true;
+ $('rows').replaceChildren();$('info').textContent='';$('error').textContent='';
+ $('link').removeAttribute('href');$('calibrate').removeAttribute('href');
+ const warn=r=>r.shortage?t.shortage+' '+t.need+' '+ml(r.used)+' / '+t.available+' '+ml(r.volume):'';
+ const stock=solutions[0];
+ line('stockSummary',stock.error?[['span',t.stockError]]:[['span',t.stock],['strong',fmt(stock.concentration)+' mg/L'],['span',warn(stock)||t.available+' '+ml(stock.remaining)]]);
+ for(let i=1;i<=count;i++){
+  const r=solutions[i];
+  const value=r.error?'—':ml(r.take)+(r.take<1?' ('+fmt(r.take*1000)+' µL)':'');
+  const parts=[['span',name(r.from)+' · '+t.take],['strong',value]];
+  if(!r.error)parts.push(['span',t.fill+' '+ml(r.volume)],['small',t.available+' '+ml(r.remaining)]);
+  line('take'+i,parts);
+  $('warn'+i).textContent=t[r.error]||warn(r);
+ }
+ if(solutions.some(s=>s.error||s.shortage))return;
+ try{
+  inputs.levels=readValues();
+  const result=planStandards(inputs);
+  const {source,needed,rows}=result;
+  $('info').textContent=name(inputs.selected)+' · '+t.need+' '+ml(needed)+' · '+fmt(source)+' mg/L. '+t[inputs.serial?'serial':'independent'];
+  $('rows').innerHTML=rows.map(r=>'<tr>'+Object.values(r).map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('');
+  $('calibrate').href='calibration.html#'+new URLSearchParams({levels:inputs.levels.join(',')});
+  $('link').href='dilution.html#'+new URLSearchParams({stock:source,unit:'mg/L'});
+  report={schema:'metrilite.standards.v2',units:{mass:'mg',purity:'%',concentration:'mg/L',volume:'mL'},inputs,result};
+  $('output').hidden=false;
+ }catch(e){
+  const [x,y]=e.amounts||[];
+  $('error').textContent=(t[e.code]||e.message)+(x===undefined?'':e.code==='high'?' '+fmt(x)+' > '+fmt(y)+' mg/L':' '+t.need+' '+ml(x)+' / '+t.available+' '+ml(y));
+  $('error').hidden=false;
+ }
+}
+document.querySelector('main').addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))update()});
+new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+localize();
+for(const type of ['json','csv'])$(type).onclick=()=>{
  if(!report)return;
  const {inputs:i,result:r}=report;
- const csv=["mass_mg,purity_percent,stock_mL,stock_mg_L,intermediate_mg_L,intermediate_mL,stock_transfer_mL,mode,from_mg_L,target_mg_L,transfer_mL,prepare_mL,retain_mL",...r.rows.map(row=>[i.mass,i.purity,i.stockVol,r.stock,i.mid,i.midVol,r.intermediate,i.serial?"serial":"independent",...Object.values(row)].join(","))].join("\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([type==="csv"?csv:JSON.stringify(report,null,2)],{type:type==="csv"?"text/csv":"application/json"}));a.download="standards."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ const id=n=>n?'Intermediate '+n:'Stock';
+ const csv=[['mass_mg','purity_percent','stock_mL','stock_mg_L','mode','solution','source','from_mg_L','target_mg_L','transfer_mL','prepare_mL','retain_mL'],
+ ...i.stages.map((s,j)=>[i.mass,i.purity,i.stockVol,r.stock,'preparation',id(j+1),id(s.from),r.solutions[s.from].concentration,s.concentration,r.solutions[j+1].take,s.volume,'']),
+ ...r.rows.map((row,j)=>[i.mass,i.purity,i.stockVol,r.stock,i.serial?'serial':'independent','Level '+(j+1),i.serial&&j?'Level '+j:id(i.selected),...Object.values(row)])].map(row=>row.join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([type==='csv'?csv:JSON.stringify(report,null,2)],{type:type==='csv'?'text/csv':'application/json'}));a.download='standards.'+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+})();
 
-</script><script src="field-help.js?v=290"></script><script src="lot-import.js?v=290"></script><script src="workspace.js?v=290"></script><script src="counts.js?v=290"></script><script src="language.js?v=440"></script></body></html>
+</script><script src="field-help.js?v=290"></script><script src="lot-import.js?v=290"></script><script src="workspace.js?v=290"></script><script src="counts.js?v=290"></script><script src="language.js?v=450"></script></body></html>
