@@ -50,7 +50,7 @@ function sync(){
  options($('step'),steps);if(steps.includes(String(c.step)))$('step').value=c.step
  }
  if(d.rows&&!d.scale)$('target').value=c.nom>0?c.nom:'';
- $('range').textContent=d.rows?[...new Set(seq)].join(' · ')+' '+c.unit:'Vₙ '+d.min/u+'–'+d.limits.at(-1)[0]/u+' '+c.unit+' · Vₛ 10–100% · n ≥ 10';
+ $('range').textContent=d.rows?seq[0]+'–'+seq.at(-1)+' '+c.unit:'Vₙ '+d.min/u+'–'+d.limits.at(-1)[0]/u+' '+c.unit+' · Vₛ 10–100%';
 }
 function device(){
  const d=dev();options($('grade'),d.classes||[]);
@@ -72,7 +72,7 @@ function load(){
  const settings=c.mode!=='series'?[c.target]:d.rows&&!d.scale?[c.nom]:d.scale?[.2,.4,.6,.8,1].map(k=>Number(f(Math.round(k*c.nom/c.step)*c.step))):[.1,.5,1].map(k=>Number(f(k*c.nom)));
  const lines=[];
  for(const x of [...new Set(settings.filter(a=>a>0))]){
- const ms=[.0002,-.0001,.0003,-.0002,.0001,0,.0004,-.0003,.0002,-.0001].map(v=>x*(1+v)*mult/(env.z*env.thermal)-c.evap);
+ const ms=[.0002,-.0001,.0003,-.0002,.0001,0,.0004,-.0003,.0002,-.0001,.0003,-.0004,.0002,.0001,-.0002,.0003,0,-.0001,.0002,-.0003].slice(0,+val("count55")).map(v=>x*(1+v)*mult/(env.z*env.thermal)-c.evap);
  if(ms.some(m=>!(m>0))){$('alert53').textContent=tr('Check the conditions');return}
  if(c.mode==='series')lines.push([x,...ms].map(format).join('\t'));
  if(c.mode==='net')lines.push(...ms.map(format));
@@ -120,7 +120,9 @@ function show(){
  metric(d.scale?'ΔE':'CV max',d.scale?f(span)+' '+u:f(Math.max(...results.map(r=>r.rsd)))+' %')
  }
  if(d.scale)node(r,'p',span===null?tr('Review')+' · ΔE — · '+tr('Multiple test volumes'):('ΔE = '+f(span)+' '+u+' · MPE '+f(results[0].mpe)+' '+u),'hint');
- if(!d.rows&&results.some(r=>r.n<10))node(r,'p','ISO 8655-6 · n < 10','review');
+ const invalid=results.filter(a=>a.n<10||a.n>20);
+ if(invalid.length)msg.textContent=invalid.map(a=>f(a.x)+' '+u+' · n = '+a.n).join('  /  ');
+ $('rule55').classList.toggle('warn55',!!invalid.length);
  table(r,heads,data);
  const key=node(r,'p',null,'hint');
  for(const [abbr,k] of [['E','Systematic error'],['SD','Standard deviation'],['V̄','Mean volume']]){
@@ -139,16 +141,17 @@ function show(){
  ['Decision','Direct comparison without guard band. Check points, repetitions, uncertainty and decision rule separately. Not a calibration certificate.'],
  ['Traceability / review','Reviewer ____________________    Date ____________']
  ];
+ if(invalid.length)return;
  last={meta,heads,data,rh,rec,status};
  $('excel').disabled=$('word').disabled=false
 }
 function render(){
- last=null;$('excel').disabled=$('word').disabled=true;
+ last=null;$('rule55').classList.remove('warn55');$('excel').disabled=$('word').disabled=true;
  try{show()}catch(e){$('alert53').textContent=tr(e.message)}
 }
 let exporting=false;
 async function download(type){
- if(!last||exporting)return;
+ if(!last||exporting||last.data.some(row=>row[1]<10||row[1]>20))return;
  exporting=true;const data=last;
  try{
  const {save}=await import('./volume-office.js?v=530');
@@ -159,19 +162,61 @@ async function download(type){
 $('excel').onclick=()=>download('xlsx');$('word').onclick=()=>download('docx');
 $('clear').onclick=()=>{$('raw').value='';demo=false;render();$('raw').focus()};
 $('load').onclick=load;
-const populate=()=>{
- const v=val('device');
- $('device').replaceChildren(...Object.entries(devices).map(([k,d])=>new Option(d.name.split(' · ').map(tr).join(' · '),k)));
- if(v)$('device').value=v
+const words={
+ en:['Glass pipettes','Replicates per volume','Export requires 10–20 readings per test volume.','Corrections'],
+ ar:['ماصات زجاجية','التكرارات لكل حجم','يتطلب التصدير من 10 إلى 20 قراءة لكل حجم اختبار.','التصحيحات'],
+ nl:['Glazen pipetten','Herhalingen per volume','Voor export zijn 10–20 metingen per testvolume nodig.','Correcties'],
+ es:['Pipetas de vidrio','Réplicas por volumen','Para exportar se necesitan de 10 a 20 lecturas por volumen de ensayo.','Correcciones'],
+ 'pt-BR':['Pipetas de vidro','Réplicas por volume','Para exportar, são necessárias de 10 a 20 leituras por volume de ensaio.','Correções'],
+ fr:['Pipettes en verre','Répétitions par volume','L’export exige 10 à 20 lectures par volume d’essai.','Corrections'],
+ 'zh-Hans':['玻璃移液管','每个容量的重复次数','每个测试容量需要 10 至 20 次读数才能导出。','修正项'],
+ de:['Glaspipetten','Wiederholungen je Volumen','Für den Export sind 10–20 Messwerte je Prüfvolumen erforderlich.','Korrekturen'],
+ it:['Pipette di vetro','Repliche per volume','Per esportare servono da 10 a 20 letture per volume di prova.','Correzioni'],
+ pl:['Pipety szklane','Powtórzenia na objętość','Eksport wymaga od 10 do 20 odczytów dla każdej badanej objętości.','Poprawki'],
+ te:['గాజు పిపెట్లు','ప్రతి ఘనపరిమాణానికి పునరావృతాలు','ఎగుమతి కోసం ప్రతి పరీక్ష ఘనపరిమాణానికి 10–20 రీడింగ్‌లు అవసరం.','సవరణలు'],
+ hi:['काँच की पिपेट','प्रति आयतन दोहराव','निर्यात के लिए हर परीक्षण आयतन पर 10–20 रीडिंग चाहिए।','सुधार'],
+ ml:['ഗ്ലാസ് പിപ്പറ്റുകൾ','ഓരോ വ്യാപ്തത്തിനുമുള്ള ആവർത്തനങ്ങൾ','എക്‌സ്‌പോർട്ടിന് ഓരോ പരിശോധനാ വ്യാപ്തത്തിനും 10–20 റീഡിങ്ങുകൾ വേണം.','തിരുത്തലുകൾ'],
+ ta:['கண்ணாடி பிப்பெட்டுகள்','ஒவ்வொரு கனஅளவிற்கும் அளவீடுகள்','ஏற்றுமதிக்கு ஒவ்வொரு சோதனைக் கனஅளவிற்கும் 10–20 அளவீடுகள் தேவை.','திருத்தங்கள்']
 };
+const word=i=>(words[document.documentElement.lang]||words.en)[i];
+const groups=[['Volumetric flask','flask','wide'],['Measuring cylinder','cyl','squat'],['Burette','burette','hand','motor'],['','mark','grad'],['Micropipette','pip','multi','d2'],['Dispenser','disp','repeat'],['Dilutor','sample','diluent'],['Precision syringe','syringe']];
+let group=0,previousDevice='flask';
+const drafts=new Map(),selected=groups.map(g=>g[1]);
+const ids=[...document.querySelectorAll('#vol input,#vol select,#raw')].map(e=>e.id).filter(id=>id!=='device');
+options($('count55'),Array.from({length:11},(_,i)=>i+10));
+function populate(){
+ $('rep55').textContent=word(1);$('rule55').textContent=word(2);$('corr55').textContent=word(3);
+ const nav=$('families55');nav.replaceChildren();
+ groups.forEach(([name,...keys],i)=>{
+ const button=node(nav,'button',name?tr(name):word(0),'tab'+(group===i?' active':''));
+ button.type='button';button.setAttribute('aria-pressed',String(group===i));button.title=keys.map(k=>devices[k].name.split(' · ').map(tr).join(' · ')).join(' / ');
+ button.onclick=()=>{if(group!==i){switchItem(i,selected[i]);nav.children[i].focus({preventScroll:true})}}
+ });
+ const keys=groups[group].slice(1);
+ $('device').replaceChildren(...keys.map(k=>new Option(devices[k].name.split(' · ').map(tr).join(' · '),k)));
+ $('device').value=previousDevice;
+ $('device').closest('label').hidden=keys.length===1;
+}
+function switchItem(i,key){
+ drafts.set(previousDevice,{values:Object.fromEntries(ids.map(k=>[k,val(k)])),demo,edited});
+ group=i;previousDevice=selected[i]=key;populate();
+ const old=drafts.get(key);
+ if(!old){
+ for(const id of ids){const el=$(id);if(el.tagName==='INPUT')el.value=el.defaultValue}
+ $('ref').value='20';$('decimal').value=previousDecimal='dot';$('count55').value='10';edited=false;device()
+ }else{
+ options($('grade'),dev().classes||[]);
+ for(const id of ids)if(id!=='step')$(id).value=old.values[id];
+ previousUnit=val('unit');previousMass=val('mass');previousDecimal=val('decimal');
+ demo=old.demo;edited=old.edited;sync();$('step').value=old.values.step;render()
+ }
+ $('vol').querySelectorAll('details').forEach(d=>d.open=false)
+}
 populate();device();
-let previousDevice=val('device');
 $('vol').addEventListener('input',e=>{
  const k=e.target.id;
- if(k==='device'){
- if(val('raw').trim()&&(!demo||edited)&&!confirm(tr('Replace readings?'))){$('device').value=previousDevice;return}
- previousDevice=val('device');device();return
- }
+ if(k==='device'){switchItem(group,val('device'));return}
+ if(k==='count55'){if(demo&&!edited)load();return}
  if(k==='unit'){
  const m=previousUnit===val('unit')?1:val('unit')==='mL'?.001:1000;
  for(const x of ['nom','target'])if(val(x))$(x).value=f(num(x)*m);

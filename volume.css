@@ -43,3 +43,19 @@
 
 [dir=rtl] #vol select{background-position:left 12px center;padding-left:38px;padding-right:10px}
 #vol .buttons button{white-space:normal;overflow-wrap:anywhere}#vol .buttons{min-width:0}
+
+#vol #families55{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 8px}
+#vol #families55 .tab{font-weight:550;line-height:1.4;white-space:normal;overflow-wrap:anywhere;padding:10px 8px;border-radius:14px}
+#vol #families55 .active,#vol #families55 .active:hover{background:var(--tone);color:white;border-color:transparent;box-shadow:0 5px 14px #295cee22}
+#vol #families55 .tab:not(.active):hover{color:var(--accent);border-color:var(--accent)}
+#vol .example55{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0;border-block:1px solid var(--line);padding-block:14px}
+#vol .example55 label{flex:1 1 160px;margin:0}
+#vol #count55{width:88px;height:40px;margin:0}
+#vol .example55 button{white-space:normal;max-width:100%}
+#vol #rule55.warn55,#vol #alert53:not(:empty){font-weight:600;color:var(--accent)}
+#vol #alert53{overflow-wrap:anywhere}
+#vol .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+#vol .grid .wide{grid-column:auto}
+#vol .grid:has(#device){grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+@media(min-width:851px){#vol .grid:has(#device){display:flex;flex-wrap:wrap}#vol .grid:has(#device)>label{flex:1 1 130px}#vol .grid:has(#device)>label.wide{flex:2 1 320px}}
+@media(max-width:850px){#vol #families55,#vol .grid,#vol .grid:has(#device){grid-template-columns:repeat(2,minmax(0,1fr))}#vol .grid .wide{grid-column:span 2}}
