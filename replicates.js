@@ -45,6 +45,8 @@ function update(){
  }catch(e){box.textContent=e.message;if($("budgetLink")){$("budgetLink").hidden=true;$("budgetLink").removeAttribute("href")}}
 }
 $("example").onclick=()=>{
+ if(globalThis.MLSector?.id==="microbiology"&&!limits){resetFormat();$("values").value="29.98\n30.02\n30.01\n29.99\n30.00\n30.03";$("units").value="min";update();return}
+
  resetFormat();$("values").value=limits?"0.10\n0.12\n0.09\n0.11\n0.13\n0.10":"9.98\n10.02\n10.01\n9.99\n10.00";
  if(limits){$("slope").value=2;$("origin").textContent="Example slope";}
  $("units").value=globalThis.MLSector?.qc[2]||"mg/L";update()

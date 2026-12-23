@@ -231,6 +231,10 @@
  set("coverage",2);set("decimal","dot");defaults();status("Enter results or import a study.");$("tableIssue").textContent="";
  }
  $("clear").onclick=()=>{clear();switchUI()};
+ if(globalThis.MLSector?.id==="microbiology"){
+ document.querySelector('[data-b="spike"]')?.remove();
+ document.querySelector('#demoModel option[value="spike"]')?.remove();
+ }
  const examples={
  one:"A CRM certified at 100 units and six measured values give signed bias and the standard error of the CRM mean. Combine these with reference u and routine precision.",
  many:"Use the RMS of three signed biases and the mean of their reference standard uncertainties, combined with within-lab precision.",
@@ -239,11 +243,29 @@
  lab:"Each row represents a laboratory testing the same material in duplicate. This example assumes the study covers routine conditions and no extra common bias term is needed.",
  gum:"Combine independent terms in "+(globalThis.MLSector?.qc[2]||"mg/L")+". Divide certificate U by 2, convert the rectangular half-width using √3 and propagate the bias correction with sensitivity −1."
  };
- function loadExample(target){
+ function loadExample(target){if(globalThis.MLSector?.id==="microbiology"&&target==="spike")return;
  clear();
  view=target==="gum"?"gum":"top";precision=target==="lab"?"between":"within";
  if(view==="top"&&precision==="within")bias=target;
  sample=target;fromExample=true;
+ if(globalThis.MLSector?.id==="microbiology"){
+ const notes={one:"MB-CRM-01 · 200 CFU/g · u = 1%",many:"MB-CRM-01 / 02 / 03 · %",known:"MB-QA-03 · RSD = 4% · u(bias) = 3%",lab:"MB-PT-04 · CFU/g",gum:"MB-T01 · 30 min · MB-C01"};
+ if(target==="gum"){
+ $("components").replaceChildren();part("MB-T01 · A","A",0.008);part("MB-C01 · U","U",0.04,1,2);part("MB-T01 · ±","R",0.005);set("unit","min")
+ }else if(target==="lab"){
+ choose("sr","labs");set("srData","197\t201\n206\t210\n192\t198\n202\t204\n198\t200\n204\t208")
+ }else{
+ set("rw",4);
+ if(target==="known")set("knownBias",3);
+ if(target==="one"){
+ choose("rw","runs");set("rwData","196\t202\n204\t208\n198\t202\n194\t198\n202\t206");
+ choose("crm","crm");set("crmValue",200);set("crmData","202 206 200 204 208 204");set("refU",1)
+ }
+ if(target==="many")set("multi","2\t1\n-1.5\t1.2\n3\t1.4");
+ }
+ status("Microbiology · "+notes[target]);switchUI();return
+ }
+
  if(target==="gum"){
  $("components").replaceChildren();part("Repeatability","A",0.12);part("Calibration","U",0.4,1,2);part("Resolution","R",0.05);part("Bias correction","B",0.05,-1);set("unit",globalThis.MLSector?.qc[2]||"mg/L")
  }else if(target==="lab"){

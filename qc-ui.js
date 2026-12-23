@@ -92,6 +92,15 @@ function reset(){runDates=null;
  $("skip").checked=false;$("decimal").value="dot";$("importNote").textContent="Use historical readings in time order.";
 }
 $("example").onclick=()=>{
+ if(globalThis.MLSector?.id==="microbiology"){
+ reset();
+ const [t,m,u]=MLSector.qc;
+ $("testType").value=t+" · MB-01";$("testMethod").value=m;$("unit").value=u;
+ $("baseline").value="24 22 26 23 25 21 27 24 23 25 26 22 25 23 24 26 22 24 23 25";
+ $("monitoring").value=[23,25,22,24,26,23,31,25,24,22].join("\n");
+ $("qcMean").value=24;$("qcSD").value=2;update();return
+ }
+
  reset();$("baseline").value="10.1 9.9 10.05 10 10.1 10.2 9.8 9.95 10 10.05 10.15 10.1 9.9 10 10.05 10.1 9.95 10.05 9.9 10.15";
  $("testType").value="Nitrate in water · example";$("testMethod").value="Ion chromatography · demo SOP 01";
  $("monitoring").value=[10.05,10.15,9.95,10.02,10.29,10.6,10.04,10,9.95,10.1].join("\n");$("unit").value="mg/L";if(globalThis.MLSector){const [t,m,u]=MLSector.qc;$("testType").value=t+" · example";$("testMethod").value=m+" · demo SOP 01";$("unit").value=u}

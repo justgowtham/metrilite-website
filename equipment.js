@@ -165,6 +165,12 @@ function render(){
 }
 function exampleAsset(){
  const day=n=>new Date(Date.parse(today())+n*86400000).toISOString().slice(0,10);
+ if(globalThis.MLSector?.id==="microbiology"){
+ const a={id:'MB-T01',name:'Microbiology report timer',serial:'MB-001',place:'Microbiology',owner:'Quality Manager',use:'In service',cal:'',check:day(5),service:day(35),basis:'MB-QA-07',approval:'MB-QA · DEMO',log:[]};
+ add(a,{kind:kinds[0],when:day(-30),next:day(90),by:'MB-QA',ref:'MB-C01',point:'30 min',unit:'min',U:'0.04',k:'2',trace:'MB-C01 · 30 min',criteria:'MB-QA-07',result:'30.01 min',decision:'Accepted',reviewer:'MB-QA',follow:''});
+ return a
+ }
+
  const a={id:'DEMO-B01',name:'Analytical balance',serial:'Sample 01',place:'Room A',owner:'Shift lead',use:'In service',cal:'',check:day(5),service:day(35),basis:'Illustration only. Review maintenance status before use.',approval:'Example supervisor · training record',log:[]};
  add(a,{kind:kinds[0],when:day(-30),next:day(90),by:'Example provider',ref:'DEMO-C01',point:'100 g load',unit:'mg',U:'0.12',k:'2',trace:'Simulated scope and reference mass chain',criteria:'Training example only',result:'Illustrative data only',decision:'Accepted',reviewer:'Demo lead',follow:''});
  return a

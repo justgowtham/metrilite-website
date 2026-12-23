@@ -193,9 +193,13 @@ $('csv18').onclick=()=>download('Metrilite-queue-'+today()+'.csv','\ufeff'+csv(f
 $('demo19').onclick=()=>{
  if(docs.length){notice('Remove loaded audits before trying the example. Save any changes first.');return}
  const m=auditModels[0],d={schema:m.schema,role:0,section:'4',meta:{scope:'DEMO · Balance checks',auditor:'Example only',sectorExample:m.samples[0],auditDate:today()},worksheets:m.roles.slice(0,3).map(role=>({role,records:m.items.map(([clause])=>({clause,...Object.fromEntries(m.fields.map(k=>[k,k==='status'?'Not assessed':'']))}))}))};
- const r=d.worksheets[0].records.find(r=>r.clause===(m.num==='15189'?'6.4.7':'6.4.10'));Object.assign(r,{status:'Nonconforming',issue:'A required intermediate balance check was missed.',evidence:'Demonstration log B-12 shows a gap on shift change.',owner:'Shift lead',due:today(),action:'Assign a backup and require handover confirmation.'});
+ const r=d.worksheets[0].records.find(r=>r.clause===(globalThis.MLSector?.id==="microbiology"?'7.8.8.2':m.num==='15189'?'6.4.7':'6.4.10'));Object.assign(r,{status:'Nonconforming',issue:'A required intermediate balance check was missed.',evidence:'Demonstration log B-12 shows a gap on shift change.',owner:'Shift lead',due:today(),action:'Assign a backup and require handover confirmation.'});
  if(m.num==='15189'){
  d.meta.scope='DEMO · Analyzer records';r.issue='The analyzer maintenance record is incomplete.';r.evidence='The demonstration log lacks a service entry for analyzer A-12.';r.action='Reconcile the log with the service report and verify record completeness.'
+ }
+ if(globalThis.MLSector?.id==="microbiology"){
+ d.meta.scope='DEMO · Microbiology · MB-QA-07';
+ Object.assign(r,{issue:'The amended microbiology report does not identify the original report.',evidence:'MB-024-R1 · MB-024',owner:'Quality Manager',action:'Check the report ID, review date, authorized signatory and amendment history.'})
  }
  const sample=read(d);sample.demo=true;docs.push(sample);$('view18').selectedIndex=0;for(const id of ['iso18','role18','find18'])$(id).value='';refresh();
  const detail=$('queue18').querySelector('details');detail.open=true;detail.querySelector('.cap19 button').click();docs[0].dirty=false;overview();detail.scrollIntoView({block:'start'});notice('Example only. Remove this audit before working with real records.')

@@ -1,7 +1,7 @@
 (()=>{
 const id=new URLSearchParams(location.search).get('sector')||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
 const profiles={
- microbiology:['Microbiology testing','microbiology audit medical-audit','mass volume prefix',[9],['Report turnaround','Record review','h'],{audit:[6],'medical-audit':[2]}],
+ microbiology:['Microbiology testing','microbiology audit medical-audit','mass volume prefix',[9],['Microbiology · report release delay','MB-QA-07 · authorization to release','min'],{audit:[6],'medical-audit':[2]}],
  clinical:['Medical & Clinical','dilution standards calibration validation limits materials medical-audit','clinical concentration mass volume pressure prefix',[1],['Glucose control','Enzymatic assay','mmol/L'],{'medical-audit':'*'}],
  mechanical:['Mechanical & Metrology','calibration audit','length pressure force mass volume prefix',[2,3],['Gauge block length','Comparator measurement','mm'],{audit:[1]}],
  food:['Food & Agriculture','dilution materials standards chemistry mobile-phase calibration validation limits audit food-audit','concentration mass volume length pressure prefix',[7],['Residue in flour','LC–MS/MS','µg/kg'],{audit:[2],'food-audit':'*'}],
@@ -113,6 +113,31 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(page==='workspace')$('#preferred').closest('label').hidden=true;
  }
  if(id==='microbiology'){
+
+ const contexts={
+ statistics:['Report release delay','min'],
+ 'type-a':['Report timer verification','min'],
+ quality:['Report release delay','min'],
+ proficiency:['Archived proficiency results','CFU/g'],
+ equipment:['Report timer verification','min'],
+ 'metrilite-unit-converter':['Reference mass','kg → g'],
+ uncertainty:['Archived quality records','MB-QA'],
+ audit:['Microbiology testing','MB-QA'],
+ 'medical-audit':['Clinical microbiology','MB-MED'],
+ dashboard:['Amended reports','MB-QA']
+ };
+ if(contexts[page]){
+ const line=document.createElement('p');
+ for(const text of ['Example data','Microbiology testing',...contexts[page]]){
+ if(line.childNodes.length)line.append(' · ');
+ const span=document.createElement('span');span.textContent=text;line.append(span)
+ }
+ line.style.cssText='font-size:14px;line-height:1.65;color:var(--accent);overflow-wrap:anywhere';
+ $('main h1').after(line);
+ }
+ if(page==='metrilite-unit-converter'){
+ $('#amount').value='0.5';$('#amount').dispatchEvent(new Event('input'));
+ }
  for(const link of document.querySelectorAll('a[href^="documents-library.html"]'))link.textContent='Microbiology quality review';
  if(page==='dashboard')$('main h1 + p').textContent=copy.dashboard[1];
  }
