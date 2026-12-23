@@ -158,7 +158,7 @@ $('resume41').onclick=()=>{
 };
 $('register41').ontoggle=()=>{if($('register41').open)register()};
 for(const b of document.querySelectorAll('[data-target41]'))b.onclick=()=>jump(items.findIndex(r=>r[0]===b.dataset.target41));
-const lookup=q=>items.map((r,j)=>[r,j]).filter(([r])=>[r[0],r[1],r[3],r[4],...actions[r[0]],details[r[0]]].join(" ").toLowerCase().includes(q.trim().toLowerCase()));
+const lookup=q=>items.map((r,j)=>[r,j]).filter(([r])=>[r[0],r[1],r[3],r[4],...actions[r[0]],details[r[0]]].flatMap(v=>v?[v,globalThis.mlText?.(v)||"",globalThis.mlText?.(v+".")||""]:[]).join(" ").toLowerCase().includes(q.trim().toLowerCase()));
 $("findClause").oninput=()=>{
  const q=mlNumbers($("findClause").value).trim(),box=$("found");box.replaceChildren();box.hidden=!q;if(!q)return;
  const hits=lookup(q);
@@ -228,5 +228,6 @@ $("goair").onclick=()=>jump(items.findIndex(r=>r[0]==="9.1.1"));
 $("gowater").onclick=()=>jump(items.findIndex(r=>r[0]==="9.1.2"));
 $("goreview").onclick=()=>jump(items.findIndex(r=>r[0]==="9.3.2"));
 $("gocorrect").onclick=()=>jump(items.findIndex(r=>r[0]==="10.2"));
+$("report42").onclick=()=>preview42(snapshot(),"ISO 14001:2026",items,state,done,open);
 sample();draw();
 })();

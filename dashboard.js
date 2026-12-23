@@ -113,7 +113,7 @@ function state({r}){
 }
 function match(row,idx,num,role,q){
  const {r,doc}=row,s=state(row);
- return (!num||num===doc.m.num)&&(!role||role===row.role)&&[s.open,s.late,s.open&&!has(r.owner),s.open&&!r.due,s.nc,s.reviewed,s.gap,s.pending,true,!!r.capa&&s.nc][idx]&&[row.title,row.role,...Object.values(r.capa||{}),...Object.values(doc.d.meta),...Object.values(r)].join(' ').toLowerCase().includes(q.trim().toLowerCase())
+ return (!num||num===doc.m.num)&&(!role||role===row.role)&&[s.open,s.late,s.open&&!has(r.owner),s.open&&!r.due,s.nc,s.reviewed,s.gap,s.pending,true,!!r.capa&&s.nc][idx]&&[row.title,row.role,globalThis.mlText?.(row.title),globalThis.mlText?.(row.role),...Object.values(r.capa||{}),...Object.values(doc.d.meta),...Object.values(r)].join(' ').toLowerCase().includes(q.trim().toLowerCase())
 }
 const rows=()=>docs.flatMap(d=>d.rows);
 function node(parent,tag,text='',cls=''){const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el}
@@ -154,8 +154,15 @@ function queue(){
  for(const row of list.slice(0,limit)){
  const {r,doc,role,title}=row,s=state(row),a=node(p,'article','',s.late?'late':'');
  node(a,'h3','ISO '+doc.m.num+' · '+r.clause+' · '+title);
- node(a,'p',[doc.d.meta.scope,doc.d.meta.auditDate,doc.d.meta.auditor,role].filter(Boolean).join(' · '));
- node(a,'p',s.nc?[s.reviewed?'Review recorded':s.late?'Overdue':'Open action',r.owner||'Unassigned',r.due||'No due date',r.issue].filter(Boolean).join(' · '):r.status+(s.gap?' · Missing evidence':''));
+ node(a,'p',[doc.d.meta.scope,doc.d.meta.auditDate,doc.d.meta.auditor,role].filter(Boolean).join(' · ')).dataset.local='';
+ if(s.nc){
+ const status=node(a,'p',s.reviewed?'Review recorded':s.late?'Overdue':'Open action');
+ for(const [val,fallback] of [[r.owner,'Unassigned'],[r.due,'No due date'],[r.issue,'']]){
+ if(!val&&!fallback)continue;
+ node(status,'span',' · ').dataset.local='';
+ const part=node(status,'bdi',val||fallback);if(val)part.dataset.local='';
+ }
+ }else{node(a,'p',r.status+(s.gap?' · Missing evidence':''));}
  if(!s.nc&&!s.gap)continue;
  const detail=node(a,'details');node(detail,'summary',s.nc?r.capa?'Continue CAPA · '+r.capa.decision:'Edit action or start CAPA':'Record evidence');
  const form=node(detail,'form'),grid=node(form,'div','','grid18'),inputs={};
