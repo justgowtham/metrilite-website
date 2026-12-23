@@ -1,0 +1,45 @@
+#vol .card{display:block;min-height:0;margin:18px 0;padding:clamp(16px,3vw,30px)}
+#vol .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;margin-top:16px}
+#vol .wide{grid-column:span 2}
+#vol [hidden]{display:none!important}
+#vol .bar,#vol .buttons,#vol .sources{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#vol .bar{justify-content:space-between}
+#vol .sources{gap:18px;margin-top:20px}
+#vol h2{margin:0;font-size:1.21rem}
+#vol h2 i{font:600 13px system-ui;vertical-align:middle;color:var(--accent);margin-inline-end:7px}
+#vol label{min-width:0;line-height:1.5;overflow-wrap:anywhere}
+#vol input,#vol select,#vol textarea{margin-top:6px;font-weight:500;font-family:inherit;font-size:15px;width:100%;border-radius:12px;border:1px solid var(--line);color:inherit;background-color:var(--surface)}
+#vol input,#vol select{display:block;padding-inline:10px}
+#vol select{padding-inline-end:36px;text-overflow:ellipsis}
+#vol textarea{line-height:1.65;resize:vertical;min-height:116px;padding:14px;font-variant-numeric:tabular-nums;white-space:pre;overflow:auto}
+#vol input:focus,#vol select:focus,#vol textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+#vol button{border:1px solid var(--line);border-radius:24px;background:var(--surface);color:inherit;cursor:pointer;padding:10px 17px;font-family:inherit}
+#vol button:hover{border-color:var(--accent)}
+#vol .primary,#vol #excel{color:white;background:#225ee7}
+#vol button:disabled{opacity:.48;cursor:default}
+#vol .sub,#vol .hint,#vol .formula,#vol #unitNote,#vol #pattern{color:var(--muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+#vol .sub,#vol details:not(.card){border-top:1px solid var(--line);padding-top:14px;margin-top:12px}
+#vol .flag,#vol #z,#vol a,#vol #refInfo{color:var(--accent);font-size:14px}
+#vol .flag{padding-block:6px}
+#vol summary{cursor:pointer;font-weight:600}
+#vol .scroll{overflow:auto;max-height:400px;margin:16px 0;overscroll-behavior-inline:contain}
+#vol table{width:100%;border-collapse:collapse;font-size:13px;text-align:start;font-variant-numeric:tabular-nums}
+#vol th,#vol td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+#vol th{font-weight:600;color:var(--muted)}
+#vol .good{color:#0b8864}#vol .bad{color:#d94b42}#vol .review{color:#ab7500}
+#vol .metric{padding:14px;border:1px solid var(--line);border-radius:16px;align-self:stretch;overflow-wrap:anywhere}
+#vol .metric span{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+#vol .metric bdi{font-size:18px;font-weight:610}
+@media(max-width:850px){#vol .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#vol .grid{gap:10px}#vol input,#vol select,#vol textarea{font-size:16px}#vol .metric{padding:10px}#vol .metric bdi{font-size:15px}#vol .buttons{gap:6px}#vol button{padding-inline:12px}}
+
+#vol #z{font-variant-numeric:tabular-nums}
+#vol .bar h2{overflow-wrap:anywhere;min-width:0}
+#vol .grid .metric{min-width:0}
+#vol #report53 .grid{align-items:stretch}
+#vol .scroll{scrollbar-width:thin}
+#vol .scroll th:first-child,#vol .scroll td:first-child{position:sticky;inset-inline-start:0;background:var(--surface);box-shadow:1px 0 var(--line)}
+#vol .formula{overflow-wrap:anywhere}
+
+[dir=rtl] #vol select{background-position:left 12px center;padding-left:38px;padding-right:10px}
+#vol .buttons button{white-space:normal;overflow-wrap:anywhere}#vol .buttons{min-width:0}
