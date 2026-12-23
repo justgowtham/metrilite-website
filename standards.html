@@ -25,9 +25,29 @@
 .calc main .prep46 select,.calc main #source,.calc main #count46{padding-inline-end:36px;max-width:100%}
 .calc main [data-p46]{overflow-wrap:anywhere}
 @media(max-width:660px){.calc main .prep46 .group{grid-template-columns:1fr}.calc main .take46 small{margin-inline-start:0;flex-basis:100%}}
+</style><style>.calc #mixTabs{margin:22px 0;display:flex;gap:6px;flex-wrap:wrap}
+.calc #mixTabs button{flex:1 1 180px;line-height:1.5;white-space:normal;height:auto;padding-block:11px}
+.calc .mixline{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.08fr 32px;gap:12px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.calc .mixline label,.calc .mixline output{display:block;min-width:0;margin:0;overflow-wrap:anywhere}
+.calc .mixline input{margin-top:7px}
+.calc .mixline output{padding:8px 0;color:var(--accent);font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.calc .mixline output small{display:block;color:var(--muted);font-weight:500}
+.calc .mixline .minus48{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:50%;width:32px;height:32px;padding:0;min-height:32px;align-self:end;margin-bottom:8px;font-size:20px}
+.calc .mixline .minus48:hover{color:var(--accent);border-color:currentColor}
+.calc .is48{border-inline-start:3px solid var(--accent);padding-inline-start:16px;margin-top:24px}
+.calc .is48 h3{font-size:16px;margin:0}
+.calc .mix48 .take46{margin-top:16px;gap:14px 24px}
+.calc .mix48 .take46 span{display:grid;gap:4px}
+.calc .mix48 .take46 strong{font-size:17px;unicode-bidi:isolate}
+.calc .mix48 .mixlevels{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;overflow-wrap:anywhere;margin-top:12px}
+.calc .mix48 .mixlevels bdi{max-width:100%}
+.calc .mix48 button:disabled{opacity:.45;cursor:default}
+.calc .mix48 .controls{flex-wrap:wrap}
+.calc .mix48 .group select{padding-inline-end:34px}
+@media(max-width:820px){.calc .mixline{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 32px;gap:10px}.calc .mixline label:first-child{grid-column:1/3}.calc .mixline label:nth-child(2){grid-column:1}.calc .mixline output{grid-column:1/-1;padding:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.calc .mixline .minus48{grid-column:3;grid-row:1}.calc .mixline label:nth-child(3){grid-column:2/4}.calc #mixTabs button{flex-basis:100%}}
 </style></head><body class="calc"><header class="nav"><div class="wrap navin">
 <a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
-<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav><div class="navtools"><button class="theme compactSearch" id="openSearch" aria-label="Search" aria-controls="searchArea" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button><div class="searchArea" id="searchArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input class="search" aria-controls="matches" aria-expanded="false" id="search" type="search" aria-label="Search tools and sectors" placeholder="Search tools or sectors…" autocomplete="off"><div class="matches" id="matches" hidden></div></div><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button><button id="menu" aria-controls="mobile" aria-label="Navigation" aria-expanded="false" class="theme menuButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="mobileMenu" id="mobile" hidden><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav></div></div></header><script src="theme.js?v=290"></script><script src="sector.js?v=290"></script><script src="navigation.js?v=360"></script><main><a class="eyebrow" href="tools.html#prepare"><span class="dot"></span>Solution preparation</a><h1>Standard <span class="gradient">preparation</span></h1><div class="controls"><button id="useLot" title="Choose a lot file from the materials register">Import stock preparation</button><input type="file" hidden id="lotFile" data-help="Choose a single lot JSON exported from Materials." accept=".json"><a href="materials.html">Materials ↗</a></div><p id="lotStatus" role="status"></p>
+<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav><div class="navtools"><button class="theme compactSearch" id="openSearch" aria-label="Search" aria-controls="searchArea" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button><div class="searchArea" id="searchArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input class="search" aria-controls="matches" aria-expanded="false" id="search" type="search" aria-label="Search tools and sectors" placeholder="Search tools or sectors…" autocomplete="off"><div class="matches" id="matches" hidden></div></div><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button><button id="menu" aria-controls="mobile" aria-label="Navigation" aria-expanded="false" class="theme menuButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="mobileMenu" id="mobile" hidden><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav></div></div></header><script src="theme.js?v=290"></script><script src="sector.js?v=290"></script><script src="navigation.js?v=360"></script><main><a class="eyebrow" href="tools.html#prepare"><span class="dot"></span>Solution preparation</a><h1>Standard <span class="gradient">preparation</span></h1><div class="tabs" role="tablist" id="mixTabs" data-local></div><div id="single48"><div class="controls"><button id="useLot" title="Choose a lot file from the materials register">Import stock preparation</button><input type="file" hidden id="lotFile" data-help="Choose a single lot JSON exported from Materials." accept=".json"><a href="materials.html">Materials ↗</a></div><p id="lotStatus" role="status"></p>
 <p>Plan a single-analyte calibration series from a weighed reference material. Values below start as an example.</p>
 <section class="card"><h2>01 &nbsp; Stock solution</h2>
 <div class="group"><label>Material weighed (mg)<input id="mass" type="number" step="any" min="0" value="100"></label><label>Certified purity (%)<input id="purity" type="number" step="any" min="0" value="99.5"></label><label>Final stock volume (mL)<input id="stockVol" type="number" step="any" min="0" value="100"></label></div><div class="outputs" id="stockSummary" data-local aria-live="polite"></div><div class="group"><label><span data-local data-p46="count"></span><select id="count46" data-local data-tip46="count"><option data-local value="0">0</option><option data-local value="1">1</option><option data-local value="2">2</option><option data-local value="3">3</option></select></label></div><div class="prep46" id="stage1"><h3><span data-local data-p46="mid"></span> 1</h3><div class="group"><label><span data-local data-p46="conc"></span> <bdi>(mg/L)</bdi><input id="mid" type="number" min="0" step="any" value="100" data-tip46="conc"></label><label><span data-local data-p46="volume"></span> <bdi>(mL)</bdi><input id="midVol" type="number" min="0" step="any" value="100" data-tip46="volume"></label></div><div class="take46" data-local aria-live="polite" id="take1"></div><div class="warn46" data-local role="status" id="warn1"></div></div><div class="prep46" id="stage2"><h3><span data-local data-p46="mid"></span> 2</h3><div class="group"><label><span data-local data-p46="from"></span><select id="from2" data-local data-tip46="from"><option data-local value="0">0</option><option data-local value="1">1</option></select></label><label><span data-local data-p46="conc"></span> <bdi>(mg/L)</bdi><input id="mid2" type="number" min="0" step="any" value="10" data-tip46="conc"></label><label><span data-local data-p46="volume"></span> <bdi>(mL)</bdi><input id="midVol2" type="number" min="0" step="any" value="10" data-tip46="volume"></label></div><div class="take46" data-local aria-live="polite" id="take2"></div><div class="warn46" data-local role="status" id="warn2"></div></div><div class="prep46" id="stage3"><h3><span data-local data-p46="mid"></span> 3</h3><div class="group"><label><span data-local data-p46="from"></span><select id="from3" data-local data-tip46="from"><option data-local value="0">0</option><option data-local value="1">1</option><option data-local value="2">2</option></select></label><label><span data-local data-p46="conc"></span> <bdi>(mg/L)</bdi><input id="mid3" type="number" min="0" step="any" value="1" data-tip46="conc"></label><label><span data-local data-p46="volume"></span> <bdi>(mL)</bdi><input id="midVol3" type="number" min="0" step="any" value="10" data-tip46="volume"></label></div><div class="take46" data-local aria-live="polite" id="take3"></div><div class="warn46" data-local role="status" id="warn3"></div></div></section>
@@ -41,8 +61,8 @@
 <details><summary>Formulas and assumptions</summary><p>Stock (mg/L) = mass (mg) × purity (%) ÷ 100 × 1000 ÷ final volume (mL). Purity must represent the analyte mass fraction as weighed. No further moisture, salt or potency correction is applied.</p>
 <p>Transfer volume = target concentration × final volume ÷ source concentration. Bring each solution to its final volume. Serial plans work backwards, adding the transfer needed for the next level to the amount retained. Prepare in the order shown. No allowance for losses or dead volume. Check that your equipment can measure every specified volume. Prepare blanks separately.</p></details>
 <details class="refs"><summary>References</summary><p><a href="https://openstax.org/books/chemistry-2e/pages/3-3-molarity">OpenStax Chemistry 2e, §3.3 — Dilution</a><br><a href="https://www.bipm.org/en/publications/si-brochure">BIPM — SI Brochure</a></p></details>
-</section></main><div class="warning">Planning aid only. Confirm the certificate basis and your method requirements before use.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div><nav aria-label="Site information" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px"><a href="documents-library.html">Documents</a><a href="guides.html">Guides</a><a href="about.html">About Metrilite</a><a href="editorial.html">Editorial standards</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact</a></nav></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
-<script src="metrilite-core.js?v=290"></script><script src="readings.js?v=360"></script><script src="standards.js?v=460"></script><script>
+</section></div><div id="mixed48" data-local></div></main><div class="warning">Planning aid only. Confirm the certificate basis and your method requirements before use.</div><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div><nav aria-label="Site information" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px"><a href="documents-library.html">Documents</a><a href="guides.html">Guides</a><a href="about.html">About Metrilite</a><a href="editorial.html">Editorial standards</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact</a></nav></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer>
+<script src="metrilite-core.js?v=290"></script><script src="readings.js?v=360"></script><script src="standards.js?v=480"></script><script>
 (()=>{
 const $=id=>document.getElementById(id),readValues=setupReadings('levels');
 const dict={en: "Intermediates|Stock|Intermediate|Prepare from|Target concentration|Final volume|Calibration source|Take|Make up to|Available|Required|Use positive values and purity up to 100%.|Complete the source preparation first.|Enter positive values.|Target exceeds source concentration.|Insufficient source volume.|Check the numeric range.|Enter 1–100 distinct positive levels.|Use the same source for each level.|Use the previous level for each subsequent dilution.|Choose how many intermediate solutions to prepare.|Choose the solution to pipette from.|Concentration after dilution.|Total volume after dilution, including the transfer.|Choose the solution for the calibration series.",
@@ -66,13 +86,194 @@ const name=i=>i?t.mid+' '+i:t.stock;
 const ml=x=>fmt(x)+' mL';
 const number=id=>$(id).valueAsNumber;
 $('count46').value='1';$('source').value='mid';$('from2').value='1';$('from3').value='2';
+function initMix48(){
+ const words={"en": {"single": "Single standard", "mix": "Mixed standards", "withIS": "Mix + internal standard", "intro": "Enter one independent stock per row. All targets refer to the same final flask.", "id": "Standard ID", "add": "Add standard", "remove": "Remove", "is": "Internal standard", "fixed": "Keep IS concentration constant", "carry": "Dilute IS with the mix", "factor": "Dilution factor", "total": "Total transfer", "solvent": "Nominal diluent", "over": "Transfers exceed the final volume.", "names": "Use at least two standards and a unique name for each stock.", "paste": "Paste 2–100 tab-separated rows without headers or thousands separators. ID, stock, target.", "apply": "Replace standards", "demo": "Load example", "note": "Make up to the final volume. Check solvent compatibility, stability and pipette range.", "extra": "Fresh IS", "factorErr": "Enter a positive volume and a dilution factor ≥ 1.", "clear": "Clear", "example": "Example values", "check": "Check inputs before use.", "formula": "Formulas and references"}, "ar": {"single": "معيار واحد", "mix": "مزيج معايير", "withIS": "مزيج مع معيار داخلي", "intro": "أدخل محلولًا أمًا مستقلًا في كل صف. جميع التراكيز المستهدفة تخص الدورق النهائي نفسه.", "id": "معرّف المعيار", "add": "إضافة معيار", "remove": "حذف", "is": "المعيار الداخلي", "fixed": "تثبيت تركيز المعيار الداخلي", "carry": "تخفيف المعيار الداخلي مع المزيج", "factor": "معامل التخفيف", "total": "إجمالي الحجم المنقول", "solvent": "حجم المخفف الاسمي", "over": "الأحجام المنقولة تتجاوز الحجم النهائي.", "names": "استخدم معيارين على الأقل واسمًا فريدًا لكل محلول أم.", "paste": "ألصق من 2 إلى 100 صف مفصولة بعلامات جدولة دون عناوين أو فواصل آلاف. المعرّف ثم تركيز المحلول الأم ثم التركيز المستهدف.", "apply": "استبدال المعايير", "demo": "تحميل مثال", "note": "أكمل إلى الحجم النهائي. تحقق من توافق المذيبات والثبات ونطاق الماصة.", "extra": "معيار داخلي إضافي", "factorErr": "أدخل حجمًا موجبًا ومعامل تخفيف لا يقل عن 1.", "clear": "مسح", "example": "قيم توضيحية", "check": "تحقق من المدخلات قبل الاستخدام.", "formula": "الصيغ والمراجع"}, "nl": {"single": "Eén standaard", "mix": "Mengstandaard", "withIS": "Mengsel met interne standaard", "intro": "Eén afzonderlijke stamoplossing per rij. Alle doelen gelden voor dezelfde maatkolf.", "id": "Standaard-ID", "add": "Standaard toevoegen", "remove": "Verwijderen", "is": "Interne standaard", "fixed": "IS-concentratie constant houden", "carry": "IS mee verdunnen", "factor": "Verdunningsfactor", "total": "Totaal overgebracht", "solvent": "Nominaal verdunningsvolume", "over": "Het totaal overschrijdt het eindvolume.", "names": "Gebruik minstens twee standaarden en unieke namen.", "paste": "Plak 2–100 rijen met tabs zonder koppen of duizendtalscheiding. ID, stamconcentratie, doel.", "apply": "Standaarden vervangen", "demo": "Voorbeeld laden", "note": "Vul aan tot het eindvolume. Controleer oplosmiddelcompatibiliteit, stabiliteit en pipetbereik.", "extra": "Extra IS", "factorErr": "Gebruik een positief volume en een verdunningsfactor ≥ 1.", "clear": "Wissen", "example": "Voorbeeldwaarden", "check": "Controleer de invoer voor gebruik.", "formula": "Formules en bronnen"}, "es": {"single": "Un patrón", "mix": "Mezcla de patrones", "withIS": "Mezcla con patrón interno", "intro": "Una solución madre independiente por fila. Todos los objetivos corresponden al mismo matraz final.", "id": "ID del patrón", "add": "Añadir patrón", "remove": "Eliminar", "is": "Patrón interno", "fixed": "Mantener constante el patrón interno", "carry": "Diluir el patrón interno con la mezcla", "factor": "Factor de dilución", "total": "Volumen total transferido", "solvent": "Diluyente nominal", "over": "Las transferencias superan el volumen final.", "names": "Use al menos dos patrones y nombres únicos.", "paste": "Pegue 2–100 filas con tabulaciones, sin encabezados ni separadores de miles. ID, concentración madre, objetivo.", "apply": "Reemplazar patrones", "demo": "Cargar ejemplo", "note": "Enrase al volumen final. Compruebe la compatibilidad de los disolventes, la estabilidad y el rango de la pipeta.", "extra": "Patrón interno adicional", "factorErr": "Use un volumen positivo y un factor de dilución ≥ 1.", "clear": "Borrar", "example": "Valores de ejemplo", "check": "Revise los datos antes de usarlos.", "formula": "Fórmulas y referencias"}, "pt-BR": {"single": "Padrão único", "mix": "Mistura de padrões", "withIS": "Mistura com padrão interno", "intro": "Uma solução estoque independente por linha. Todas as metas se referem ao mesmo balão final.", "id": "ID do padrão", "add": "Adicionar padrão", "remove": "Remover", "is": "Padrão interno", "fixed": "Manter a concentração do padrão interno", "carry": "Diluir o padrão interno com a mistura", "factor": "Fator de diluição", "total": "Volume total transferido", "solvent": "Diluente nominal", "over": "As transferências excedem o volume final.", "names": "Use pelo menos dois padrões e nomes exclusivos.", "paste": "Cole 2–100 linhas com tabulações, sem cabeçalho nem separador de milhar. ID, concentração estoque, alvo.", "apply": "Substituir padrões", "demo": "Carregar exemplo", "note": "Complete até o volume final. Confira a compatibilidade dos solventes, a estabilidade e a faixa da pipeta.", "extra": "Padrão interno adicional", "factorErr": "Use volume positivo e fator de diluição ≥ 1.", "clear": "Limpar", "example": "Valores de exemplo", "check": "Confira os dados antes de usar.", "formula": "Fórmulas e referências"}, "fr": {"single": "Étalon unique", "mix": "Mélange d’étalons", "withIS": "Mélange avec étalon interne", "intro": "Une solution mère indépendante par ligne. Toutes les cibles concernent la même fiole finale.", "id": "ID de l’étalon", "add": "Ajouter un étalon", "remove": "Supprimer", "is": "Étalon interne", "fixed": "Maintenir la concentration de l’étalon interne", "carry": "Diluer l’étalon interne avec le mélange", "factor": "Facteur de dilution", "total": "Volume total transféré", "solvent": "Diluant nominal", "over": "Les prélèvements dépassent le volume final.", "names": "Utilisez au moins deux étalons et des noms distincts.", "paste": "Collez 2 à 100 lignes tabulées sans en-têtes ni séparateurs de milliers. ID, concentration mère, cible.", "apply": "Remplacer les étalons", "demo": "Charger un exemple", "note": "Complétez au volume final. Vérifiez la compatibilité des solvants, la stabilité et la plage de la pipette.", "extra": "Ajout d’étalon interne", "factorErr": "Volume positif et facteur de dilution ≥ 1 requis.", "clear": "Effacer", "example": "Exemple", "check": "Vérifiez les données avant utilisation.", "formula": "Formules et références"}, "zh-Hans": {"single": "单标液", "mix": "混合标准液", "withIS": "含内标的混合标准液", "intro": "每行输入一种独立储备液。所有目标浓度均指同一容量瓶内的最终浓度。", "id": "标准物质编号", "add": "添加标准物质", "remove": "删除", "is": "内标", "fixed": "保持内标浓度不变", "carry": "内标随混合液稀释", "factor": "稀释倍数", "total": "总移取体积", "solvent": "稀释剂标称体积", "over": "总移取体积超过最终体积。", "names": "至少输入两种标准物质，每种储备液名称须唯一。", "paste": "粘贴 2–100 行制表符分隔的数据，不含表头和千位分隔符。依次为编号、储备液浓度、目标浓度。", "apply": "替换标准物质", "demo": "加载示例", "note": "定容至最终体积。检查溶剂相容性、稳定性及移液器量程。", "extra": "补加内标", "factorErr": "体积须为正，稀释倍数须 ≥ 1。", "clear": "清空", "example": "示例值", "check": "使用前请核对输入。", "formula": "公式与参考资料"}, "de": {"single": "Einzelstandard", "mix": "Mischstandard", "withIS": "Mischung mit internem Standard", "intro": "Je Zeile eine separate Stammlösung. Alle Zielwerte gelten für denselben Messkolben.", "id": "Standard-ID", "add": "Standard hinzufügen", "remove": "Entfernen", "is": "Interner Standard", "fixed": "IS-Konzentration konstant halten", "carry": "IS mitverdünnen", "factor": "Verdünnungsfaktor", "total": "Gesamtentnahme", "solvent": "Nennvolumen des Verdünnungsmittels", "over": "Die Entnahmen überschreiten das Endvolumen.", "names": "Mindestens zwei Standards und eindeutige Namen verwenden.", "paste": "2–100 tabgetrennte Zeilen ohne Kopfzeile oder Tausendertrennzeichen einfügen. ID, Stammkonzentration, Zielwert.", "apply": "Standards ersetzen", "demo": "Beispiel laden", "note": "Auf Endvolumen auffüllen. Lösungsmittelverträglichkeit, Stabilität und Pipettenbereich prüfen.", "extra": "Zusätzlicher IS", "factorErr": "Positives Volumen und Verdünnungsfaktor ≥ 1 eingeben.", "clear": "Leeren", "example": "Beispielwerte", "check": "Eingaben vor Verwendung prüfen.", "formula": "Formeln und Quellen"}, "it": {"single": "Standard singolo", "mix": "Miscela di standard", "withIS": "Miscela con standard interno", "intro": "Una soluzione madre indipendente per riga. Tutti gli obiettivi si riferiscono allo stesso matraccio finale.", "id": "ID standard", "add": "Aggiungi standard", "remove": "Rimuovi", "is": "Standard interno", "fixed": "Mantieni costante la concentrazione dello standard interno", "carry": "Diluisci lo standard interno con la miscela", "factor": "Fattore di diluizione", "total": "Volume totale trasferito", "solvent": "Diluente nominale", "over": "I prelievi superano il volume finale.", "names": "Usare almeno due standard e nomi univoci.", "paste": "Incollare 2–100 righe con tabulazioni senza intestazioni né separatori delle migliaia. ID, concentrazione madre, obiettivo.", "apply": "Sostituisci standard", "demo": "Carica esempio", "note": "Portare al volume finale. Verificare compatibilità dei solventi, stabilità e intervallo della pipetta.", "extra": "Standard interno aggiuntivo", "factorErr": "Usare volume positivo e fattore di diluizione ≥ 1.", "clear": "Cancella", "example": "Valori di esempio", "check": "Verificare i dati prima dell’uso.", "formula": "Formule e riferimenti"}, "pl": {"single": "Jeden wzorzec", "mix": "Mieszanina wzorców", "withIS": "Mieszanina ze wzorcem wewnętrznym", "intro": "Osobny roztwór podstawowy w każdym wierszu. Wszystkie cele dotyczą tej samej kolby końcowej.", "id": "ID wzorca", "add": "Dodaj wzorzec", "remove": "Usuń", "is": "Wzorzec wewnętrzny", "fixed": "Utrzymaj stałe stężenie wzorca wewnętrznego", "carry": "Rozcieńczaj wzorzec wraz z mieszaniną", "factor": "Współczynnik rozcieńczenia", "total": "Łączna objętość pobrana", "solvent": "Nominalna objętość rozcieńczalnika", "over": "Suma przekracza końcową objętość.", "names": "Użyj co najmniej dwóch wzorców i odrębnych nazw.", "paste": "Wklej 2–100 wierszy z tabulatorami bez nagłówków i separatorów tysięcy. ID, stężenie podstawowe, cel.", "apply": "Zastąp wzorce", "demo": "Wczytaj przykład", "note": "Dopełnij do objętości końcowej. Sprawdź zgodność rozpuszczalników, stabilność i zakres pipety.", "extra": "Dodatkowy wzorzec wewnętrzny", "factorErr": "Wpisz dodatnią objętość i współczynnik rozcieńczenia ≥ 1.", "clear": "Wyczyść", "example": "Dane przykładowe", "check": "Sprawdź dane przed użyciem.", "formula": "Wzory i źródła"}, "te": {"single": "ఒకే ప్రమాణం", "mix": "ప్రమాణాల మిశ్రమం", "withIS": "అంతర్గత ప్రమాణంతో మిశ్రమం", "intro": "వరుసకు ఒక ప్రత్యేక స్టాక్ ద్రావణం నమోదు చేయండి. అన్ని లక్ష్య గాఢతలు ఒకే తుది ఫ్లాస్కుకు వర్తిస్తాయి.", "id": "ప్రమాణం ID", "add": "ప్రమాణం చేర్చండి", "remove": "తొలగించండి", "is": "అంతర్గత ప్రమాణం", "fixed": "IS గాఢత స్థిరంగా ఉంచండి", "carry": "మిశ్రమంతో పాటు IS పలుచన చేయండి", "factor": "పలుచన గుణకం", "total": "మొత్తం బదిలీ పరిమాణం", "solvent": "అంచనా ద్రావక పరిమాణం", "over": "బదిలీల మొత్తం తుది పరిమాణాన్ని మించింది.", "names": "కనీసం రెండు ప్రమాణాలు, ప్రతి స్టాక్‌కు ప్రత్యేక పేరు వాడండి.", "paste": "శీర్షికలు, వేల విభాజకాలు లేకుండా ట్యాబ్‌లతో 2–100 వరుసలు అతికించండి. ID, స్టాక్ గాఢత, లక్ష్య గాఢత.", "apply": "ప్రమాణాలు మార్చండి", "demo": "ఉదాహరణ తెరవండి", "note": "తుది పరిమాణం వరకు నింపండి. ద్రావకాల అనుకూలత, స్థిరత్వం, పిపెట్ పరిధి తనిఖీ చేయండి.", "extra": "అదనపు IS", "factorErr": "ధన పరిమాణం, పలుచన గుణకం ≥ 1 ఇవ్వండి.", "clear": "తుడవండి", "example": "ఉదాహరణ విలువలు", "check": "వాడే ముందు విలువలు సరిచూడండి.", "formula": "సూత్రాలు, ఆధారాలు"}, "hi": {"single": "एक मानक", "mix": "मानक मिश्रण", "withIS": "आंतरिक मानक सहित मिश्रण", "intro": "हर पंक्ति में अलग स्टॉक विलयन दें। सभी लक्ष्य एक ही अंतिम फ्लास्क के लिए हैं।", "id": "मानक ID", "add": "मानक जोड़ें", "remove": "हटाएँ", "is": "आंतरिक मानक", "fixed": "IS की सांद्रता स्थिर रखें", "carry": "मिश्रण के साथ IS तनु करें", "factor": "तनुकरण गुणक", "total": "कुल स्थानांतरित आयतन", "solvent": "तनुकारक का अनुमानित आयतन", "over": "कुल स्थानांतरण अंतिम आयतन से अधिक है।", "names": "कम से कम दो मानक और हर स्टॉक के लिए अलग नाम दें।", "paste": "बिना शीर्षक और हज़ार के विभाजक के टैब से अलग 2–100 पंक्तियाँ पेस्ट करें। ID, स्टॉक सांद्रता, लक्ष्य।", "apply": "मानक बदलें", "demo": "उदाहरण लोड करें", "note": "अंतिम आयतन तक भरें। विलायक की अनुकूलता, स्थिरता और पिपेट की सीमा जाँचें।", "extra": "अतिरिक्त IS", "factorErr": "धनात्मक आयतन और तनुकरण गुणक ≥ 1 दें।", "clear": "साफ़ करें", "example": "उदाहरण के मान", "check": "उपयोग से पहले मान जाँचें।", "formula": "सूत्र और संदर्भ"}, "ml": {"single": "ഒറ്റ മാനകം", "mix": "മാനകങ്ങളുടെ മിശ്രിതം", "withIS": "ആന്തരിക മാനകമുള്ള മിശ്രിതം", "intro": "ഓരോ വരിയിലും പ്രത്യേകം സ്റ്റോക്ക് ലായനി നൽകുക. എല്ലാ ലക്ഷ്യങ്ങളും ഒരേ അന്തിമ ഫ്ലാസ്കിനാണ്.", "id": "മാനക ID", "add": "മാനകം ചേർക്കുക", "remove": "നീക്കുക", "is": "ആന്തരിക മാനകം", "fixed": "IS സാന്ദ്രത സ്ഥിരമായി നിലനിർത്തുക", "carry": "മിശ്രിതത്തിനൊപ്പം IS നേർപ്പിക്കുക", "factor": "നേർപ്പിക്കൽ ഘടകം", "total": "മൊത്തം കൈമാറ്റ വ്യാപ്തം", "solvent": "നേർപ്പിക്കാനുള്ള ലായകത്തിന്റെ ഏകദേശ അളവ്", "over": "കൈമാറ്റങ്ങളുടെ ആകെത്തുക അന്തിമ വ്യാപ്തം കവിയുന്നു.", "names": "കുറഞ്ഞത് രണ്ട് മാനകങ്ങളും ഓരോ സ്റ്റോക്കിനും വ്യത്യസ്ത പേരും നൽകുക.", "paste": "തലക്കെട്ടോ ആയിരം വേർതിരിക്കുന്ന ചിഹ്നമോ ഇല്ലാതെ ടാബ് ഉപയോഗിച്ച് തിരിച്ച 2–100 വരികൾ ഒട്ടിക്കുക. ID, സ്റ്റോക്ക് സാന്ദ്രത, ലക്ഷ്യം.", "apply": "മാനകങ്ങൾ മാറ്റുക", "demo": "ഉദാഹരണം തുറക്കുക", "note": "അന്തിമ വ്യാപ്തം വരെ നിറയ്ക്കുക. ലായകങ്ങളുടെ പൊരുത്തവും സ്ഥിരതയും പിപ്പറ്റിന്റെ പരിധിയും പരിശോധിക്കുക.", "extra": "അധിക IS", "factorErr": "പൂജ്യത്തേക്കാൾ വലിയ വ്യാപ്തവും നേർപ്പിക്കൽ ഘടകം ≥ 1 ഉം നൽകുക.", "clear": "മായ്ക്കുക", "example": "ഉദാഹരണ മൂല്യങ്ങൾ", "check": "ഉപയോഗത്തിന് മുമ്പ് വിവരങ്ങൾ പരിശോധിക്കുക.", "formula": "സൂത്രവാക്യങ്ങളും അവലംബങ്ങളും"}, "ta": {"single": "ஒற்றைத் தரக்கரைசல்", "mix": "தரக்கரைசல் கலவை", "withIS": "உள் தரக்கரைசலுடன் கலவை", "intro": "ஒவ்வொரு வரியிலும் தனி மூலக் கரைசலை உள்ளிடவும். அனைத்து இலக்குகளும் ஒரே இறுதிக் குடுவைக்குரியவை.", "id": "தரக்கரைசல் ID", "add": "தரக்கரைசலைச் சேர்க்கவும்", "remove": "நீக்கவும்", "is": "உள் தரக்கரைசல்", "fixed": "IS செறிவை மாறாமல் வைக்கவும்", "carry": "கலவையுடன் IS ஐ நீர்க்கவும்", "factor": "நீர்த்தல் காரணி", "total": "மொத்த மாற்றுக் கனஅளவு", "solvent": "தோராயமான கரைப்பான் அளவு", "over": "மாற்றப்படும் மொத்த அளவு இறுதிக் கனஅளவை மீறுகிறது.", "names": "குறைந்தது இரண்டு தரக்கரைசல்களையும் தனித்தனி பெயர்களையும் பயன்படுத்தவும்.", "paste": "தலைப்பும் ஆயிரப் பிரிப்பானும் இல்லாமல் தாவல் குறியால் பிரித்த 2–100 வரிகளை ஒட்டவும். ID, மூலச் செறிவு, இலக்கு.", "apply": "தரக்கரைசல்களை மாற்றவும்", "demo": "எடுத்துக்காட்டை ஏற்றவும்", "note": "இறுதிக் கனஅளவு வரை நிரப்பவும். கரைப்பான் பொருத்தம், நிலைத்தன்மை, பிப்பெட் வரம்பைச் சரிபார்க்கவும்.", "extra": "கூடுதல் IS", "factorErr": "நேர்மக் கனஅளவும் நீர்த்தல் காரணி ≥ 1 உம் தரவும்.", "clear": "அழிக்கவும்", "example": "எடுத்துக்காட்டு மதிப்புகள்", "check": "பயன்படுத்தும் முன் உள்ளீடுகளைச் சரிபார்க்கவும்.", "formula": "சூத்திரங்களும் மேற்கோள்களும்"}};
+ const tabs=$('mixTabs'),single=$('single48'),panels=[single],refresh=[];
+ let w,current=0;
+ function node(p,tag,cls='',text=''){
+  const n=document.createElement(tag);n.className=cls;n.textContent=text;p.append(n);return n
+ }
+ function word(p,tag,key,cls='',suffix=''){
+  const el=node(p,tag,cls);el.dataset.w48=key;el.dataset.end48=suffix;return el
+ }
+ const btn=(p,k,fn,cls='')=>{const b=word(p,'button',k,cls);b.type='button';b.onclick=fn;return b};
+ const amount=v=>ml(v)+(v>0&&v<1?' ('+fmt(v*1000)+' µL)':'');
+ function choose(i){
+  current=i;
+  panels.forEach((p,j)=>{
+   p.hidden=j!==i;
+   const b=tabs.children[j];b.classList.toggle('active',i===j);b.setAttribute('aria-selected',String(i===j));b.tabIndex=i===j?0:-1;
+  })
+ }
+ for(const [i,key] of ['single','mix','withIS'].entries()){
+  const panel=i?node($('mixed48'),'div','mix48'):single;
+  if(i){panels.push(panel);panel.id='mixPanel'+i;panel.hidden=true}
+  const b=btn(tabs,key,()=>choose(i),'tab');b.id='mixTab'+i;
+  b.setAttribute('role','tab');b.setAttribute('aria-controls',panel.id);
+  panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',b.id);
+  b.dataset.tip48=i===2?'withIS':i?'intro':'single';
+  if(i)build(panel,i===2)
+ }
+ tabs.onkeydown=e=>{
+  const dir=document.documentElement.dir==='rtl'?-1:1;
+  const i={ArrowLeft:(current-dir+3)%3,ArrowRight:(current+dir+3)%3,Home:0,End:2}[e.key];
+  if(i===undefined)return;e.preventDefault();choose(i);tabs.children[i].focus()
+ };
+ function translate(root){
+  for(const el of root.querySelectorAll('[data-w48]'))el.textContent=w[el.dataset.w48]+el.dataset.end48;
+  for(const el of root.querySelectorAll('[data-tip48]'))el.title=el.dataset.help=w[el.dataset.tip48];
+ }
+ function build(panel,withIS){
+  const card=node(panel,'section','card');
+  word(card,'h2',withIS?'withIS':'mix');
+  word(card,'p','intro');
+  const bar=node(card,'div','controls'),flag=node(bar,'small');
+  btn(bar,'demo',()=>reset(true));btn(bar,'clear',()=>reset(false));
+  let demo=true,report,rows=[],internal;
+  function field(host,key,v,unit='',opts=null){
+   const l=node(host,'label');word(l,'span',key,'',unit?' ('+unit+')':'');
+   const f=node(l,opts?'select':'input');
+   if(opts)opts.forEach(([k,id,s])=>{const o=word(f,'option',k,'',s||'');o.value=id});
+   else if(key==='id'){f.type='text';f.autocomplete='off'}
+   else{f.type='number';f.min=key==='factor'?'1':'0';f.step='any'}
+   f.value=v;f.dataset.tip48=({stock:'fromHelp',conc:'concHelp',volume:'volumeHelp',count:'countHelp',from:'fromHelp',factor:'factorErr'})[key]||key;
+   return f
+  }
+  const controls=node(card,'div','group');
+  const vol=field(controls,'volume',10,'mL');
+  const count=field(controls,'count',1,'',[1,2,3].map(n=>['mid',n,' × '+n]));
+  const bulk=node(card,'details');node(bulk,'summary','','Excel / Word');word(bulk,'p','paste');
+  const paste=node(bulk,'textarea');paste.rows=3;paste.placeholder='A\t1000\t5\nB\t500\t2';paste.dataset.tip48='paste';paste.setAttribute('aria-label','Excel / Word · ID, mg/L, mg/L');
+  const pasteBar=node(bulk,'div','controls');
+  btn(pasteBar,'apply',()=>{
+   try{
+    const data=pasteStocks(paste.value);list.replaceChildren();rows=data.map(s=>addRow(list,s));paste.value='';pasteErr.textContent='';bulk.open=false;edited()
+   }catch{pasteErr.textContent=w.paste}
+  });
+  const pasteErr=node(pasteBar,'small');pasteErr.setAttribute('role','alert');
+  word(card,'h3','mid','',' 1');
+  const list=node(card,'div');
+  function addRow(host,data={},is=false){
+   const line=node(host,'div','mixline');
+   const id=field(line,'id',data.name??''),stock=field(line,'stock',data.stock??'','mg/L'),target=field(line,'conc',data.target??'','mg/L');
+   const out=node(line,'output');word(out,'small','take');const value=node(out,'bdi');
+   const entry={line,id,stock,target,value};
+   if(!is){
+    const del=node(line,'button','minus48','×');del.type='button';del.dataset.tip48='remove';
+    del.onclick=()=>{if(rows.length<=2)return;rows=rows.filter(r=>r!==entry);line.remove();edited()};
+    entry.del=del;
+   }
+   if(w)translate(line);
+   return entry
+  }
+  const add=btn(node(card,'div','controls'),'add',()=>{if(rows.length>=100)return;const r=addRow(list);rows.push(r);edited();r.id.focus()});
+  let isHost,behavior;
+  if(withIS){
+   isHost=node(card,'div','is48');word(isHost,'h3','is');
+   behavior=field(node(card,'div','group'),'is','fixed','',[['fixed','fixed'],['carry','carry']])
+  }
+  const cards=[card],stages=[],outputs=[];
+  for(let i=1;i<=3;i++){
+   if(i>1){
+    const next=node(panel,'section','card');cards.push(next);word(next,'h2','mid','',' '+i);
+    const fields=node(next,'div','group');
+    const from=field(fields,'from',i-1,'',Array.from({length:i-1},(_,j)=>['mid',j+1,' '+(j+1)]));
+    from.disabled=i===2;
+    stages.push({from,factor:field(fields,'factor',2),volume:field(fields,'volume',5,'mL')})
+   }
+   const o=node(cards[i-1],'div');o.setAttribute('aria-live','polite');outputs.push(o)
+  }
+  word(panel,'p','note');
+  const foot=node(panel,'div','controls');
+  const downloads=['CSV','JSON'].map(ext=>{
+   const b=node(foot,'button','',ext+' ↓');b.type='button';b.onclick=()=>download(ext);return b
+  });
+  const refs=node(panel,'details','refs');word(refs,'summary','formula');
+  const eq=node(refs,'p','', 'Vᵢ = Cᵢ,target × Vfinal / Cᵢ,stock · Vdiluent ≈ Vfinal − ΣVᵢ');
+  eq.dir='ltr';
+  node(refs,'p','','D = Vfinal / Vtransfer · C₂ = C₁ / D').dir='ltr';
+  if(withIS)node(refs,'p','','V(IS+) = (C(IS,target) − C(IS,source) / D) × Vfinal / C(IS,stock)').dir='ltr';
+  for(const [label,url] of [['OpenStax · Chemistry 2e §3.3','https://openstax.org/books/chemistry-2e/pages/3-3-molarity'],...(withIS?[['IUPAC · I03108','https://doi.org/10.1351/goldbook.I03108']]:[])]){
+   node(refs,'a','',label+' ↗').href=url;node(refs,'br')
+  }
+  function reset(load){
+   demo=load;vol.value=load?10:'';count.value='1';paste.value='';pasteErr.textContent='';list.replaceChildren();
+   rows=(load?[{name:'A',stock:1000,target:5},{name:'B',stock:500,target:2},{name:'C',stock:100,target:1}]:[{},{}]).map(d=>addRow(list,d));
+   if(withIS){internal?.line.remove();internal=addRow(isHost,load?{name:'IS',stock:100,target:1}:{},true);behavior.value='fixed'}
+   stages.forEach((r,i)=>{r.from.value=i+1;r.factor.value=load?2:'';r.volume.value=load?5:''});
+   if(w){translate(panel);render()}
+  }
+  function edited(){demo=false;render()}
+  panel.addEventListener('input',e=>{if(e.target!==paste)edited()});
+  function render(){
+   const read=r=>({name:r.id.value.trim(),stock:r.stock.valueAsNumber,target:r.target.valueAsNumber});
+   const n=+count.value;
+   const inputs={volume:vol.valueAsNumber,stocks:rows.map(read),internal:withIS?read(internal):null,fixed:withIS&&behavior.value==='fixed',stages:stages.slice(0,n-1).map(r=>({from:+r.from.value,volume:r.volume.valueAsNumber,factor:r.factor.valueAsNumber}))};
+   const result=planMixed(inputs);
+   flag.textContent=demo?w.example:w.check;
+   add.disabled=rows.length>=100;
+   if(withIS)behavior.parentElement.parentElement.hidden=n===1;
+   cards.forEach((p,i)=>{p.hidden=i>=n;outputs[i].replaceChildren()});
+   result.mixes[0].inputs.forEach((r,i)=>{
+    const row=rows[i]||internal;
+    if(row.del){row.del.disabled=rows.length<=2;row.del.setAttribute('aria-label',w.remove+' '+(i+1))}
+    row.value.textContent=r.error?w[r.error]:amount(r.take);
+   });
+   result.mixes.forEach((m,i)=>{
+    const out=outputs[i];
+    if(m.error){node(out,'div','warn46',w[m.error]+(m.error==='over'?' '+ml(m.total)+' > '+ml(m.volume):''));return}
+    const box=node(out,'div','take46');
+    const pair=(label,v)=>{const item=node(box,'span','',label);node(item,'strong','',v)};
+    if(i){
+     pair(w.take+' · '+w.mid+' '+m.from,amount(m.take));
+     if(withIS&&inputs.fixed)pair(w.extra,amount(m.extraIS));
+    }
+    pair(w.total,amount(m.total));pair(w.solvent,ml(m.nominalDiluent));pair(w.fill,ml(m.volume));
+    if(m.used>0&&!m.shortage)pair(w.available,ml(m.remaining));
+    if(m.shortage)node(out,'div','warn46',w.shortage+' '+ml(m.used)+' > '+ml(m.volume));
+    if(i){
+     const levels=node(out,'div','mixlevels');
+     m.levels.forEach(r=>node(levels,'bdi','',r.name+' · '+fmt(r.concentration)+' mg/L'))
+    }
+   });
+   report=result.valid?{schema:'metrilite.mixed.v1',example:demo,units:{concentration:'mg/L',volume:'mL'},inputs,...result}:null;
+   downloads.forEach(b=>b.disabled=!report)
+  }
+  function download(ext){
+   if(!report)return;
+   const table=[['Intermediate','Role','ID','Source','Source_mg_L','Final_mg_L','Transfer_mL','Total_transfer_mL','Nominal_diluent_mL','Final_mL','Remaining_mL','Dilution_factor','IS_mode','Example']];
+   report.mixes.forEach((m,i)=>{
+    const push=(...v)=>table.push([i+1,...v,m.total,m.nominalDiluent,m.volume,m.remaining,m.factor??'',withIS?(report.inputs.fixed?'constant':'diluted'):'',report.example]);
+    if(!i)m.inputs.forEach(r=>push(r.internal?'Internal standard':'Analyte',r.name,'Stock',r.stock,r.target,r.take));
+    else{
+     push('Mixture','','Intermediate '+m.from,'','',m.take);
+     if(m.extraIS)push('Additional IS',report.inputs.internal.name,'Stock',report.inputs.internal.stock,'',m.extraIS);
+     m.levels.forEach(r=>push(r.internal?'IS concentration':'Analyte concentration',r.name,'','',r.concentration,''))
+    }
+   });
+   const quote=v=>{let s=String(v);if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+   const csv=table.map(r=>r.map(quote).join(',')).join('\r\n');
+   const link=document.createElement('a');link.download=(withIS?'mixed-IS':'mixed')+'.'+ext.toLowerCase();
+   link.href=URL.createObjectURL(new Blob([ext==='CSV'?'\uFEFF'+csv:JSON.stringify(report,null,2)],{type:ext==='CSV'?'text/csv;charset=utf-8':'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+  }
+  reset(true);refresh.push(render)
+ }
+ choose(0);
+ return ()=>{
+  const lang=document.documentElement.lang;
+  w={...t,...words[lang]||words.en};
+  translate(tabs);translate($('mixed48'));refresh.forEach(fn=>fn())
+ }
+}
+
+const localizeMix=initMix48();
 function localize(){
  const values=(dict[document.documentElement.lang]||dict.en).split('|');
  t=Object.fromEntries(keys.map((k,i)=>[k,values[i]]));
  for(const el of document.querySelectorAll('[data-p46]'))el.textContent=t[el.dataset.p46];
  for(const el of document.querySelectorAll('[data-tip46]'))el.dataset.help=t[el.dataset.tip46+'Help'];
  for(const id of ['source','from2','from3'])Array.from($(id).options).forEach((o,i)=>{o.textContent=name(i);o.label=name(i)});
- update();
+ localizeMix();update();
 }
 function line(id,parts){
  const box=$(id);box.replaceChildren();
@@ -124,7 +325,7 @@ function update(){
   $('error').hidden=false;
  }
 }
-document.querySelector('main').addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))update()});
+$('single48').addEventListener('input',e=>{if(e.target.matches('input,select,textarea'))update()});
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 localize();
 for(const type of ['json','csv'])$(type).onclick=()=>{
