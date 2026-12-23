@@ -248,6 +248,23 @@
  view=target==="gum"?"gum":"top";precision=target==="lab"?"between":"within";
  if(view==="top"&&precision==="within")bias=target;
  sample=target;fromExample=true;
+ if(globalThis.MLSector?.id==="petroleum"){
+ if(target==="gum"){
+ $("components").replaceChildren();part("PET-D01 · A","A",0.041);part("PET-C01 · U","U",0.1,1,2);part("PET-D01 · ±","R",0.005);part("T · u(°C)","B",0.05,-0.7);set("unit","kg/m³")
+ }else if(target==="lab"){
+ choose("sr","labs");set("srData","849.8\t849.9\n850.1\t850.2\n849.9\t850.0\n850.3\t850.2\n849.7\t849.8\n850.1\t850.0")
+ }else{
+ set("rw",0.02);
+ if(target==="known")set("knownBias",0.015);
+ if(target==="one"){
+ choose("rw","runs");set("rwData","849.8\t850.0\n850.2\t850.1\n849.9\t850.0\n850.2\t850.3\n849.8\t849.9");
+ choose("crm","crm");set("crmValue",850);set("crmData","850.1 850.2 850 850.1 850.2 850");set("refU",0.005)
+ }
+ if(target==="many")set("multi","0.012\t0.005\n-0.015\t0.006\n0.008\t0.005");
+ if(target==="spike"){set("rw",1.2);set("recoveries","99 101 98 100 99 102");set("stockU",0.4);set("volU",0.2)}
+ }
+ status(target==="spike"?"DEMO · PET-S01 · S · mg/kg · %":"DEMO · PET-U01 · 850 kg/m³ · 40 °C");switchUI();return
+ }
  if(globalThis.MLSector?.id==="microbiology"){
  const notes={one:"MB-CRM-01 · 200 CFU/g · u = 1%",many:"MB-CRM-01 / 02 / 03 · %",known:"MB-QA-03 · RSD = 4% · u(bias) = 3%",lab:"MB-PT-04 · CFU/g",gum:"MB-T01 · 30 min · MB-C01"};
  if(target==="gum"){

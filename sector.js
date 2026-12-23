@@ -1,6 +1,7 @@
 (()=>{
-const id=new URLSearchParams(location.search).get('sector')||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
+const id=new URLSearchParams(location.search).get('sector')||(/\/petroleum(?:\.html)?$/.test(location.pathname)?'petroleum':null)||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
 const profiles={
+ petroleum:['Petroleum testing','petroleum audit','mass volume pressure prefix',[9],['Oil density · 40 °C','ISO 12185:2024 · PET-D01','kg/m³'],{audit:[0]}],
  microbiology:['Microbiology testing','microbiology audit medical-audit','mass volume prefix',[9],['Microbiology · report release delay','MB-QA-07 · authorization to release','min'],{audit:[6],'medical-audit':[2]}],
  clinical:['Medical & Clinical','dilution standards calibration validation limits materials medical-audit','clinical concentration mass volume pressure prefix',[1],['Glucose control','Enzymatic assay','mmol/L'],{'medical-audit':'*'}],
  mechanical:['Mechanical & Metrology','calibration audit','length pressure force mass volume prefix',[2,3],['Gauge block length','Comparator measurement','mm'],{audit:[1]}],
@@ -16,8 +17,9 @@ const pages=new Set(('tools workspace documents-library guides uncertainty-guide
 if(units.includes('concentration'))pages.add('concentration-guide');
 const key=u=>u.split(/[?#]/)[0].replace(/\.html$/,'');
 const allows=u=>pages.has(key(u));
-if(id==='microbiology')pages.delete('documents-library');
+if(id==='microbiology'||id==='petroleum')pages.delete('documents-library');
 function route(u){
+ if(id==='petroleum'&&key(u)==='documents-library')u='petroleum.html#documents';
  if(id==='microbiology'&&key(u)==='documents-library')u='microbiology.html#documents';
  if(!/^[a-z-]+\.html(?:[?#]|$)/.test(u)||key(u)==='index')return u;
  if(!allows(u))return null;
@@ -25,7 +27,7 @@ function route(u){
  url.searchParams.set('sector',id);
  return url.pathname.slice(1)+url.search+url.hash;
 }
-const samples=(file,arr)=>arr.filter((_,i)=>audits[key(file)]==='*'||audits[key(file)]?.includes(i));
+const samples=(file,arr)=>id==='petroleum'&&key(file)==='audit'?['Petroleum testing']:arr.filter((_,i)=>audits[key(file)]==='*'||audits[key(file)]?.includes(i));
 const physical=['mechanical','manufacturing'].includes(id);
 const gum=['mechanical','manufacturing','products'].includes(id);
 const unitNames={clinical:'Clinical chemistry',length:'Length',mass:'Mass',pressure:'Pressure',volume:'Volume',force:'Force & torque',prefix:'SI prefixes',concentration:'Concentration'};
@@ -111,6 +113,17 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(units[0]!=='concentration'){history.length=0;first.click()}
  }
  if(page==='workspace')$('#preferred').closest('label').hidden=true;
+ }
+ if(id==='petroleum'){
+ $('#search').placeholder='Search this sector';
+ for(const link of document.querySelectorAll('a[href^="documents-library.html"]'))link.textContent='Petroleum laboratory';
+ if(page==='dashboard')$('main h1 + p').textContent=copy.dashboard[1];
+ if(['statistics','type-a','quality','proficiency','equipment','uncertainty','audit','dashboard','metrilite-unit-converter'].includes(page)){
+ const line=document.createElement('p'),label=document.createElement('span');label.textContent='Example data';
+ line.append(label,['audit','dashboard'].includes(page)?' · PET-024 · ISO 12185:2024':page==='uncertainty'?' · PET-U01 / PET-S01':page==='metrilite-unit-converter'?' · PET-024 · 170 kg':' · PET-D01 · 40 °C · kg/m³');
+ $('main h1').after(line);
+ }
+ if(page==='metrilite-unit-converter'){$('#amount').value='170';$('#amount').dispatchEvent(new Event('input'))}
  }
  if(id==='microbiology'){
 

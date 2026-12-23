@@ -40,7 +40,8 @@ function ptScore(en,x,ref,a,b){
  for(const el of [$("zMode"),$("enMode")]){el.classList.toggle("active",el.id===id);el.setAttribute("aria-pressed",String(el.id===id))}
  refresh()
  };
- $("demo").onclick=()=>{if(globalThis.MLSector?.id==="microbiology"){
+ $("demo").onclick=()=>{if(globalThis.MLSector?.id==="petroleum"){$("ptDecimal").value="dot";$("lab").value="850.2 850.5 850.7";$("assigned").value=850;$("sigmaPT").value=0.2;$("labU").value=0.3;$("refU").value=0.15;refresh();return}
+ else if(globalThis.MLSector?.id==="microbiology"){
  $("ptDecimal").value="dot";$("lab").value="208 220 228";$("assigned").value=200;$("sigmaPT").value=8;$("labU").value=12;$("refU").value=9;refresh();return}
 $("lab").value="102 105 107";$("assigned").value=100;$("sigmaPT").value=2;$("labU").value=4;$("refU").value=3;refresh()};
  $("erase").onclick=()=>{for(const k of ["lab","assigned","sigmaPT","labU","refU"])$(k).value="";refresh()};

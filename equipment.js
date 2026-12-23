@@ -165,7 +165,9 @@ function render(){
 }
 function exampleAsset(){
  const day=n=>new Date(Date.parse(today())+n*86400000).toISOString().slice(0,10);
- if(globalThis.MLSector?.id==="microbiology"){
+ if(globalThis.MLSector?.id==="petroleum"){const a={id:'PET-D01',name:'Oil density meter',serial:'PET-001',place:'Petroleum laboratory',owner:'Quality Manager',use:'In service',cal:'',check:day(5),service:day(35),basis:'PET-M01',approval:'PET-024 · DEMO',log:[]};
+ add(a,{kind:kinds[0],when:day(-30),next:day(90),by:'PET-QA',ref:'PET-C01',point:'850 kg/m³ · 40 °C',unit:'kg/m³',U:'0.1',k:'2',trace:'PET-C01 · CRM-850',criteria:'PET-M01',result:'850.02 kg/m³',decision:'Accepted',reviewer:'PET-QA',follow:''});return a}
+ else if(globalThis.MLSector?.id==="microbiology"){
  const a={id:'MB-T01',name:'Microbiology report timer',serial:'MB-001',place:'Microbiology',owner:'Quality Manager',use:'In service',cal:'',check:day(5),service:day(35),basis:'MB-QA-07',approval:'MB-QA · DEMO',log:[]};
  add(a,{kind:kinds[0],when:day(-30),next:day(90),by:'MB-QA',ref:'MB-C01',point:'30 min',unit:'min',U:'0.04',k:'2',trace:'MB-C01 · 30 min',criteria:'MB-QA-07',result:'30.01 min',decision:'Accepted',reviewer:'MB-QA',follow:''});
  return a

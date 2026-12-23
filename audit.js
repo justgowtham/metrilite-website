@@ -6,6 +6,13 @@ if(globalThis.MLSector?.id==="microbiology"){
  for(const row of items)row[4]="MB-QA · "+(/equipment|calibrat|asset|intermediate check/i.test(row[1])?"MB-T01":/amend|replac|report|release/i.test(row[1])?"MB-024-R1":/proficiency|comparis/i.test(row[1])?"MB-PT-04":/uncertainty/i.test(row[1])?"MB-QA-03":"MB-"+row[0])+" · "+row[4];
  }
 const samples={"Testing laboratory": "Trace a reported result to the method revision, raw data and review.", "Calibration and metrology": "Trace a calibration certificate to the reference standard and intermediate checks.", "Food and agriculture": "Sample a food matrix batch with recovery controls and a matching comparison round.", "Chemical and environmental": "Follow a water result through a blank excursion and the release decision.", "Manufacturing and materials": "Trace a tensile test to machine checks and the affected production lot.", "Consumer products": "Trace one product report to sample identity, applicable test method and control records.", "Microbiology testing": "Check the report ID, review date, authorized signatory and amendment history."};
+if(globalThis.MLSector?.id==='petroleum'){
+ samples['Petroleum testing']='Trace the oil density report to its temperature record, instrument certificate and approval.';
+ for(const row of items){
+ const code=/equipment|calibrat|traceab|intermediate check/i.test(row[1])?'PET-D01 · PET-C01':/proficiency|comparis/i.test(row[1])?'PET-PT-01':/uncertainty/i.test(row[1])?'PET-U01':/method|verification/i.test(row[1])?'PET-M01 · ISO 12185:2024':'PET-024';
+ row[4]=code+' · '+row[4];
+ }
+}
 if(globalThis.MLSector){
  const allowed=MLSector.samples(MLSector.page,Object.keys(samples));
  for(const n of Object.keys(samples))if(!allowed.includes(n))delete samples[n];

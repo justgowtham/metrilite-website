@@ -25,3 +25,8 @@ if(globalThis.MLSector?.id==='microbiology'){
 fieldRefs.micro=['ISO 19036:2019','https://www.iso.org/standard/71899.html'];
 uncertaintyGuide.push(['Microbiology testing','ISO 19036:2019','Quantitative food microbiology only.',['micro'],'either']);
 }
+
+if(globalThis.MLSector?.id==='petroleum'){
+ fieldRefs.pet=['ISO 12185:2024','https://www.iso.org/standard/82592.html'];
+ uncertaintyGuide.push(['Petroleum testing','Density','PET-D01 · 40 °C · kg/m³',['pet','gum'],'either']);
+}

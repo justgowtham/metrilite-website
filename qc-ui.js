@@ -92,7 +92,12 @@ function reset(){runDates=null;
  $("skip").checked=false;$("decimal").value="dot";$("importNote").textContent="Use historical readings in time order.";
 }
 $("example").onclick=()=>{
- if(globalThis.MLSector?.id==="microbiology"){
+ if(globalThis.MLSector?.id==="petroleum"){reset();const [t,m,u]=MLSector.qc;
+ $("testType").value=t+" · PET-024";$("testMethod").value=m;$("unit").value=u;
+ $("baseline").value="850 849.9 850.1 850.2 849.8 850 850.1 849.9 850.1 849.9 850 850.2 849.8 850.1 849.9 850 850.1 849.9 850 850";
+ $("monitoring").value=[850,850.1,849.9,850,850.2,850.6,850.1,850].join("\n");
+ $("qcMean").value=850;$("qcSD").value=0.12;update();return}
+ else if(globalThis.MLSector?.id==="microbiology"){
  reset();
  const [t,m,u]=MLSector.qc;
  $("testType").value=t+" · MB-01";$("testMethod").value=m;$("unit").value=u;
