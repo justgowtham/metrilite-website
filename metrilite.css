@@ -109,7 +109,7 @@ body.dark:has(.directory){--surface:#14223f;--tint:#192e52;--accent:#a1c3ff;--ed
 .calc #metrics h3{margin-top:5px;font-variant-numeric:tabular-nums}
 .calc main button,.filters #reset{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:42px;background:var(--surface);border-radius:24px;padding:9px 16px;color:var(--accent);border:1px solid var(--edge);font-family:inherit;font-size:14px;font-weight:600;line-height:1.4;transition:background .18s,border-color .18s,box-shadow .18s}
 .calc main button:enabled:hover,.directory .filters #reset:hover{border-color:#87a8fa;box-shadow:0 4px 14px #3d6cf31a;cursor:pointer}
-.calc main button:is(#csv,#csvBtn,#example,#curve[aria-pressed=true],#resid[aria-pressed=true]),.calc main .tab.active,.directory .filters #reset{background:var(--tone);border:1px solid transparent;color:#fff;box-shadow:0 6px 15px #295cee20}
+.calc main button:is(#csv,#csvBtn,#example,#curve[aria-pressed=true],#resid[aria-pressed=true]),.calc main .tab:is(.active,[aria-selected="true"]),.directory .filters #reset{background:var(--tone);border:1px solid transparent;color:#fff;box-shadow:0 6px 15px #295cee20}
 .calc button:disabled{opacity:.55;cursor:default}
 .calc main #swapBtn{padding:0;background:var(--tint)}
 .calc main .tabs{gap:5px;padding:6px;border-radius:24px;border:1px solid var(--line);background:var(--panel);margin-bottom:22px}
@@ -207,3 +207,8 @@ body.dark:has(.directory){--surface:#14223f;--tint:#192e52;--accent:#a1c3ff;--ed
  .nav .matches,.nav .mobileMenu{width:calc(100vw - 28px)}
 }
 @media(max-width:355px){.nav .brand{font-size:18px;gap:4px}.nav .navtools{gap:4px}.nav .brand small{font-size:8px}.nav .wrap{padding:0 10px}}
+
+/* Keep the label paired with the selected tab's gradient during interaction. */
+.calc main .tab.active:is(:hover,:focus-visible,:active){color:#fff}
+.calc main .tab:not(.active):not([aria-selected=true]):not([aria-pressed=true]):is(:hover,:focus-visible){color:var(--accent);border-color:var(--blue)}
+.calc main .tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
