@@ -1,7 +1,7 @@
 (()=>{
-const id=new URLSearchParams(location.search).get('sector')||(/\/petroleum(?:\.html)?$/.test(location.pathname)?'petroleum':null)||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
+const id=new URLSearchParams(location.search).get('sector')||(/\/(?:petroleum|supplier-audit)(?:\.html)?$/.test(location.pathname)?'petroleum':null)||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
 const profiles={
- petroleum:['Petroleum testing','petroleum audit','mass volume pressure prefix',[9],['Oil density · 40 °C','ISO 12185:2024 · PET-D01','kg/m³'],{audit:[0]}],
+ petroleum:['Petroleum testing','petroleum audit supplier-audit','mass volume pressure prefix',[9],['Oil density · 40 °C','ISO 12185:2024 · PET-D01','kg/m³'],{audit:[0],'supplier-audit':[0]}],
  microbiology:['Microbiology testing','microbiology audit medical-audit','mass volume prefix',[9],['Microbiology · report release delay','MB-QA-07 · authorization to release','min'],{audit:[6],'medical-audit':[2]}],
  clinical:['Medical & Clinical','dilution standards calibration validation limits materials medical-audit','clinical concentration mass volume pressure prefix',[1],['Glucose control','Enzymatic assay','mmol/L'],{'medical-audit':'*'}],
  mechanical:['Mechanical & Metrology','calibration audit','length pressure force mass volume prefix',[2,3],['Gauge block length','Comparator measurement','mm'],{audit:[1]}],
