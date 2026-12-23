@@ -77,3 +77,40 @@ html[lang=ar] body #mlTip{font:400 13px/1.65 "Segoe UI",Tahoma,Arial,sans-serif;
 html[lang=ar] body .directory h1{font-size:clamp(28px,4.3vw,46px);line-height:1.45}
 html[lang=ar] .nav .links{font-size:14px;line-height:1.55}
 html[lang=ar] main :is(.result-value,#dailyResult){unicode-bidi:isolate;overflow-wrap:anywhere}
+
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)){--ml-script:system-ui}
+html:lang(te){--ml-script:"Noto Sans Telugu","Nirmala UI","Telugu Sangam MN",sans-serif}
+html:lang(hi){--ml-script:"Noto Sans Devanagari","Nirmala UI","Kohinoor Devanagari",sans-serif}
+html:lang(ml){--ml-script:"Noto Sans Malayalam","Nirmala UI","Malayalam Sangam MN",sans-serif}
+html:lang(ta){--ml-script:"Noto Sans Tamil","Nirmala UI","Tamil Sangam MN",sans-serif}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body :is(h1,h2,h3,h4,.tab,.btn,p,summary,label,li,.links,.eyebrow,select,.footer,.mobileMenu,small,.home-card,.result-label,main button){font-family:var(--ml-script);line-height:1.65;letter-spacing:normal;text-transform:none;word-break:normal;overflow-wrap:break-word}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body.calc main h1{font-size:clamp(26px,4.2vw,44px);line-height:1.55}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body :is(.tab,.btn,main button){height:auto;min-height:40px;white-space:normal;max-width:100%}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) .nav .links{display:none}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .theme.menuButton{display:grid}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) .nav .mobileMenu:not([hidden]){display:flex;flex-direction:column}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body main :is(.tabs,.controls){flex-wrap:wrap}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) :is(.group,.card,.outputs,label,select){min-width:0;max-width:100%}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .brand small{max-width:170px;white-space:normal;font-size:9px}
+@media(max-width:640px){html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) .nav .brand small{display:none}}
+@media screen{
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body :is(input[type=search],.nav .matches a,.nav .matches small,.nav .mobileMenu a,.tabs button,select,option,#mlTitle,#mlLanguages p){
+font-family:var(--ml-script)!important;letter-spacing:normal!important;line-height:1.6!important;text-transform:none;min-width:0}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body input[type=search]{box-sizing:border-box;min-height:44px;font-size:14px!important;font-weight:400!important;padding-block:6px!important;text-align:start;text-overflow:ellipsis}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body input[type=search]::placeholder{font:inherit!important;letter-spacing:normal}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav input.search,html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .finder input[type=search]{padding-inline:42px 14px!important;width:100%;margin:0}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body :is(.searchArea,.finder)>svg{top:50%!important;transform:translateY(-50%)!important;pointer-events:none}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .matches a,html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .mobileMenu a,html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .tabs .tab,html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body summary{white-space:normal!important;overflow-wrap:anywhere;height:auto;max-width:100%;box-sizing:border-box}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .tabs{flex-wrap:wrap!important;align-items:stretch;max-width:100%;min-width:0}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .tabs .tab{flex:1 1 10rem;min-width:0;padding:9px 12px;line-height:1.6}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body select{padding-inline-end:2.4rem!important;min-height:44px;height:auto;text-overflow:ellipsis}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .mobileMenu[hidden],html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .matches[hidden]{display:none!important}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .mobileMenu:not([hidden]){align-items:stretch;gap:2px}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav :is(.matches,.mobileMenu){max-height:min(65dvh,480px);overflow-y:auto;box-sizing:border-box}
+@media(max-width:760px){
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body input[type=search]{font-size:16px!important;min-height:48px}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .tabs .tab{flex-basis:9rem}
+html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .searchArea.expanded,html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .matches,html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .mobileMenu{width:calc(100vw - 36px);max-width:calc(100vw - 36px)}
+}
+}
+@media(min-width:900px){html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .searchArea{width:clamp(275px,30vw,360px)}}
