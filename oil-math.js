@@ -52,9 +52,9 @@ tabs.forEach((t,j)=>{
  const [x,y]=inputs.map(i=>i.valueAsNumber),info=j===3?oilMath.vi(x,y):null;
  const result=j===1?oilMath.api(x):j===2?oilMath.volume(x,y):info?.index;
  const valid=Number.isFinite(result);
- output.textContent=valid?Number(result.toPrecision(10))+['',' °API',' L',''][j]:'—';
+ output.title=valid?String(result):'';output.textContent=valid?fmt(result)+['',' °API',' L',''][j]:'—';
  err.hidden=valid;
- if(j===3)panel.querySelector('small').textContent=info?'L = '+Number(info.l.toPrecision(8))+' · H = '+Number(info.h.toPrecision(8)):'';
+ if(j===3)panel.querySelector('small').textContent=info?'L = '+fmt(info.l)+' · H = '+fmt(info.h):'';
  }
  inputs.forEach(i=>{i.oninput=update;i.onfocus=i.onmouseenter=()=>i.title=i.labels[0].textContent});
  panel.querySelector('button').onclick=()=>{inputs.forEach(i=>i.value=i.defaultValue);update()};

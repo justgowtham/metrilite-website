@@ -212,3 +212,5 @@ body.dark:has(.directory){--surface:#14223f;--tint:#192e52;--accent:#a1c3ff;--ed
 .calc main .tab.active:is(:hover,:focus-visible,:active){color:#fff}
 .calc main .tab:not(.active):not([aria-selected=true]):not([aria-pressed=true]):is(:hover,:focus-visible){color:var(--accent);border-color:var(--blue)}
 .calc main .tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.calc main :is(.result-value,output,td,bdi),.calc main input[type=number]{font-variant-numeric:lining-nums tabular-nums}

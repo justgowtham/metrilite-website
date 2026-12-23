@@ -7,7 +7,7 @@ let tool,controls,sample=false,record,mode='';
 function node(p,t,msg='',cls=''){const x=document.createElement(t);x.textContent=msg;x.className=cls;p.append(x);return x}
 function btn(p,msg,tip,fn){const b=node(p,'button',msg);b.title=b.dataset.help=tip;b.type='button';b.onclick=fn;return b}
 function link(p,label,url){const a=node(p,'a',label);a.href=url;return a}
-const showNum=x=>Number(x.toPrecision(8)).toString();
+const showNum=x=>fmt(x);
 const values=()=>controls.map(c=>c.value);
 function cache(){if(tool)drafts[tool.id]={values:values(),sample,mode}}
 function navigate(id,data,fromExample){
@@ -55,8 +55,8 @@ function render(){
  node(out,'div',sample?'Illustrative result':'Calculated result','waterTag');
  Object.entries(results).forEach(([label,v],i)=>{
  if(typeof v==='string'){node(out,'p',v,'waterNote');return}
- if(!i){node(out,'div',label,'result-label');node(out,'div',showNum(v),'result-value')}
- else{const line=node(out,'div','','waterLine');node(line,'span',label);node(line,'b',showNum(v))}
+ if(!i){node(out,'div',label,'result-label');node(out,'div',showNum(v),'result-value').title=String(v)}
+ else{const line=node(out,'div','','waterLine');node(line,'span',label);node(line,'b',showNum(v)).title=String(v)}
  });
  if(sample&&!mode)node(out,'p',examples[tool.id],'waterNote');
  if(['tds','hardness'].includes(tool.id))btn($('waterSend'),tool.id==='tds'?'Use TDS in scaling →':'Use calcium in scaling →','Transfer only the relevant component to the saturation model.',()=>transfer('scaling'));

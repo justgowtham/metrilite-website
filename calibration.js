@@ -24,7 +24,7 @@ function plot(){
  const ys=rows.flatMap(r=>residual?[0,r.residual]:[r.y,r.fitted]);
  const max=Math.max(...ys),min=Math.min(...ys),span=max-min;
  const x=v=>143+610*((v-low)/(high-low)),y=v=>span?288-222*((v-min)/span):177;
- const short=v=>Number(v.toPrecision(5)).toString();
+ const short=v=>fmt(v);
  let svg='<rect width="800" height="360" fill="#f5f8ff" rx="18"/><g font-family="system-ui" fill="#334264" font-size="14">';
  const title=(residual?"Residuals":"Response")+" · "+weight;
  svg+='<text x="18" y="30" font-weight="bold">'+title+'</text><text x="460" y="30">Metrilite · R² '+fmt(report.r2)+'</text>';
@@ -56,8 +56,9 @@ function update(){
  report={schema:"metrilite.calibration.v1",unit,weight,...fit};
  const {slope,intercept,r2,rows}=fit;
  $("fit").innerHTML='<div class="result-label">'+weight+' · '+rows.length+' readings</div><div class="result-value">R² '+fmt(r2)+'</div><h3>y = '+fmt(slope)+'x '+(intercept<0?'−':'+')+' '+fmt(Math.abs(intercept))+'</h3><p>Slope · '+fmt(slope)+'<br>Intercept · '+fmt(intercept)+'</p>';
+ $("fit").title="R² "+r2+" · "+slope+" · "+intercept;
  $("caption").textContent=(physical?"Reference values in ":"Concentrations in ")+unit+". Residuals in response units. A dash indicates undefined bias.";
- $("bodyRows").innerHTML=rows.map(r=>"<tr>"+[r.x,r.y,r.fitted,r.residual,r.back,r.biasPercent].map(v=>"<td>"+(v===null?"—":fmt(v))+"</td>").join("")+"</tr>").join("");
+ $("bodyRows").innerHTML=rows.map(r=>"<tr>"+[r.x,r.y,r.fitted,r.residual,r.back,r.biasPercent].map((v,i)=>'<td title="'+(v??"")+'">'+(v===null?"—":i<2?String(v):fmt(v))+"</td>").join("")+"</tr>").join("");
  $("limitsLink").href="limits.html#"+new URLSearchParams({slope,unit});$("limitsLink").hidden=slope<=0;plot();$("analysis").hidden=false;
  }catch(e){report=null;$("limitsLink").removeAttribute("href");$("limitsLink").hidden=true;$("fit").textContent=e.message}
 }

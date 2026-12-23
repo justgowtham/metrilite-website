@@ -91,7 +91,7 @@ function form(title,defs,initial,submit){
  if(initial.id&&k==='id')el.readOnly=true
  }
  const note=node(f,'p');note.setAttribute('role','status');
- f.oninput=()=>{draft=true;note.textContent=controls.U&&positive(controls.U.value)&&positive(controls.k.value)?'Standard u = '+Number((controls.U.value/controls.k.value).toPrecision(8))+' '+controls.unit.value:'Unsaved form · record the entry before saving JSON.'};
+ f.oninput=()=>{draft=true;note.textContent=controls.U&&positive(controls.U.value)&&positive(controls.k.value)?'Standard u = '+fmt(controls.U.value/controls.k.value)+' '+controls.unit.value:'Unsaved form · record the entry before saving JSON.'};
  const bar=node(f,'div','','controls');node(bar,'button','Record entry').type='submit';btn(bar,'Cancel',()=>go(0));
  f.onsubmit=e=>{e.preventDefault();try{submit(Object.fromEntries(Object.entries(controls).map(([k,el])=>[k,el.value.trim()])));draft=false;dirty=true;tab=0;render();notice('Entry recorded. Save JSON to keep changes.');$('msg').scrollIntoView({block:'center'})}catch(err){note.textContent=err.message}}
 }
@@ -133,7 +133,7 @@ function history(a){
  const d=node(p,'details');node(d,'summary',r.ref||'Asset and schedule details');const dl=node(d,'dl');
  for(const [k,t] of r.kind==='Status'?identity:specs(kinds.indexOf(r.kind))){node(dl,'dt',t);node(dl,'dd',r[k]||'—')}
  if(r.kind===kinds[0]){
- node(p,'p','u = '+Number((r.U/r.k).toPrecision(8))+' '+r.unit+' · '+r.point);
+ node(p,'p','u = '+fmt(r.U/r.k)+' '+r.unit+' · '+r.point);
  try{source(a,r);const bar=node(p,'div','','controls');btn(bar,'Download GUM source',()=>{try{download('Metrilite-GUM-source.json',source(a,r))}catch(e){notice(e.message)}});node(bar,'a','Uncertainty ↗').href='uncertainty.html';node(p,'p','Save your register, then choose Import results in Uncertainty and select the GUM source JSON. Confirm all other due checks before use.')}
  catch{node(p,'p','Transfer requires the latest accepted certificate, in-service status and a current calibration due date with no overdue tasks.')}
  }

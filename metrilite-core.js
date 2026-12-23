@@ -9,7 +9,29 @@ const units={
  clinical:{title:"Clinical chemistry conversion",desc:"Molar conversions are analyte-specific. Enter molecular weight; mEq/L additionally requires ionic valence.",items:[["mg/dL","massvol"],["g/L","massvol"],["µg/L","massvol"],["mmol/L","molar"],["µmol/L","molar"],["nmol/L","molar"],["mEq/L","equiv"]]}
 };
 const prefixes=[["quetta","Q","10³⁰"],["ronna","R","10²⁷"],["yotta","Y","10²⁴"],["zetta","Z","10²¹"],["exa","E","10¹⁸"],["peta","P","10¹⁵"],["tera","T","10¹²"],["giga","G","10⁹"],["mega","M","10⁶"],["kilo","k","10³"],["hecto","h","10²"],["deca","da","10¹"],["deci","d","10⁻¹"],["centi","c","10⁻²"],["milli","m","10⁻³"],["micro","µ","10⁻⁶"],["nano","n","10⁻⁹"],["pico","p","10⁻¹²"],["femto","f","10⁻¹⁵"],["atto","a","10⁻¹⁸"],["zepto","z","10⁻²¹"],["yocto","y","10⁻²⁴"],["ronto","r","10⁻²⁷"],["quecto","q","10⁻³⁰"]];
-function fmt(n){return Number(n).toPrecision(8).replace(/\.?0+e/,"e").replace(/(\.\d*?)0+$/,"$1").replace(/\.$/,"")}
+// Presentation only. Never parse a formatted result back into a calculation.
+const resultFormatters = new Map();
+function mlResult(input,group=false){
+ const raw=Number(input);
+ if(!Number.isFinite(raw))return "—";
+ if(raw===0)return "0";
+ // Count fractional places only. Keep whole numbers and up to four decimals.
+ const decimal=String(raw);
+ const [base,exp=0]=decimal.split('e');
+ const places=(base.split('.')[1]||'').length-Number(exp);
+ const nearest=Number(raw.toFixed(4));
+ const noise=places>4 && nearest!==0 && Math.abs(raw-nearest)<=1e-12;
+ const round=places>4&&!noise;
+ // Avoid displaying a nonzero measurement as zero.
+ const tiny=round && Math.abs(raw)<0.0005;
+ const key=[round,tiny,group].join('/');
+ if(!resultFormatters.has(key))resultFormatters.set(key,new Intl.NumberFormat('en-US',{
+  minimumFractionDigits:round&&!tiny?3:0, maximumFractionDigits:round?3:4,
+  notation:tiny?'scientific':'standard',useGrouping:group
+ }));
+ return resultFormatters.get(key).format(noise?nearest:decimal).replace('E','e')
+}
+function fmt(n){return mlResult(n)}
 const massVolume=units.concentration.items.filter(u=>u[2]==="massvol");
 function factor(list,key){
  const item=list.find(row=>row[0]===key);

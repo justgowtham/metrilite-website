@@ -4,7 +4,7 @@ const day=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOStr
 const shift=(d,n)=>new Date(Date.parse(d)+86400000*n).toISOString().slice(0,10);
 const valid=d=>typeof d==='string'&&/^[1-9]\d{3}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&shift(d,0)===d;
 const num=n=>typeof n==='string'&&/^(?:\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(n)&&Number.isFinite(+n)&&+n>0;
-const fmt=n=>String(+Number(n).toPrecision(10));
+const fmt=n=>mlResult(n);
 function need(ok,msg){if(!ok)throw Error(msg)}
 function status(a,d=day()){
  if(a.exp&&a.exp<d)return 'Expired';

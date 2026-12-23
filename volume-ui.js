@@ -88,9 +88,9 @@ function table(parent,head,rows){
  const body=node(table,'tbody');
  for(const row of rows){
  const r=node(body,'tr');
- row.forEach(v=>{
- const td=node(r,'td',typeof v==='number'?f(v):tr(v));
- if(typeof v==='number')td.dir='ltr';
+ row.forEach((v,i)=>{
+ const td=node(r,'td',typeof v==='number'?(i===0||i===1||head.length===7&&i<=3?String(v):fmt(v)):tr(v));
+ if(typeof v==='number'){td.dir='ltr';td.title=String(v)}
  if(v==='Within limits')td.className='good';
  if(v==='Outside limits')td.className='bad';
  if(v==='Review')td.className='review'
@@ -99,9 +99,9 @@ function table(parent,head,rows){
 }
 function show(){
  const c=config(),d=dev(),r=$('report53'),msg=$('alert53');
- r.replaceChildren();msg.textContent='';$('z').textContent='Z —';
+ r.replaceChildren();msg.textContent='';$('z').textContent='Z —';$('z').title='';
  $('training').hidden=!demo;
- const env=factors(c);$('z').textContent='Z '+f(env.z)+' '+(c.mass==='mg'?'µL/mg':'mL/g');
+ const env=factors(c);$('z').title=String(env.z);$('z').textContent='Z '+fmt(env.z)+' '+(c.mass==='mg'?'µL/mg':'mL/g');
  if(c.device==='multi'&&(!Number.isInteger(num('channel'))||num('channel')<1))throw Error('Channel');
  const {results,span,fail}=calculate(c),u=c.unit;
  const status=fail||results.some(a=>a.status==='Outside limits')?'Outside limits':results.some(a=>a.status==='Review')||d.scale&&span===null?'Review':'Within limits';
@@ -113,13 +113,13 @@ function show(){
  function metric(k,v){let a=node(grid,'div',null,'metric');node(a,'span',tr(k));node(a,'bdi',v)}
  metric('Results',tr(status));
  if(results.length===1){
- const a=results[0];metric('Mean volume',f(a.mean)+' '+u);metric('Systematic error',f(a.error)+' '+u);metric('Standard deviation',f(a.sd)+' '+u)
+ const a=results[0];metric('Mean volume',fmt(a.mean)+' '+u);metric('Systematic error',fmt(a.error)+' '+u);metric('Standard deviation',fmt(a.sd)+' '+u)
  }else{
  metric('Test volume',results.length+' × Vₛ');
- metric('max |E|',f(Math.max(...results.map(r=>Math.abs(r.error))))+' '+u);
- metric(d.scale?'ΔE':'CV max',d.scale?f(span)+' '+u:f(Math.max(...results.map(r=>r.rsd)))+' %')
+ metric('max |E|',fmt(Math.max(...results.map(r=>Math.abs(r.error))))+' '+u);
+ metric(d.scale?'ΔE':'CV max',d.scale?fmt(span)+' '+u:fmt(Math.max(...results.map(r=>r.rsd)))+' %')
  }
- if(d.scale)node(r,'p',span===null?tr('Review')+' · ΔE — · '+tr('Multiple test volumes'):('ΔE = '+f(span)+' '+u+' · MPE '+f(results[0].mpe)+' '+u),'hint');
+ if(d.scale)node(r,'p',span===null?tr('Review')+' · ΔE — · '+tr('Multiple test volumes'):('ΔE = '+fmt(span)+' '+u+' · MPE '+fmt(results[0].mpe)+' '+u),'hint');
  const invalid=results.filter(a=>a.n<10||a.n>20);
  if(invalid.length)msg.textContent=invalid.map(a=>f(a.x)+' '+u+' · n = '+a.n).join('  /  ');
  $('rule55').classList.toggle('warn55',!!invalid.length);

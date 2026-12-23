@@ -45,7 +45,7 @@ function draw(r){
  const a=x(p.run),b=y(p.value);
  const marker=p.flag==="Inside"?shape("circle",{cx:a,cy:b,r:p.warning?5:n>120?2:4,fill:p.warning?"#ce8709":"#246bff"}):shape("path",{d:"M"+a+" "+(b-7)+"l7 7 -7 7 -7 -7z",fill:"#c63750",stroke:"white"});
  const title=document.createElementNS(svg.namespaceURI,"title");title.textContent=[p.date,"Run "+p.run,p.value+" "+r.unit,p.status].filter(Boolean).join(" · ");marker.append(title);
- if(n<=12&&String(Number(p.value.toPrecision(5))).length<=8)label(a,b-13,Number(p.value.toPrecision(5)),12,"#214a95","middle");
+ if(n<=12&&String(fmt(p.value)).length<=8)label(a,b-13,fmt(p.value),12,"#214a95","middle");
  if(p.run===n||((p.run-1)%stride===0&&n-p.run>=stride))label(a,463,p.date||"Run "+p.run,13,"#334264","middle");
  }
  label(24,497,"Amber · warning only (±2 SD)       Red diamond · investigate       Control limits · ±3 SD",15);
@@ -59,15 +59,15 @@ function update(){
  annotateQC(r,dated?.dates??runDates,$("testType").value.trim(),$("testMethod").value.trim(),$("unit").value.trim());
  $("readingHeader").textContent="Reading"+(r.unit?" · "+r.unit:"");
  panel.replaceChildren();
- const row=(text,cls="")=>{const a=document.createElement("div");a.textContent=text;a.className=cls;panel.append(a)};
+ const row=(text,cls="")=>{const a=document.createElement("div");a.textContent=text;a.className=cls;panel.append(a);return a};
  row("Runs to investigate","result-label");row(r.signals+" of "+r.points.length,"result-value");
- for(const [label,value] of [["UCL",r.upper],["UWL",r.uwl],["Mean",r.center],["LWL",r.lwl],["LCL",r.lower],["SD",r.sd]])row(label+" · "+fmt(value)+" "+r.unit);
+ for(const [label,value] of [["UCL",r.upper],["UWL",r.uwl],["Mean",r.center],["LWL",r.lwl],["LCL",r.lower],["SD",r.sd]])row(label+" · "+fmt(value)+" "+r.unit).title=String(value);
  row("Warnings only · "+r.warnings);
  if(historyMode)row(r.base.length+" historical readings · Mean MR "+fmt(r.mr));
  row(r.signals?"Review flagged runs and investigate possible causes.":"No signals under the selected rules.");
  for(const p of r.points.filter(p=>p.flag!=="Inside").slice(0,4))row("Run "+p.run+" · "+p.flag);
  if(r.signals>4)row("See individual runs for the full list.");
- $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+(p.date||"—")+"</td><td>"+p.value+"</td><td>"+fmt(p.z)+"</td><td>"+p.status+"</td></tr>").join("");
+ $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+(p.date||"—")+"</td><td>"+p.value+"</td><td title=\""+p.z+"\">"+fmt(p.z)+"</td><td>"+p.status+"</td></tr>").join("");
  draw(r);report=r;$("qcResults").hidden=false;
  }catch(e){
   panel.textContent=e.message;

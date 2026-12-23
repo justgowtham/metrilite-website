@@ -162,13 +162,13 @@
   label(20,25,(r.example?"Illustrative · ":"")+"Metrilite · Variance share (%)");
   r.parts.forEach((p,i)=>{
    const tr=document.createElement("tr");
-   for(const x of [p.label,p.u,p.c,p.term,p.percent]){const td=document.createElement("td");td.textContent=typeof x==="string"?x:fmt(x);tr.append(td)}
+   for(const x of [p.label,p.u,p.c,p.term,p.percent]){const td=document.createElement("td");td.textContent=typeof x==="string"?x:fmt(x);if(typeof x==="number")td.title=String(x);tr.append(td)}
    $("rows").append(tr);
    const y=56+i*36;
    label(20,y+4,p.label.length>20?p.label.slice(0,18)+"…":p.label);
    draw("rect",{x:210,y:y-7,width:412,height:14,rx:7,fill:"#dbe6ff"});
    draw("rect",{x:210,y:y-7,width:4.12*p.percent,height:14,rx:7,fill:i%2?"#7958ff":"#246bff"});
-   label(635,y+4,p.percent.toFixed(2)+"%");
+   label(635,y+4,fmt(p.percent)+"%");
   });
  }
  for(const type of ["csv","json","svg"])$(type).onclick=()=>{
