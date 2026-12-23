@@ -45,7 +45,17 @@ function update(){
  return row;
  });
  $("preview").textContent=rows.length+" rows · "+count+" numbers · First row: "+rows[0].slice(0,4).join(" / ");
- const r=evaluateStudy(mode,rows,number("ref"),number("lower"),number("upper"));
+ let r;
+ try{r=evaluateStudy(mode,rows,number("ref"),number("lower"),number("upper"))}
+ catch(err){
+  const independent=evaluateStudy(mode,rows,number("ref"),null,null).results;
+  const v=independent.recovery??independent.rsd;
+  if(v===null)throw err;
+  const label=document.createElement("div"),value=document.createElement("div"),msg=document.createElement("p");
+  label.className="result-label";label.textContent=independent.recovery===undefined?names.rsd:names.recovery;
+  value.className="result-value";value.textContent=fmt(v)+"%";msg.textContent=err.message;
+  box.append(label,value,msg);$("budgetLink").hidden=true;return
+ }
  r.unit=$("unit").value.trim();
  const add=(tag,text,cls)=>{const el=document.createElement(tag);el.textContent=text;el.className=cls||"";box.append(el)};
  const key=r.results.recovery===undefined?"rsd":"recovery";

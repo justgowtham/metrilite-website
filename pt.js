@@ -9,7 +9,7 @@ function ptScore(en,x,ref,a,b){
  const $=id=>document.getElementById(id);
  let en=false,rows;
  function refresh(){
- $("ptReport").hidden=true;
+ $("ptReport").hidden=true;rows=null;$("ptCSV").onclick=null;$("ptRows").replaceChildren();
  try{
  const ref=$("assigned").valueAsNumber,a=$(en?"labU":"sigmaPT").valueAsNumber,b=$("refU").valueAsNumber;
  const values=numericRows($("lab").value,$("ptDecimal").value==="comma");
@@ -25,7 +25,15 @@ function ptScore(en,x,ref,a,b){
  const csv=[["Result","Difference",en?"En":"z","Screen","Assigned",en?"Lab U":"SDPA","Reference U"],...rows.map(r=>[...r,ref,a,en?b:""])].map(r=>r.join(",")).join("\n");
  const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));link.download="metrilite-pt.csv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
  };
- }catch(e){$("feedback").textContent=e.message}
+ }catch(e){
+  const box=$("feedback");box.textContent=e.message;
+  try{
+   const a=numericRows($("lab").value,$("ptDecimal").value==="comma"),ref=$("assigned").valueAsNumber;
+   if(a.length===1&&Number.isFinite(a[0]-ref)){
+    const n=document.createElement("div");n.className="result-value";n.textContent="Δ = "+fmt(a[0]-ref);box.prepend(n)
+   }
+  }catch{}
+ }
  }
  for(const id of ["zMode","enMode"])$(id).onclick=()=>{
  en=id==="enMode";$("zFields").hidden=en;$("enFields").hidden=!en;

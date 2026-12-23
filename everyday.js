@@ -18,6 +18,11 @@ const panes=modes.map(([name,hint,defs],i)=>{
 function calculate(){
  const values=panes[selected].inputs.map(x=>x.valueAsNumber);let answer='—',note='Complete the fields above.';
  if(values.every(Number.isFinite))try{[answer,note]=modes[selected][6](values)}catch(e){note=e.message}
+ if(selected===4&&answer==='—'){
+  const parts=[];
+  for(const i of [0,2])if(Number.isFinite(values[i])&&values[i]>=0&&values[i+1]>0&&Number.isFinite(values[i]/values[i+1]))parts.push((i?'B':'A')+' = '+fmt(values[i]/values[i+1]));
+  if(parts.length===1)answer=parts[0];
+ }
  $('dailyResult').textContent=answer;$('dailyNote').textContent=note
 }
 function show(i){selected=i;panes.forEach(({tab,panel},n)=>{panel.hidden=i!==n;tab.className='tab'+(i===n?' active':'');tab.setAttribute('aria-pressed',String(i===n))});$('dailyMath').textContent=modes[i][5];$('dailyLabel').textContent=modes[i][4];calculate()}

@@ -72,7 +72,13 @@ function show(id){
  if(limit.validity.badInput)throw Error('Check the limit.');
  const r=compare(d.data,d.decimal==='Comma',d.limit);
  out.textContent=(d.sample?'Illustrative inputs · ':'')+r.n+' pairs · Mean difference '+fmt(r.mean)+' · RMSE '+fmt(r.rmse)+' · Largest absolute difference '+fmt(r.worst)+(r.outside===null?'':' · Outside limit '+r.outside+' of '+r.n)+'. Descriptive comparison only.'
- }catch(e){out.textContent=e.message}
+  }catch(e){
+ out.textContent=e.message;
+ try{
+  const partial=compare(d.data,d.decimal==='Comma','');
+  out.textContent='n = '+partial.n+' · RMSE = '+fmt(partial.rmse)+' · '+e.message
+ }catch{}
+ }
  }
  const tools=node(box,'div','','controls');
  button(tools,'Load example','Replace paired values with an illustration.',()=>{data.value=d.data=example;decimal.value=d.decimal='Point';limit.value=d.limit='';d.sample='example';mark();update()});

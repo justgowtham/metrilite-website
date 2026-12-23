@@ -39,9 +39,11 @@ function update(){
  try{
  record=dilution(...["stock","target","volume"].flatMap(k=>[$(k).valueAsNumber,$(k+"Unit").value]));
  const {aliquot,volume,volumeUnit,ratio}=record;
- $("answer").textContent=fmt(aliquot)+" "+volumeUnit;
+ $("answer").textContent=fmt(aliquot)+" "+volumeUnit+(volumeUnit==="mL"&&aliquot<1?" ("+fmt(aliquot*1000)+" µL)":"");
  $("instructions").textContent=ratio===1?"Same concentration. No dilution required.":"Bring to a final volume of "+volume+" "+volumeUnit+" with diluent. Dilution factor ×"+fmt(ratio)+".";
- }catch(e){record=null;$("answer").textContent="—";$("instructions").textContent=e.message}
+ }catch(e){record=null;$("answer").textContent="—";$("instructions").textContent=e.message;
+ const a=$("stock").valueAsNumber*factor(massVolume,$("stockUnit").value),b=$("target").valueAsNumber*factor(massVolume,$("targetUnit").value);
+ if(b>0&&a>=b&&Number.isFinite(a/b))$("instructions").textContent="C₁/C₂ = "+fmt(a/b)+" · "+e.message}
  $("save").disabled=$("csv").disabled=!record;
 }
 document.addEventListener("input",update);update();

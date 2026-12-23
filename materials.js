@@ -90,7 +90,10 @@ function edit(type,a){
  const read=()=>Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value.trim()]));
  function update(){
  const r=read();
- if(prepare){try{const q=plan(a,r.target,r.volume);$('prediction').textContent=(a.unit==='mg'?'Weigh ':'Transfer ')+fmt(q)+' '+a.unit+(q>a.left?' · insufficient balance':'')+(num(r.used)?' · Actual '+fmt(a.unit==='mg'?r.used*factor(a)*1000/r.volume:r.used*a.value/r.volume)+' mg/L':'')}catch(e){$('prediction').textContent=e.message}}
+ if(prepare){try{const q=plan(a,r.target,r.volume);$('prediction').textContent=(a.unit==='mg'?'Weigh ':'Transfer ')+fmt(q)+' '+a.unit+(a.unit==='mL'&&q<1?' ('+fmt(q*1000)+' µL)':'')+(q>a.left?' · insufficient balance':'')+(num(r.used)?' · Actual '+fmt(a.unit==='mg'?r.used*factor(a)*1000/r.volume:r.used*a.value/r.volume)+' mg/L':'')}catch(e){
+ const actual=num(r.used)&&num(r.volume)?(a.unit==='mg'?r.used*factor(a)*1000/r.volume:r.used*a.value/r.volume):NaN;
+ $('prediction').textContent=(actual>0&&Number.isFinite(actual)&&(a.unit==='mg'||+r.used<=+r.volume)?'C = '+fmt(actual)+' mg/L · ':'')+e.message
+ }}
  if(!a){
  const liquid=r.basis==='mg/L'||r.basis.endsWith('mL');
  inputs.qty.parentElement.firstChild.textContent='Initial amount ('+(liquid?'mL':'mg')+')';

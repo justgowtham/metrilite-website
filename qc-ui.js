@@ -69,7 +69,17 @@ function update(){
  if(r.signals>4)row("See individual runs for the full list.");
  $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+(p.date||"—")+"</td><td>"+p.value+"</td><td>"+fmt(p.z)+"</td><td>"+p.status+"</td></tr>").join("");
  draw(r);report=r;$("qcResults").hidden=false;
- }catch(e){panel.textContent=e.message}
+ }catch(e){
+  panel.textContent=e.message;
+  try{
+   const data=historyMode?parse("baseline"):null;
+   const center=historyMode?(data.length===1?data[0]:summarize(data).mean):$("qcMean").valueAsNumber;
+   if(!Number.isFinite(center))return;
+   const title=document.createElement("div"),v=document.createElement("div");
+   title.textContent="Mean";title.className="result-label";v.className="result-value";v.textContent=fmt(center);
+   panel.prepend(title,v);
+  }catch{/* Keep the original input error. */}
+ }
 }
 function mode(b){
  historyMode=b;$("basePanel").hidden=!b;$("fixedPanel").hidden=b;

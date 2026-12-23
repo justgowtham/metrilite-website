@@ -26,11 +26,30 @@
    box.replaceChildren();
    Object.entries(results).forEach(([name,value],i)=>{
     const el=document.createElement("div");el.className=i?"":"result-label";el.textContent=i?name+" · "+fmt(value):name;box.append(el);
+    if(value>0&&value<1&&["Stock aliquot (mL)","Weak acid stock (mL)","Conjugate base stock (mL)","Measure A (mL)","Measure B (mL)"].includes(name)) {
+     const hint=document.createElement("small");hint.textContent=fmt(value*1000)+" µL";el.append(" · ",hint)
+    }
     if(!i){const n=document.createElement("div");n.className="result-value";n.textContent=fmt(value);box.append(n)}
    });
    record={schema:"metrilite.chemistry.v1",mode:active.id,basis,inputs:Object.fromEntries(controls.map(el=>[el.parentElement.textContent.trim(),el.valueAsNumber])),results,notes,example:$("exampleNote").textContent!==""};
    $("chemExports").hidden=false;
-  }catch(e){box.textContent=e.message}
+  }catch(e){
+   box.textContent=e.message;
+   const x=Object.fromEntries([...active.querySelectorAll("input")].map(el=>[el.dataset.key,el.valueAsNumber]));
+   const ok=n=>n>0&&Number.isFinite(n);
+   const show=(label,n)=>{if(!ok(n))return;
+    const title=document.createElement("div"),value=document.createElement("div");
+    title.className="result-label";title.textContent=label;
+    value.className="result-value";value.textContent=fmt(n);box.prepend(title,value);
+   };
+   if(["acid","acidN"].includes(active.id)&&ok(x.assay)&&x.assay<=100&&ok(x.density)&&ok(x.mw)){
+    const stock=10*x.assay*x.density/x.mw;
+    if(active.id==="acidN"&&ok(x.z))show("Stock normality (eq/L)",stock*x.z);
+    show("Stock molarity (mol/L)",stock)
+   }
+   if(active.id==="pair"&&Number.isFinite(x.ph)&&Number.isFinite(x.pka))show("Base / acid ratio",10**(x.ph-x.pka));
+   if(["weighN","inverse","normal"].includes(active.id)&&ok(x.mw)&&ok(x.z))show("Equivalent mass (g/eq)",x.mw/x.z);
+  }
  }
  function activate(id){
   active=$(id);for(const el of document.querySelectorAll("[data-panel]"))el.hidden=el!==active;

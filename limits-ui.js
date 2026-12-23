@@ -19,6 +19,15 @@
    if(!series.value.trim())throw Error("Paste your readings or load an example.");
    const data=numericRows(series.value,decimal.value==="comma",paired,skip.checked);
    q("output").textContent=data.length+(paired?" pairs":" readings");
+   if(!paired){
+    const sd=data.length>=2?summarize(data).sd:null;
+    if(sd===null||sd===0||!(slope.valueAsNumber>0)){
+     const number=document.createElement("div");number.className="result-value";
+     number.textContent=sd===null?"n = 1":"SD = "+fmt(sd);
+     const note=document.createElement("p");note.textContent="LOD / LOQ —  "+(sd===null?"n ≥ 2":sd===0?"SD > 0":"Δy/Δx > 0");
+     box.append(number,note);return
+    }
+   }
    const results=limitEstimate(mode,data,slope.valueAsNumber),unit=units.value.trim();
    function row(t,c=""){const el=document.createElement("div");el.className=c;el.textContent=t;box.append(el)}
    for(const k of ["lod","loq"]){

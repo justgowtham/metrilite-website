@@ -57,18 +57,25 @@ if(category==="concentration"){
  if(a[2]==="massvol"){const frac=massvolToFraction(x,a);y=frac/b[1]}else{const frac=x*a[1];const kgm3=frac*rho*1000;y=kgm3/b[1]}
  sub="Converted using entered density";formula=`Cross-basis conversion uses density ρ = ${rho} kg/L. Mass concentration (kg/m³) = mass fraction (kg/kg) × density (kg/m³).`;note="Density-based conversion assumes the stated density applies to the same sample, temperature and conditions as the measurement."}
 }else if(category==="clinical"){
- const mw=Number($("mw").value),z=Math.abs(Number($("valence").value)||1);
+ const needsMass=(a[1]==="massvol")!==(b[1]==="massvol"),needsCharge=(a[1]==="equiv")!==(b[1]==="equiv");
+ $("mwWrap").hidden=!needsMass;$("valenceWrap").hidden=!needsCharge;
+ const mw=needsMass?$("mw").valueAsNumber:1,z=needsCharge?$("valence").valueAsNumber:1;
+ if(needsCharge&&(!Number.isSafeInteger(z)||z<1)){setError("|z| = 1, 2, 3, …");return}
+ if(a[1]===b[1]){
+ const scale={"mg/dL":0.01,"g/L":1,"µg/L":1e-6,"mmol/L":1e-3,"µmol/L":1e-6,"nmol/L":1e-9,"mEq/L":1};
+ const f=scale[a[0]]/scale[b[0]];y=x*f;sub=a[0]+" → "+b[0];formula=a[0]+" × "+fmt(f)+" → "+b[0];
+ }else{
  if(!(mw>0)){setError("Enter the analyte molecular weight in g/mol for clinical chemistry conversions.");return}
  const toMol=(v,u)=>{if(u[1]==="massvol"){let kgm3=v*(u[0]==="mg/dL"?0.01:u[0]==="g/L"?1:1e-6);return (kgm3/(mw/1000))/1000}if(u[1]==="molar")return v*(u[0]==="mmol/L"?1e-3:u[0]==="µmol/L"?1e-6:1e-9);return v*1e-3/z};
  const fromMol=(v,u)=>{if(u[1]==="massvol"){let kgm3=v*1000*(mw/1000);return kgm3/(u[0]==="mg/dL"?0.01:u[0]==="g/L"?1:1e-6)}if(u[1]==="molar")return v/(u[0]==="mmol/L"?1e-3:u[0]==="µmol/L"?1e-6:1e-9);return v*1000*z};
- y=fromMol(toMol(x,a),b);sub="Analyte-specific conversion";formula=`Convert mass concentration to molar concentration using molecular weight ${mw} g/mol; mEq/L additionally uses valence ${z}. Verify the correct molecular form and ionic charge for the analyte.`;note="Clinical unit conversions are analyte-specific. Enzyme activity units (U/L, IU/L) and cell counts are not converted by molecular weight.";
-}else{if(category==="force"&&a[2]!==b[2]){setError("Force and torque are different quantities. Choose units from the same group.");return}y=x*a[1]/b[1];sub="Equivalent "+category+" measurement";formula=`Canonical value = input × ${a[1]}; output = canonical value ÷ ${b[1]}.`;note=category==="pressure"?"Pressure conversion assumes the same pressure reference (absolute or gauge).":""}
+ y=fromMol(toMol(x,a),b);sub="Analyte-specific conversion";formula=[needsMass?"M = "+fmt(mw)+" g/mol":"",needsCharge?"|z| = "+z:""].filter(Boolean).join(" · ");note="Clinical unit conversions are analyte-specific. Enzyme activity units (U/L, IU/L) and cell counts are not converted by molecular weight.";
+}}else{if(category==="force"&&a[2]!==b[2]){setError("Force and torque are different quantities. Choose units from the same group.");return}y=x*a[1]/b[1];sub="Equivalent "+category+" measurement";formula=`Canonical value = input × ${a[1]}; output = canonical value ÷ ${b[1]}.`;note=category==="pressure"?"Pressure conversion assumes the same pressure reference (absolute or gauge).":""}
 if(!Number.isFinite(y)){setError("Unable to calculate this conversion.");return}
 $("result").textContent=fmt(y)+" "+b[0];$("resultSub").textContent=sub;$("notice").textContent=note||"Units are dimensionally compatible."; $("notice").className="notice "+(note.includes("Do not")||note.includes("different")?"":"ok");$("formulaText").innerHTML=`<p>${formula}</p><p><b>Input:</b> ${x} ${a[0]} &nbsp; <b>Output:</b> ${fmt(y)} ${b[0]}</p><p>Calculations use unrounded internal values; rounding is applied only for display. Confirm the measurement definition and conditions before reporting.</p>`;
 const link=$("useStock");
 link.hidden=!(category==="concentration"&&b[2]==="massvol"&&y>0);
 link.href="dilution.html#"+new URLSearchParams({stock:y,unit:b[0]});
-history.unshift({category,input:x,from:a[0],output:y,to:b[0],timestamp:new Date().toISOString(),density:category==="concentration"&&a[2]!==b[2]?Number($("density").value):null,molecularWeight:category==="clinical"?Number($("mw").value):null});history=history.slice(0,30);renderHistory();}
+history.unshift({category,input:x,from:a[0],output:y,to:b[0],timestamp:new Date().toISOString(),density:category==="concentration"&&a[2]!==b[2]?Number($("density").value):null,molecularWeight:category==="clinical"&&!$("mwWrap").hidden?Number($("mw").value):null});history=history.slice(0,30);renderHistory();}
 
 function setError(t){$("useStock").hidden=true;$("formulaText").textContent=t;$("result").textContent="—";$("resultSub").textContent="Calculation needs attention";$("notice").textContent=t;$("notice").className="notice"}
 function renderHistory(){$("history").innerHTML=history.length?history.slice(0,6).map(h=>`<div class="history-item"><span>${h.input} ${h.from} → ${fmt(h.output)} ${h.to}</span><span>${new Date(h.timestamp).toLocaleTimeString()}</span></div>`).join(""):'<p style="color:var(--muted);font-size:12px">Your recent conversions will appear here.</p>'}

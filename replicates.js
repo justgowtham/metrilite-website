@@ -15,6 +15,11 @@ function update(){
  const box=$("result");
  try{
  const readings=readValues(),unit=$("units").value.trim();
+ if(!limits&&readings.length===1){
+  $("budgetLink").hidden=true;$("budgetLink").removeAttribute("href");
+  box.innerHTML='<div class="result-label">Mean</div><div class="result-value">'+fmt(readings[0])+'</div><p>n = 1 · SD, u(x̄) — (n ≥ 2)</p>';
+  return
+ }
  let results;
  if(limits)results=detectionLimits(readings,$("slope").valueAsNumber);
  else{
@@ -37,7 +42,7 @@ function update(){
  a.href="uncertainty.html#"+new URLSearchParams({from:"mean",u:results.uMean,unit});
  }
  $("exports").hidden=false;
- }catch(e){box.textContent=e.message}
+ }catch(e){box.textContent=e.message;if($("budgetLink")){$("budgetLink").hidden=true;$("budgetLink").removeAttribute("href")}}
 }
 $("example").onclick=()=>{
  resetFormat();$("values").value=limits?"0.10\n0.12\n0.09\n0.11\n0.13\n0.10":"9.98\n10.02\n10.01\n9.99\n10.00";

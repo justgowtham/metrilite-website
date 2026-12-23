@@ -47,7 +47,13 @@ function chart(v,r){
 }
 function update(){
  try{
- const readings=readValues(),r=summarize(readings);
+ const readings=readValues();
+ if(readings.length===1){
+  record=null;$("results").hidden=true;
+  $("summary").innerHTML='<div class="result-label">Mean</div><div class="result-value">'+fmt(readings[0])+'</div><p>n = 1 · SD, RSD, SE — (n ≥ 2)</p>';
+  return
+ }
+ const r=summarize(readings);
  record={schema:"metrilite.statistics.v1",readings,summary:r};
  $("summary").innerHTML='<div class="result-label">Mean</div><div class="result-value">'+fmt(r.mean)+'</div>'+r.n+' readings · Sample SD '+fmt(r.sd)+'<p>RSD '+(r.rsd===null?'undefined at zero mean':fmt(r.rsd)+'%')+'</p>';
  $("metrics").innerHTML=["median","variance","se","min","max","range"].map(k=>'<div><small>'+names[k]+'</small><h3>'+fmt(r[k])+'</h3></div>').join("");

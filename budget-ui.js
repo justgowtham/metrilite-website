@@ -127,7 +127,15 @@
  lines=[[numericRows($("recoveries").value,$("decimal").value==="comma",false,$("skip").checked),val("stockU"),val("volU")]];
  }
  }
- const r=makeBudget(mode,lines,val("coverage"),rw);
+ const coverage=val("coverage");
+ if(!(coverage>0)){
+  const {uc}=makeBudget(mode,lines,1,rw);
+  partial("U — (k > 0)");
+  const v=document.createElement("div");v.className="result-value";
+  v.textContent="u_c = "+fmt(uc)+" "+(mode==="gum"?$("unit").value.trim():"%");$("output").prepend(v);
+  return
+ }
+ const r=makeBudget(mode,lines,coverage,rw);
  r.example=fromExample;r.evidence=evidence;r.unit=mode==="gum"?$("unit").value.trim():"%";r.field=uncertaintyGuide[+$("field").value][0];
  r.reference=mode==="known"?"User-supplied standard uncertainty":mode==="gum"?"JCGM 100:2008":"NT TR 537 ed. 4 §"+(mode==="lab"?"7":mode==="spike"?"6.3":"6.1");
  render(r);record=r;$("analysis").hidden=false;

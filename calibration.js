@@ -46,14 +46,20 @@ function update(){
  $("analysis").hidden=true;report=null;
  try{
  const power=Number($("weight").value),weight=["Unweighted","1/x","1/x²"][power],unit=$("unit").value;
- const fit=fitLine(readValues(),power);
+ const points=readValues();
+ if(points.length<3){
+  $("fit").textContent="n = "+points.length+" · n ≥ 3";
+  $("limitsLink").removeAttribute("href");$("limitsLink").hidden=true;
+  return
+ }
+ const fit=fitLine(points,power);
  report={schema:"metrilite.calibration.v1",unit,weight,...fit};
  const {slope,intercept,r2,rows}=fit;
  $("fit").innerHTML='<div class="result-label">'+weight+' · '+rows.length+' readings</div><div class="result-value">R² '+fmt(r2)+'</div><h3>y = '+fmt(slope)+'x '+(intercept<0?'−':'+')+' '+fmt(Math.abs(intercept))+'</h3><p>Slope · '+fmt(slope)+'<br>Intercept · '+fmt(intercept)+'</p>';
  $("caption").textContent=(physical?"Reference values in ":"Concentrations in ")+unit+". Residuals in response units. A dash indicates undefined bias.";
  $("bodyRows").innerHTML=rows.map(r=>"<tr>"+[r.x,r.y,r.fitted,r.residual,r.back,r.biasPercent].map(v=>"<td>"+(v===null?"—":fmt(v))+"</td>").join("")+"</tr>").join("");
  $("limitsLink").href="limits.html#"+new URLSearchParams({slope,unit});$("limitsLink").hidden=slope<=0;plot();$("analysis").hidden=false;
- }catch(e){$("fit").textContent=e.message}
+ }catch(e){report=null;$("limitsLink").removeAttribute("href");$("limitsLink").hidden=true;$("fit").textContent=e.message}
 }
 $("pairs").oninput=$("weight").onchange=$("unit").onchange=update;
 
