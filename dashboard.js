@@ -93,6 +93,8 @@ function investigation(form,row){
 function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function valid(v){return v===''||typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&!v.startsWith('0000')&&new Date(v).toISOString().slice(0,10)===v}
 function read(d){
+ // Migrate the previous field label only on imported audit metadata.
+ if(typeof d?.meta?.sectorExample==='string')d.meta.sectorExample=d.meta.sectorExample.replace(/^(Microbiology|Petroleum) testing$/,'$1');
  const m=auditModels.find(x=>x.schema===d.schema),w=d.worksheets,a=d.meta;
  if(!m||!m.meta.every(k=>typeof a[k]==='string')||!m.samples.includes(a.sectorExample)||!valid(a.auditDate)||!Array.isArray(w)||!(w.length===3||w.length===4&&m.num==='17025')||!Number.isInteger(d.role)||!w[d.role]||!m.sections.includes(d.section))throw Error();
  const key=JSON.stringify([m.num,a.scope.trim(),a.auditor.trim(),a.auditDate]),doc={key,d,m,dirty:false};

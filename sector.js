@@ -1,8 +1,8 @@
 (()=>{
 const id=new URLSearchParams(location.search).get('sector')||(/\/(?:petroleum|supplier-audit)(?:\.html)?$/.test(location.pathname)?'petroleum':null)||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
 const profiles={
- petroleum:['Petroleum testing','petroleum audit supplier-audit','mass volume pressure prefix',[9],['Oil density · 40 °C','ISO 12185:2024 · PET-D01','kg/m³'],{audit:[0],'supplier-audit':[0]}],
- microbiology:['Microbiology testing','microbiology audit medical-audit','mass volume prefix',[9],['Microbiology · report release delay','MB-QA-07 · authorization to release','min'],{audit:[6],'medical-audit':[2]}],
+ petroleum:['Petroleum','petroleum audit supplier-audit','mass volume pressure prefix',[9],['Oil density · 40 °C','ISO 12185:2024 · PET-D01','kg/m³'],{audit:[0],'supplier-audit':[0]}],
+ microbiology:['Microbiology','microbiology audit medical-audit','mass volume prefix',[9],['Microbiology · report release delay','MB-QA-07 · authorization to release','min'],{audit:[6],'medical-audit':[2]}],
  clinical:['Medical & Clinical','dilution standards calibration validation limits materials medical-audit','clinical concentration mass volume pressure prefix',[1],['Glucose control','Enzymatic assay','mmol/L'],{'medical-audit':'*'}],
  mechanical:['Mechanical & Metrology','calibration audit','length pressure force mass volume prefix',[2,3],['Gauge block length','Comparator measurement','mm'],{audit:[1]}],
  food:['Food & Agriculture','dilution materials standards chemistry mobile-phase calibration validation limits audit food-audit','concentration mass volume length pressure prefix',[7],['Residue in flour','LC–MS/MS','µg/kg'],{audit:[2],'food-audit':'*'}],
@@ -27,7 +27,7 @@ function route(u){
  url.searchParams.set('sector',id);
  return url.pathname.slice(1)+url.search+url.hash;
 }
-const samples=(file,arr)=>id==='petroleum'&&key(file)==='audit'?['Petroleum testing']:arr.filter((_,i)=>audits[key(file)]==='*'||audits[key(file)]?.includes(i));
+const samples=(file,arr)=>id==='petroleum'&&key(file)==='audit'?['Petroleum']:arr.filter((_,i)=>audits[key(file)]==='*'||audits[key(file)]?.includes(i));
 const physical=['mechanical','manufacturing'].includes(id);
 const gum=['mechanical','manufacturing','products'].includes(id);
 const unitNames={clinical:'Clinical chemistry',length:'Length',mass:'Mass',pressure:'Pressure',volume:'Volume',force:'Force & torque',prefix:'SI prefixes',concentration:'Concentration'};
@@ -135,13 +135,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  equipment:['Report timer verification','min'],
  'metrilite-unit-converter':['Reference mass','kg → g'],
  uncertainty:['Archived quality records','MB-QA'],
- audit:['Microbiology testing','MB-QA'],
+ audit:['Microbiology','MB-QA'],
  'medical-audit':['Clinical microbiology','MB-MED'],
  dashboard:['Amended reports','MB-QA']
  };
  if(contexts[page]){
  const line=document.createElement('p');
- for(const text of ['Example data','Microbiology testing',...contexts[page]]){
+ for(const text of ['Example data','Microbiology',...contexts[page]]){
  if(line.childNodes.length)line.append(' · ');
  const span=document.createElement('span');span.textContent=text;line.append(span)
  }

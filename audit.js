@@ -5,9 +5,9 @@ const legacy=["7.7.1", "7.7.2", "7.7.3", "7.10.1", "7.10.2", "7.10.3", "8.7.1", 
 if(globalThis.MLSector?.id==="microbiology"){
  for(const row of items)row[4]="MB-QA · "+(/equipment|calibrat|asset|intermediate check/i.test(row[1])?"MB-T01":/amend|replac|report|release/i.test(row[1])?"MB-024-R1":/proficiency|comparis/i.test(row[1])?"MB-PT-04":/uncertainty/i.test(row[1])?"MB-QA-03":"MB-"+row[0])+" · "+row[4];
  }
-const samples={"Testing laboratory": "Trace a reported result to the method revision, raw data and review.", "Calibration and metrology": "Trace a calibration certificate to the reference standard and intermediate checks.", "Food and agriculture": "Sample a food matrix batch with recovery controls and a matching comparison round.", "Chemical and environmental": "Follow a water result through a blank excursion and the release decision.", "Manufacturing and materials": "Trace a tensile test to machine checks and the affected production lot.", "Consumer products": "Trace one product report to sample identity, applicable test method and control records.", "Microbiology testing": "Check the report ID, review date, authorized signatory and amendment history."};
+const samples={"Testing laboratory": "Trace a reported result to the method revision, raw data and review.", "Calibration and metrology": "Trace a calibration certificate to the reference standard and intermediate checks.", "Food and agriculture": "Sample a food matrix batch with recovery controls and a matching comparison round.", "Chemical and environmental": "Follow a water result through a blank excursion and the release decision.", "Manufacturing and materials": "Trace a tensile test to machine checks and the affected production lot.", "Consumer products": "Trace one product report to sample identity, applicable test method and control records.", "Microbiology": "Check the report ID, review date, authorized signatory and amendment history."};
 if(globalThis.MLSector?.id==='petroleum'){
- samples['Petroleum testing']='Trace the oil density report to its temperature record, instrument certificate and approval.';
+ samples['Petroleum']='Trace the oil density report to its temperature record, instrument certificate and approval.';
  for(const row of items){
  const code=/equipment|calibrat|traceab|intermediate check/i.test(row[1])?'PET-D01 · PET-C01':/proficiency|comparis/i.test(row[1])?'PET-PT-01':/uncertainty/i.test(row[1])?'PET-U01':/method|verification/i.test(row[1])?'PET-M01 · ISO 12185:2024':'PET-024';
  row[4]=code+' · '+row[4];
@@ -189,6 +189,8 @@ function snapshot(){
  return {schema:newSchema,activeClause:items[cursor][0],meta:Object.fromEntries(meta.map(k=>[k,$(k).value])),role,section,worksheets:books.map((rows,m)=>({role:roles[m],records:items.map(([clause],j)=>({clause,...rows[j]}))}))};
 }
 function restore(d){
+ // Migrate the previous field label only on imported audit metadata.
+ if(typeof d?.meta?.sectorExample==='string')d.meta.sectorExample=d.meta.sectorExample.replace(/^(Microbiology|Petroleum) testing$/,'$1');
  if(!meta.every(k=>typeof d.meta[k]==="string")||!Object.hasOwn(samples,d.meta.sectorExample))throw Error();
  const date=v=>!v||(/^\d{4}-\d\d-\d\d$/.test(v)&&new Date(v).toISOString().slice(0,10)===v);
  if(!date(d.meta.auditDate))throw Error();
