@@ -1,6 +1,7 @@
 (()=>{
-const id=new URLSearchParams(location.search).get('sector');
+const id=new URLSearchParams(location.search).get('sector')||(/\/microbiology(?:\.html)?$/.test(location.pathname)?'microbiology':null);
 const profiles={
+ microbiology:['Microbiology testing','microbiology audit medical-audit','mass volume prefix',[9],['Report turnaround','Record review','h'],{audit:[6],'medical-audit':[2]}],
  clinical:['Medical & Clinical','dilution standards calibration validation limits materials medical-audit','clinical concentration mass volume pressure prefix',[1],['Glucose control','Enzymatic assay','mmol/L'],{'medical-audit':'*'}],
  mechanical:['Mechanical & Metrology','calibration audit','length pressure force mass volume prefix',[2,3],['Gauge block length','Comparator measurement','mm'],{audit:[1]}],
  food:['Food & Agriculture','dilution materials standards chemistry mobile-phase calibration validation limits audit food-audit','concentration mass volume length pressure prefix',[7],['Residue in flour','LC–MS/MS','µg/kg'],{audit:[2],'food-audit':'*'}],
@@ -15,7 +16,9 @@ const pages=new Set(('tools workspace documents-library guides uncertainty-guide
 if(units.includes('concentration'))pages.add('concentration-guide');
 const key=u=>u.split(/[?#]/)[0].replace(/\.html$/,'');
 const allows=u=>pages.has(key(u));
+if(id==='microbiology')pages.delete('documents-library');
 function route(u){
+ if(id==='microbiology'&&key(u)==='documents-library')u='microbiology.html#documents';
  if(!/^[a-z-]+\.html(?:[?#]|$)/.test(u)||key(u)==='index')return u;
  if(!allows(u))return null;
  const url=new URL(u,'https://local.invalid/');
@@ -69,7 +72,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('main').replaceChildren();const p=document.createElement('p');p.textContent='This page is outside '+name+'. Choose your sector tools above or open All tools.';$('main').append(p);
  }else{
  document.title=name+' · '+document.title;
- $('#search').placeholder='Search '+name;
+ $('#search').placeholder=id==='microbiology'?'Search this sector':'Search '+name;
  if(page.endsWith('audit')||page==='dashboard'){
  const crumb=$('a[href="tools.html#quality"]');if(crumb){crumb.href='tools.html#checklists';crumb.textContent='Audit checklists'}
  }
@@ -108,6 +111,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(units[0]!=='concentration'){history.length=0;first.click()}
  }
  if(page==='workspace')$('#preferred').closest('label').hidden=true;
+ }
+ if(id==='microbiology'){
+ for(const link of document.querySelectorAll('a[href^="documents-library.html"]'))link.textContent='Microbiology quality review';
+ if(page==='dashboard')$('main h1 + p').textContent=copy.dashboard[1];
  }
  scan(document.body);document.documentElement.classList.remove('sectorLoading');
  new MutationObserver(records=>{for(const r of records)if(r.type==='attributes'){if(r.target.matches('a[href]'))fix(r.target)}else r.addedNodes.forEach(scan)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});

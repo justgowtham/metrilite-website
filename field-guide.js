@@ -20,3 +20,8 @@ const fieldRefs={
  nord:["Nordtest NT TR 537 ed. 4","https://www.nordtest.info/wp/wp-content/uploads/2017/11/NT_TR_537_edition4_English_Handbook_for_calculation_of_measurement_uncertainty_in_environmental_laboratories.pdf"],
  ich:["ICH Q2(R2)","https://database.ich.org/sites/default/files/ICH_Q2(R2)_Guideline_2023_1130.pdf"]
 };
+
+if(globalThis.MLSector?.id==='microbiology'){
+fieldRefs.micro=['ISO 19036:2019','https://www.iso.org/standard/71899.html'];
+uncertaintyGuide.push(['Microbiology testing','ISO 19036:2019','Quantitative food microbiology only.',['micro'],'either']);
+}
