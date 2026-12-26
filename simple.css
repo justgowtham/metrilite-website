@@ -12,6 +12,6 @@
 #work .part select{font-size:14px}
 #source{color:var(--accent);overflow-wrap:anywhere}
 #work .outputs>div:not(.result-value){margin:4px 0}
-#work .outputs{position:static}
+#work .outputs{position:relative;overflow:hidden;isolation:isolate;min-width:0}
 @media(min-width:861px){#work .outputs{position:sticky}}
 @media(max-width:480px){#work .part .group{grid-template-columns:1fr}}

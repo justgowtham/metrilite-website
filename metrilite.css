@@ -214,3 +214,11 @@ body.dark:has(.directory){--surface:#14223f;--tint:#192e52;--accent:#a1c3ff;--ed
 .calc main .tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .calc main :is(.result-value,output,td,bdi),.calc main input[type=number]{font-variant-numeric:lining-nums tabular-nums}
+
+/* Keep clipboard data and focus inside the calculator. */
+.calc main :is(input:not([type=checkbox],[type=radio]),textarea,select){min-inline-size:0;max-inline-size:100%;box-sizing:border-box;scroll-margin-block:110px 28px}
+.calc main textarea{overflow:auto;overflow-wrap:anywhere;tab-size:4;font-variant-numeric:tabular-nums}
+.calc main :is(.outputs,.result,.card-body,.group,.controls,.pastebar)>*{min-inline-size:0}
+.calc main :is(.outputs,.result,.notice,.result-value,.result-sub){overflow-wrap:anywhere}
+.calc main .plotwrap{max-inline-size:100%;overflow-x:auto}
+@media(max-width:860px){.calc main :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px}}

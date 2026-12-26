@@ -149,6 +149,8 @@
   if(mode==="gum")add("",r.parts.length+" active sources · Blank rows excluded");
   if(r.uBias!==undefined)add("","u(bias) = "+fmt(r.uBias)+" %");
   add("","Coverage factor k = "+r.k);
+  if(mode==="one"||mode==="many")add("notice","NT TR 537 §6.1 · ≥ 5 "+({"en": "Independent series per CRM", "ar": "سلاسل مستقلة لكل مادة مرجعية معتمدة", "nl": "Onafhankelijke reeksen per CRM", "es": "Series independientes por MRC", "pt-BR": "Séries independentes por MRC", "fr": "Séries indépendantes par MRC", "zh-Hans": "每种有证标准物质的独立分析批次", "de": "Unabhängige Serien je CRM", "it": "Serie indipendenti per CRM", "pl": "Niezależne serie na CRM", "te": "ప్రతి CRMకి స్వతంత్ర శ్రేణులు", "hi": "प्रति CRM स्वतंत्र शृंखलाएँ", "ml": "ഓരോ CRM നും സ്വതന്ത്ര പരമ്പരകൾ", "ta": "ஒவ்வொரு CRM க்கும் தனித்த தொடர்கள்"}[document.documentElement.lang]||"Independent series per CRM"));
+  if(mode==="lab")add("notice","NT TR 537 §7 · u꜀ ≈ sR");
   $("rows").replaceChildren();
   const svg=$("plot");svg.replaceChildren();
   function draw(tag,attr,text){
@@ -174,7 +176,7 @@
  for(const [key,ext] of [['ux','xlsx'],['uw','docx']])$(key).onclick=async()=>{
  if(!record)return;
  const r={...record,test:$('utest').value,id:$('uid').value};
- try{(await import('./budget-office.js?v=620')).save(r,ext)}catch(e){console.error(e);alert('⚠ '+e.message)}
+ try{(await import('./budget-office.js?v=670')).save(r,ext)}catch(e){console.error(e);alert('⚠ '+e.message)}
  };
  for(const type of ["csv" ,"json","svg"])$(type).onclick=()=>{
   if(!record)return;

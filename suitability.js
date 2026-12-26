@@ -23,14 +23,15 @@ const tests={
  factor:['Factor','F = cactual / cnominal',['cactual (mol/L)','cnominal (mol/L)'],[.0997,.1],(a,b)=>a/b],
  bias:['Bias','100 × (x − xref) / |xref|',['x','xref'],[20.2,20],(a,b)=>100*(a-b)/Math.abs(b),'%']
 }
+tests.internal=['IS · Carryover','100 × Ablank,IS / Aref,IS',['Ablank,IS','Aref,IS'],[3,100],(a,b)=>100*a/b,'%']
 const chrom='precision resolution plates shape retention selectivity sn rrt ratio drift blank',common='precision ratio drift blank bias'
-const groups={'LC / UHPLC':[chrom,621],'GC':[chrom,621],IC:[chrom,1065],CE:['precision resolution plates sn ratio drift',1053],'TLC / HPTLC':['rf precision ratio',621],'LC–MS / GC–MS':['mass power '+common+' sn resolution',736],'UV–Vis':['lambda absorb '+common,857],'FTIR':['wave precision ratio drift',854],AAS:[common,852],'Titration':['factor precision bias drift',541]}
+const groups={'HPLC / UHPLC':[chrom,621],'GC':[chrom,621],IC:[chrom,1065],CE:['precision resolution plates sn ratio drift',1053],'TLC / HPTLC':['rf precision ratio',621],'LC–MS / GC–MS':['mass power '+common+' sn resolution',736],'UV–Vis':['lambda absorb '+common,857],'FTIR':['wave precision ratio drift',854],AAS:[common,852],'Titration':['factor precision bias drift',541]}
 const docs={621:'M99380_80201_01',1065:'M897_01_01',1053:'M859_04_01',736:'M99525_02_01',857:'M3209_04_01',854:'M3208_04_01',852:'M6959_03_01',541:'M99300_02_01'}
 const names=Object.keys(groups).filter(x=>!({petroleum:['CE','TLC / HPTLC'],clinical:['Titration','TLC / HPTLC'],manufacturing:['CE'],products:['CE']})[scope]?.includes(x))
 let tech,key,fields
 const saved=new Map()
 function stash(){
- if(fields)saved.set(tech+'/'+key,{values:fields.map(x=>x.value),lo:l.value,hi:h.value,rule:rule.value,demo:demoLimit,hidden:$('demo').hidden})
+ if(fields)saved.set(tech+'/'+key,{values:fields.map(x=>x.validity.badInput?'?':x.value),comma:$('decimal67').checked,hidden:$('demo').hidden})
 }
 function tabs(id,items,select,label){
  const box=$(id);box.replaceChildren()
@@ -39,9 +40,7 @@ function tabs(id,items,select,label){
  if(!i)b.click()})
 }
 const dictionary={"en": ["Formula & interpretation", "Illustrative limits only. Use the approved method for real results.", "Acceptance rule", "Calculate only", "Range", "Enter the required limit.", "Replicate readings. Divide the sample standard deviation by the absolute mean. Lower RSD means less relative scatter.", "Enter retention times in order and peak widths at half height. Higher values mean better separation.", "Use retention time and width at half height. Higher N indicates a narrower peak relative to its retention time.", "At 5% height, measure the full width and the distance from the leading edge to the apex projection. A value of 1 indicates symmetry.", "Subtract the hold-up time from the retention time and divide by the hold-up time.", "Compare adjusted retention times. A value near 1 means little selectivity.", "H is peak height. Use peak-to-peak noise from the method’s baseline interval.", "Divide the peak retention time by that of the reference peak, without adjustment.", "Express the response as a percentage of the reference response.", "Compare the final response with the initial response. A negative sign indicates a decrease.", "Express the blank response after the high sample as a percentage of the specified reference response.", "Positive error means the measured mass-to-charge ratio exceeds the reference.", "Divide the mass-to-charge ratio by the peak width at half height. Higher values indicate greater resolving power.", "Subtract the reference wavelength from the observed wavelength.", "Subtract the reference wavenumber from the observed wavenumber.", "Subtract the reference absorbance from the observed absorbance.", "Measure from the origin to the spot centre and to the solvent front. The ratio is between 0 and 1.", "Divide the actual concentration by the nominal concentration. A value of 1 means they agree.", "Express the signed difference from the reference as a percentage of its absolute value."], "ar": ["الصيغة والتفسير", "الحدود توضيحية فقط. استخدم الطريقة المعتمدة للنتائج الفعلية.", "قاعدة القبول", "الحساب فقط", "نطاق", "أدخل الحد المطلوب.", "أدخل القراءات المكررة. اقسم الانحراف المعياري للعينة على القيمة المطلقة للمتوسط. انخفاض RSD يعني تشتتًا نسبيًا أقل.", "أدخل أزمنة الاحتجاز بالترتيب وعرض كل قمة عند نصف ارتفاعها. القيمة الأعلى تعني فصلًا أفضل.", "استخدم زمن الاحتجاز وعرض القمة عند نصف ارتفاعها. ارتفاع N يشير إلى قمة أضيق بالنسبة لزمن احتجازها.", "عند 5٪ من الارتفاع قِس العرض الكامل والمسافة من الحافة الأمامية إلى مسقط القمة. القيمة 1 تعني التناظر.", "اطرح زمن المرور دون احتجاز من زمن الاحتجاز واقسم الفرق على زمن المرور دون احتجاز.", "قارن أزمنة الاحتجاز المعدّلة. الاقتراب من 1 يدل على انتقائية ضعيفة.", "H ارتفاع القمة. استخدم فرق الضوضاء بين أعلى وأدنى إشارة خلال فترة خط الأساس المحددة بالطريقة.", "اقسم زمن احتجاز القمة على زمن احتجاز القمة المرجعية دون تعديل.", "عبّر عن الاستجابة كنسبة مئوية من الاستجابة المرجعية.", "قارن الاستجابة النهائية بالأولى. الإشارة السالبة تعني انخفاضًا.", "عبّر عن استجابة العينة الفارغة بعد العينة عالية التركيز كنسبة مئوية من الاستجابة المرجعية المحددة.", "الخطأ الموجب يعني أن نسبة الكتلة إلى الشحنة المقاسة أعلى من المرجع.", "اقسم نسبة الكتلة إلى الشحنة على عرض القمة عند نصف ارتفاعها. القيمة الأعلى تدل على قدرة فصل أكبر.", "اطرح الطول الموجي المرجعي من المقاس.", "اطرح العدد الموجي المرجعي من المقاس.", "اطرح الامتصاصية المرجعية من المقاسة.", "قِس من نقطة البداية إلى مركز البقعة وإلى جبهة المذيب. النسبة بين 0 و1.", "اقسم التركيز الفعلي على الاسمي. القيمة 1 تعني التطابق.", "عبّر عن الفرق بإشارته كنسبة مئوية من القيمة المطلقة للمرجع."], "nl": ["Formule en uitleg", "Voorbeeldgrenzen. Gebruik de goedgekeurde methode voor echte resultaten.", "Acceptatieregel", "Alleen berekenen", "Bereik", "Voer de vereiste grens in.", "Deel de steekproefstandaardafwijking door het absolute gemiddelde. Een lagere RSD betekent minder relatieve spreiding.", "Voer retentietijden in volgorde en breedtes op halve hoogte in. Hoger betekent betere scheiding.", "Gebruik retentietijd en breedte op halve hoogte. Een hogere N betekent een relatief smallere piek.", "Meet op 5% hoogte de totale breedte en de afstand van de voorzijde tot de projectie van de top. 1 betekent symmetrie.", "Trek de dode tijd af van de retentietijd en deel door de dode tijd.", "Vergelijk gecorrigeerde retentietijden. Dicht bij 1 betekent weinig selectiviteit.", "H is de piekhoogte. Gebruik piek-tot-piekruis in het voorgeschreven basislijninterval.", "Deel de ongecorrigeerde retentietijd door die van de referentiepiek.", "Respons als percentage van de referentierespons.", "Vergelijk eind- en beginrespons. Negatief betekent afname.", "Blancorespons na het hoge monster als percentage van de referentierespons.", "Een positieve fout betekent een hogere gemeten massa-ladingverhouding dan de referentie.", "Deel de massa-ladingverhouding door de piekbreedte op halve hoogte. Hoger betekent meer onderscheidend vermogen.", "Gemeten golflengte min referentiegolflengte.", "Gemeten golfgetal min referentiegolfgetal.", "Gemeten absorbantie min referentieabsorbantie.", "Meet vanaf de start tot het midden van de vlek en het oplosmiddelfront. Verhouding van 0 tot 1.", "Deel de werkelijke door de nominale concentratie. 1 betekent overeenstemming.", "Verschil met teken als percentage van de absolute referentiewaarde."], "es": ["Fórmula e interpretación", "Límites ilustrativos. Use el método aprobado para resultados reales.", "Criterio de aceptación", "Solo calcular", "Intervalo", "Introduzca el límite requerido.", "Divida la desviación estándar muestral por la media absoluta. Una RSD menor indica menor dispersión relativa.", "Introduzca los tiempos de retención en orden y las anchuras a media altura. Un valor mayor indica mejor separación.", "Use el tiempo de retención y la anchura a media altura. Mayor N indica un pico relativamente más estrecho.", "Al 5 % de altura mida la anchura total y la distancia del borde anterior a la proyección del ápice. 1 indica simetría.", "Reste el tiempo muerto del tiempo de retención y divida por el tiempo muerto.", "Compare tiempos de retención ajustados. Cerca de 1 hay poca selectividad.", "H es la altura del pico. Use el ruido pico a pico del intervalo de línea base del método.", "Divida el tiempo de retención sin ajustar por el del pico de referencia.", "Respuesta como porcentaje de la respuesta de referencia.", "Compare la respuesta final con la inicial. Un signo negativo indica descenso.", "Respuesta del blanco tras la muestra concentrada como porcentaje de la referencia.", "Un error positivo indica una relación masa/carga medida superior a la referencia.", "Divida la relación masa/carga por la anchura a media altura. Un valor alto indica mayor poder de resolución.", "Longitud de onda observada menos la de referencia.", "Número de onda observado menos el de referencia.", "Absorbancia observada menos la de referencia.", "Mida desde el origen al centro de la mancha y al frente del disolvente. Razón entre 0 y 1.", "Divida la concentración real por la nominal. 1 indica concordancia.", "Diferencia con signo como porcentaje del valor absoluto de referencia."], "pt-BR": ["Fórmula e interpretação", "Limites ilustrativos. Use o método aprovado para resultados reais.", "Critério de aceitação", "Apenas calcular", "Intervalo", "Insira o limite necessário.", "Divida o desvio padrão amostral pela média em módulo. Menor RSD indica menor dispersão relativa.", "Insira os tempos de retenção em ordem e as larguras à meia altura. Maior valor indica melhor separação.", "Use o tempo de retenção e a largura à meia altura. Maior N indica pico relativamente mais estreito.", "A 5% da altura meça a largura total e a distância da borda anterior à projeção do ápice. 1 indica simetria.", "Subtraia o tempo morto do tempo de retenção e divida pelo tempo morto.", "Compare tempos de retenção ajustados. Próximo de 1 indica pouca seletividade.", "H é a altura do pico. Use o ruído pico a pico no intervalo da linha de base do método.", "Divida o tempo de retenção sem ajuste pelo do pico de referência.", "Resposta como porcentagem da resposta de referência.", "Compare a resposta final com a inicial. Sinal negativo indica queda.", "Resposta do branco após a amostra concentrada como porcentagem da referência.", "Erro positivo indica razão massa/carga medida acima da referência.", "Divida a razão massa/carga pela largura à meia altura. Maior valor indica maior poder de resolução.", "Comprimento de onda observado menos o de referência.", "Número de onda observado menos o de referência.", "Absorbância observada menos a de referência.", "Meça da origem ao centro da mancha e à frente do solvente. Razão entre 0 e 1.", "Divida a concentração real pela nominal. 1 indica concordância.", "Diferença com sinal como porcentagem do valor absoluto da referência."], "fr": ["Formule et interprétation", "Limites indicatives. Pour les résultats réels, appliquez la méthode approuvée.", "Critère d’acceptation", "Calcul seul", "Intervalle", "Saisissez la limite requise.", "Divisez l’écart-type de l’échantillon par la valeur absolue de la moyenne. Un RSD faible indique une faible dispersion relative.", "Entrez les temps de rétention dans l’ordre et les largeurs à mi-hauteur. Une valeur élevée indique une meilleure séparation.", "Utilisez le temps de rétention et la largeur à mi-hauteur. Un N élevé indique un pic relativement fin.", "À 5 % de hauteur, mesurez la largeur totale et la distance du bord avant à la projection du sommet. 1 indique la symétrie.", "Soustrayez le temps mort du temps de rétention et divisez par le temps mort.", "Comparez les temps de rétention ajustés. Près de 1, la sélectivité est faible.", "H est la hauteur du pic. Utilisez le bruit crête à crête sur l’intervalle de ligne de base prescrit.", "Divisez le temps de rétention non ajusté par celui du pic de référence.", "Réponse en pourcentage de la réponse de référence.", "Comparez les réponses finale et initiale. Un signe négatif indique une baisse.", "Réponse du blanc après l’échantillon concentré en pourcentage de la référence.", "Une erreur positive indique un rapport masse/charge supérieur à la référence.", "Divisez le rapport masse/charge par la largeur à mi-hauteur. Une valeur élevée indique un meilleur pouvoir de résolution.", "Longueur d’onde observée moins la référence.", "Nombre d’onde observé moins la référence.", "Absorbance observée moins la référence.", "Mesurez depuis l’origine jusqu’au centre de la tache et au front du solvant. Rapport entre 0 et 1.", "Divisez la concentration réelle par la concentration nominale. 1 indique la concordance.", "Écart signé en pourcentage de la valeur absolue de référence."], "zh-Hans": ["公式与解释", "限值仅作示例。实际结果请采用已批准的方法。", "验收规则", "仅计算", "范围", "请输入所需限值。", "样本标准差除以均值的绝对值。RSD 越小，相对离散程度越低。", "依次输入保留时间和半高峰宽。数值越大，分离越好。", "使用保留时间和半高峰宽。N 越大，峰相对越窄。", "在峰高的 5% 处测量全宽和前沿到峰顶投影的距离。1 表示对称。", "从保留时间中减去死时间，再除以死时间。", "比较调整保留时间。越接近 1，选择性越低。", "H 为峰高。使用方法规定基线区间内的峰峰噪声。", "未调整保留时间除以参照峰的保留时间。", "响应值占参照响应值的百分比。", "比较最终与初始响应。负值表示下降。", "高浓度样品后的空白响应占指定参照响应的百分比。", "正误差表示实测质荷比高于参照值。", "质荷比除以半高峰宽。数值越大，分辨本领越高。", "实测波长减去参照波长。", "实测波数减去参照波数。", "实测吸光度减去参照吸光度。", "从原点量至斑点中心和溶剂前沿。比值在 0 至 1 之间。", "实际浓度除以标称浓度。1 表示一致。", "带符号的差值占参照值绝对值的百分比。"], "de": ["Formel und Interpretation", "Beispielgrenzen. Für reale Ergebnisse gilt das freigegebene Verfahren.", "Akzeptanzregel", "Nur berechnen", "Bereich", "Erforderlichen Grenzwert eingeben.", "Stichprobenstandardabweichung durch den Betrag des Mittelwerts teilen. Kleinere RSD bedeutet geringere relative Streuung.", "Retentionszeiten der Reihe nach und Halbwertsbreiten eingeben. Höhere Werte bedeuten bessere Trennung.", "Retentionszeit und Halbwertsbreite verwenden. Höheres N bedeutet einen relativ schmaleren Peak.", "Bei 5 % Höhe Gesamtbreite und Abstand von der Vorderkante zur Projektion der Spitze messen. 1 bedeutet Symmetrie.", "Totzeit von der Retentionszeit abziehen und durch die Totzeit teilen.", "Reduzierte Retentionszeiten vergleichen. Nahe 1 ist die Selektivität gering.", "H ist die Peakhöhe. Spitze-Spitze-Rauschen im vorgeschriebenen Basislinienintervall verwenden.", "Unkorrigierte Retentionszeit durch die des Referenzpeaks teilen.", "Signal in Prozent des Referenzsignals.", "Endsignal mit Anfangssignal vergleichen. Negativ bedeutet Abnahme.", "Blindsignal nach der konzentrierten Probe in Prozent des Referenzsignals.", "Positiver Fehler bedeutet ein höheres gemessenes Masse-Ladungs-Verhältnis als der Referenzwert.", "Masse-Ladungs-Verhältnis durch Halbwertsbreite teilen. Höher bedeutet besseres Auflösungsvermögen.", "Gemessene Wellenlänge minus Referenzwert.", "Gemessene Wellenzahl minus Referenzwert.", "Gemessene Absorbanz minus Referenzwert.", "Ab Start bis Fleckmitte und Laufmittelfront messen. Verhältnis zwischen 0 und 1.", "Istkonzentration durch Nennkonzentration teilen. 1 bedeutet Übereinstimmung.", "Vorzeichenbehaftete Differenz in Prozent des absoluten Referenzwerts."], "it": ["Formula e interpretazione", "Limiti illustrativi. Per i risultati reali usare il metodo approvato.", "Criterio di accettazione", "Solo calcolo", "Intervallo", "Inserire il limite richiesto.", "Dividere la deviazione standard campionaria per il valore assoluto della media. Una RSD minore indica minore dispersione relativa.", "Inserire i tempi di ritenzione in ordine e le larghezze a metà altezza. Valori maggiori indicano migliore separazione.", "Usare tempo di ritenzione e larghezza a metà altezza. N maggiore indica un picco relativamente più stretto.", "Al 5% dell’altezza misurare la larghezza totale e la distanza dal bordo anteriore alla proiezione dell’apice. 1 indica simmetria.", "Sottrarre il tempo morto dal tempo di ritenzione e dividere per il tempo morto.", "Confrontare i tempi di ritenzione corretti. Vicino a 1 la selettività è bassa.", "H è l’altezza del picco. Usare il rumore picco-picco nell’intervallo di linea di base prescritto.", "Dividere il tempo di ritenzione non corretto per quello del picco di riferimento.", "Risposta in percentuale del riferimento.", "Confrontare risposta finale e iniziale. Il segno negativo indica diminuzione.", "Risposta del bianco dopo il campione concentrato in percentuale del riferimento.", "Errore positivo indica un rapporto massa/carica superiore al riferimento.", "Dividere il rapporto massa/carica per la larghezza a metà altezza. Valori maggiori indicano maggiore potere risolutivo.", "Lunghezza d’onda osservata meno il riferimento.", "Numero d’onda osservato meno il riferimento.", "Assorbanza osservata meno il riferimento.", "Misurare dall’origine al centro della macchia e al fronte del solvente. Rapporto fra 0 e 1.", "Dividere la concentrazione effettiva per quella nominale. 1 indica concordanza.", "Differenza con segno in percentuale del valore assoluto del riferimento."], "pl": ["Wzór i interpretacja", "Limity przykładowe. Dla rzeczywistych wyników stosuj zatwierdzoną metodę.", "Kryterium akceptacji", "Tylko obliczenia", "Zakres", "Podaj wymagany limit.", "Podziel odchylenie standardowe próby przez moduł średniej. Mniejsze RSD oznacza mniejszy rozrzut względny.", "Wprowadź kolejno czasy retencji i szerokości w połowie wysokości. Większa wartość oznacza lepsze rozdzielenie.", "Użyj czasu retencji i szerokości w połowie wysokości. Większe N oznacza względnie węższy pik.", "Na 5% wysokości zmierz pełną szerokość i odległość od przedniej krawędzi do rzutu wierzchołka. 1 oznacza symetrię.", "Od czasu retencji odejmij czas martwy i podziel przez czas martwy.", "Porównaj skorygowane czasy retencji. Blisko 1 selektywność jest mała.", "H to wysokość piku. Użyj amplitudy międzyszczytowej szumu w zadanym odcinku linii podstawowej.", "Podziel nieskorygowany czas retencji przez czas piku odniesienia.", "Odpowiedź jako procent odpowiedzi odniesienia.", "Porównaj odpowiedź końcową z początkową. Znak ujemny oznacza spadek.", "Sygnał ślepej próby po stężonej próbce jako procent sygnału odniesienia.", "Dodatni błąd oznacza stosunek masy do ładunku większy od odniesienia.", "Podziel stosunek masy do ładunku przez szerokość połówkową. Większa wartość oznacza większą zdolność rozdzielczą.", "Zmierzona długość fali minus wartość odniesienia.", "Zmierzona liczba falowa minus wartość odniesienia.", "Zmierzona absorbancja minus wartość odniesienia.", "Mierz od startu do środka plamki i czoła rozpuszczalnika. Stosunek od 0 do 1.", "Podziel rzeczywiste stężenie przez nominalne. 1 oznacza zgodność.", "Różnica ze znakiem jako procent modułu wartości odniesienia."], "te": ["సూత్రం మరియు వివరణ", "ఇవి ఉదాహరణ పరిమితులు మాత్రమే. వాస్తవ ఫలితాలకు ఆమోదించిన పద్ధతిని వాడండి.", "ఆమోద నియమం", "గణన మాత్రమే", "పరిధి", "అవసరమైన పరిమితి నమోదు చేయండి.", "నమూనా ప్రామాణిక విచలనాన్ని సగటు నిరపేక్ష విలువతో భాగించండి. తక్కువ RSD అంటే తక్కువ సాపేక్ష వ్యాప్తి.", "నిలుపుదల సమయాలను క్రమంలో, శిఖరాల సగం ఎత్తులో వెడల్పులను నమోదు చేయండి. ఎక్కువ విలువ మెరుగైన విభజనను సూచిస్తుంది.", "నిలుపుదల సమయం, సగం ఎత్తులో వెడల్పు వాడండి. N ఎక్కువైతే శిఖరం సాపేక్షంగా సన్నగా ఉంటుంది.", "5% ఎత్తులో పూర్తి వెడల్పు, ముందు అంచు నుంచి శిఖరాగ్రం కిందివరకు దూరం కొలవండి. 1 అంటే సమమితి.", "నిలుపుదల సమయం నుంచి మృత సమయాన్ని తీసి మృత సమయంతో భాగించండి.", "సవరించిన నిలుపుదల సమయాలను పోల్చండి. 1కి దగ్గరగా ఉంటే ఎంపిక సామర్థ్యం తక్కువ.", "H శిఖరం ఎత్తు. పద్ధతిలో పేర్కొన్న బేస్‌లైన్ భాగంలో గరిష్ఠ, కనిష్ఠ శబ్దాల తేడా వాడండి.", "సవరించని నిలుపుదల సమయాన్ని సూచన శిఖర సమయంతో భాగించండి.", "సూచన స్పందనలో శాతంగా స్పందన.", "చివరి స్పందనను మొదటిదానితో పోల్చండి. రుణ విలువ తగ్గుదలను సూచిస్తుంది.", "అధిక గాఢత నమూనా తర్వాత బ్లాంక్ స్పందనను సూచన స్పందనలో శాతంగా చూపుతుంది.", "ధన లోపం అంటే కొలిచిన ద్రవ్యరాశి, ఆవేశ నిష్పత్తి సూచన కంటే ఎక్కువ.", "ద్రవ్యరాశి, ఆవేశ నిష్పత్తిని సగం ఎత్తులో వెడల్పుతో భాగించండి. ఎక్కువైతే విభజన సామర్థ్యం ఎక్కువ.", "కొలిచిన తరంగదైర్ఘ్యం నుంచి సూచన విలువ తీసివేయండి.", "కొలిచిన తరంగ సంఖ్య నుంచి సూచన విలువ తీసివేయండి.", "కొలిచిన శోషణ నుంచి సూచన విలువ తీసివేయండి.", "ప్రారంభం నుంచి మచ్చ మధ్యకు, ద్రావకం ముందు అంచుకు దూరాలు కొలవండి. నిష్పత్తి 0 నుంచి 1 వరకు.", "వాస్తవ గాఢతను నామమాత్ర గాఢతతో భాగించండి. 1 అంటే సమానం.", "గుర్తుతో సహా తేడాను సూచన నిరపేక్ష విలువలో శాతంగా చూపుతుంది."], "hi": ["सूत्र और अर्थ", "सीमाएँ केवल उदाहरण हैं। वास्तविक परिणामों के लिए अनुमोदित विधि अपनाएँ।", "स्वीकृति नियम", "केवल गणना", "परास", "आवश्यक सीमा दर्ज करें।", "नमूने के मानक विचलन को माध्य के निरपेक्ष मान से भाग दें। कम RSD का अर्थ कम सापेक्ष फैलाव है।", "प्रतिधारण समय क्रम से और आधी ऊँचाई पर शिखरों की चौड़ाई दर्ज करें। अधिक मान बेहतर पृथक्करण दर्शाता है।", "प्रतिधारण समय और आधी ऊँचाई की चौड़ाई लें। बड़ा N अपेक्षाकृत संकरा शिखर दर्शाता है।", "5% ऊँचाई पर पूरी चौड़ाई और अगले किनारे से शीर्ष के प्रक्षेप तक की दूरी मापें। 1 सममिति दर्शाता है।", "प्रतिधारण समय से मृत समय घटाकर मृत समय से भाग दें।", "समायोजित प्रतिधारण समयों की तुलना करें। 1 के पास चयनात्मकता कम है।", "H शिखर की ऊँचाई है। विधि में तय आधार रेखा खंड का शिखर से शिखर शोर लें।", "बिना सुधार के प्रतिधारण समय को संदर्भ शिखर के समय से भाग दें।", "संदर्भ प्रतिक्रिया के प्रतिशत में प्रतिक्रिया।", "अंतिम प्रतिक्रिया की तुलना प्रारंभिक से करें। ऋणात्मक चिह्न कमी दर्शाता है।", "उच्च सांद्रता वाले नमूने के बाद ब्लैंक की प्रतिक्रिया संदर्भ के प्रतिशत में।", "धनात्मक त्रुटि का अर्थ है मापा गया द्रव्यमान-आवेश अनुपात संदर्भ से अधिक है।", "द्रव्यमान-आवेश अनुपात को आधी ऊँचाई की चौड़ाई से भाग दें। अधिक मान बेहतर विभेदन शक्ति दर्शाता है।", "मापी गई तरंगदैर्घ्य से संदर्भ मान घटाएँ।", "मापी गई तरंग संख्या से संदर्भ मान घटाएँ।", "मापे गए अवशोषण से संदर्भ मान घटाएँ।", "आरंभ से धब्बे के केंद्र और विलायक के अग्रभाग तक की दूरी मापें। अनुपात 0 से 1 तक है।", "वास्तविक सांद्रता को नाममात्र सांद्रता से भाग दें। 1 का अर्थ समानता है।", "चिह्न सहित अंतर को संदर्भ के निरपेक्ष मान के प्रतिशत में व्यक्त करें।"], "ml": ["സൂത്രവും അർത്ഥവും", "പരിധികൾ ഉദാഹരണങ്ങൾ മാത്രം. യഥാർത്ഥ ഫലങ്ങൾക്ക് അംഗീകരിച്ച രീതി ഉപയോഗിക്കുക.", "സ്വീകാര്യതാ നിയമം", "കണക്കു മാത്രം", "പരിധി", "ആവശ്യമായ പരിധി നൽകുക.", "സാമ്പിളിന്റെ സ്റ്റാൻഡേർഡ് ഡീവിയേഷനെ ശരാശരിയുടെ കേവല മൂല്യം കൊണ്ട് ഹരിക്കുക. കുറഞ്ഞ RSD കുറഞ്ഞ ആപേക്ഷിക വ്യതിയാനം സൂചിപ്പിക്കുന്നു.", "നിലനിർത്തൽ സമയങ്ങൾ ക്രമത്തിലും പകുതി ഉയരത്തിലെ പീക്ക് വീതികളും നൽകുക. ഉയർന്ന മൂല്യം മികച്ച വേർതിരിവാണ്.", "നിലനിർത്തൽ സമയവും പകുതി ഉയരത്തിലെ വീതിയും ഉപയോഗിക്കുക. ഉയർന്ന N താരതമ്യേന ഇടുങ്ങിയ പീക്ക് സൂചിപ്പിക്കുന്നു.", "5% ഉയരത്തിൽ ആകെ വീതിയും മുൻവക്കിൽ നിന്ന് ശിഖരത്തിന്റെ ലംബപ്രക്ഷേപം വരെയുള്ള ദൂരവും അളക്കുക. 1 സമമിതി സൂചിപ്പിക്കുന്നു.", "നിലനിർത്തൽ സമയത്തിൽ നിന്ന് ഡെഡ് ടൈം കുറച്ച് ഡെഡ് ടൈം കൊണ്ട് ഹരിക്കുക.", "ക്രമീകരിച്ച നിലനിർത്തൽ സമയങ്ങൾ താരതമ്യം ചെയ്യുക. 1 ന് അടുത്താണെങ്കിൽ തിരഞ്ഞെടുക്കൽ ശേഷി കുറവാണ്.", "H പീക്കിന്റെ ഉയരം. നിർദിഷ്ട ബേസ്‌ലൈൻ ഭാഗത്തെ പരമാവധി, കുറഞ്ഞ നോയ്‌സ് മൂല്യങ്ങളുടെ വ്യത്യാസം ഉപയോഗിക്കുക.", "തിരുത്താത്ത നിലനിർത്തൽ സമയത്തെ റഫറൻസ് പീക്കിന്റെ സമയം കൊണ്ട് ഹരിക്കുക.", "റഫറൻസ് പ്രതികരണത്തിന്റെ ശതമാനമായി പ്രതികരണം.", "അവസാന പ്രതികരണം ആദ്യത്തേതുമായി താരതമ്യം ചെയ്യുക. നെഗറ്റീവ് മൂല്യം കുറവ് സൂചിപ്പിക്കുന്നു.", "കൂടിയ സാന്ദ്രതയുള്ള സാമ്പിളിനു ശേഷമുള്ള ബ്ലാങ്ക് പ്രതികരണം റഫറൻസിന്റെ ശതമാനമായി.", "പോസിറ്റീവ് പിശക് അളന്ന മാസ് ചാർജ് അനുപാതം റഫറൻസിനേക്കാൾ കൂടുതലാണെന്ന് സൂചിപ്പിക്കുന്നു.", "മാസ് ചാർജ് അനുപാതത്തെ പകുതി ഉയരത്തിലെ വീതി കൊണ്ട് ഹരിക്കുക. ഉയർന്ന മൂല്യം മികച്ച വിഭേദനശേഷിയാണ്.", "അളന്ന തരംഗദൈർഘ്യത്തിൽ നിന്ന് റഫറൻസ് കുറയ്ക്കുക.", "അളന്ന തരംഗസംഖ്യയിൽ നിന്ന് റഫറൻസ് കുറയ്ക്കുക.", "അളന്ന ആഗിരണത്തിൽ നിന്ന് റഫറൻസ് കുറയ്ക്കുക.", "തുടക്കം മുതൽ പാടിന്റെ മധ്യം വരെയും ലായകത്തിന്റെ മുൻവക്കു വരെയും അളക്കുക. അനുപാതം 0 മുതൽ 1 വരെ.", "യഥാർത്ഥ സാന്ദ്രതയെ നാമമാത്ര സാന്ദ്രത കൊണ്ട് ഹരിക്കുക. 1 തുല്യത സൂചിപ്പിക്കുന്നു.", "ചിഹ്നം ഉൾപ്പെട്ട വ്യത്യാസം റഫറൻസിന്റെ കേവല മൂല്യത്തിന്റെ ശതമാനമായി കാണിക്കുക."], "ta": ["சூத்திரமும் விளக்கமும்", "வரம்புகள் எடுத்துக்காட்டுக்கு மட்டுமே. உண்மையான முடிவுகளுக்கு அங்கீகரிக்கப்பட்ட முறையைப் பயன்படுத்தவும்.", "ஏற்பு விதி", "கணக்கீடு மட்டும்", "வரம்பு", "தேவையான வரம்பை உள்ளிடவும்.", "மாதிரியின் திட்ட விலக்கத்தைச் சராசரியின் தனிமதிப்பால் வகுக்கவும். குறைந்த RSD குறைந்த சார்புச் சிதறலைக் குறிக்கும்.", "தக்கவைப்பு நேரங்களை வரிசையாகவும் அரை உயரத்தில் உச்சங்களின் அகலங்களையும் உள்ளிடவும். அதிக மதிப்பு சிறந்த பிரிப்பைக் குறிக்கும்.", "தக்கவைப்பு நேரத்தையும் அரை உயர அகலத்தையும் பயன்படுத்தவும். அதிக N ஒப்பீட்டளவில் குறுகிய உச்சத்தைக் குறிக்கும்.", "5% உயரத்தில் முழு அகலத்தையும் முன்விளிம்பிலிருந்து உச்சியின் செங்குத்துப் புள்ளி வரையிலான தூரத்தையும் அளக்கவும். 1 சமச்சீரைக் குறிக்கும்.", "தக்கவைப்பு நேரத்திலிருந்து தங்காத நேரத்தைக் கழித்து தங்காத நேரத்தால் வகுக்கவும்.", "திருத்திய தக்கவைப்பு நேரங்களை ஒப்பிடவும். 1க்கு அருகில் தேர்வுத்திறன் குறைவு.", "H உச்சத்தின் உயரம். குறிப்பிட்ட அடிக்கோட்டுப் பகுதியில் இரைச்சலின் அதிகபட்ச, குறைந்தபட்ச வேறுபாட்டைப் பயன்படுத்தவும்.", "திருத்தப்படாத தக்கவைப்பு நேரத்தைக் குறிப்பீட்டு உச்சத்தின் நேரத்தால் வகுக்கவும்.", "குறிப்பீட்டு பதிலின் சதவீதமாகப் பதில்.", "இறுதிப் பதிலை ஆரம்பப் பதிலுடன் ஒப்பிடவும். எதிர்மறை மதிப்பு குறைவைக் குறிக்கும்.", "அதிகச் செறிவு மாதிரிக்குப் பின் வெற்று மாதிரியின் பதில் குறிப்பீட்டின் சதவீதமாக.", "நேர்மப் பிழை என்றால் அளந்த நிறை மின்னூட்ட விகிதம் குறிப்பீட்டை விட அதிகம்.", "நிறை மின்னூட்ட விகிதத்தை அரை உயர அகலத்தால் வகுக்கவும். அதிக மதிப்பு சிறந்த பிரித்தறியும் திறனைக் குறிக்கும்.", "அளந்த அலைநீளத்திலிருந்து குறிப்பீட்டைக் கழிக்கவும்.", "அளந்த அலை எண்ணிலிருந்து குறிப்பீட்டைக் கழிக்கவும்.", "அளந்த உறிஞ்சுதிறனிலிருந்து குறிப்பீட்டைக் கழிக்கவும்.", "தொடக்கத்திலிருந்து புள்ளியின் மையத்திற்கும் கரைப்பானின் முனைக்கும் அளக்கவும். விகிதம் 0 முதல் 1 வரை.", "உண்மைச் செறிவைப் பெயரளவு செறிவால் வகுக்கவும். 1 சமத்தைக் குறிக்கும்.", "குறியுடன் கூடிய வேறுபாட்டைக் குறிப்பீட்டின் தனிமதிப்பில் சதவீதமாகக் காட்டவும்."]}
-const limits={precision:[null,2],resolution:[1.5,null],plates:[2000,null],shape:[.8,1.8],retention:[2,10],selectivity:[1.05,null],sn:[10,null],rrt:[.9,1.1],ratio:[95,105],drift:[-2,2],blank:[null,.2],mass:[-5,5],power:[15000,null],lambda:[-1,1],wave:[-2,2],absorb:[-.01,.01],rf:[.5,.7],factor:[.98,1.02],bias:[-5,5]}
-const rule=$('rule'),l=$('lower'),h=$('upper')
-let demoLimit=false
+const copy65={"en": ["Monograph specific", "No universal limit", "Standard solution · assay peak", "Impurity at the reporting threshold", "Bioanalysis · blank after ULOQ relative to analyte at LLOQ", "Reference comparison only. Check the current monograph and its exceptions before release.", "Export all checks", "Not assessed", "Check the current edition", "Assay only · n = injections · B = upper assay specification (%) − 100", "Report details", "Test method", "Record ID"], "ar": ["حسب الدستور الخاص بالمادة", "لا حد موحد", "المحلول القياسي · قمة تقدير المحتوى", "الشائبة عند حد الإبلاغ", "التحليل الحيوي · استجابة العينة الفارغة بعد ULOQ نسبةً إلى استجابة المادة عند LLOQ", "للمقارنة المرجعية فقط. راجع النص الدستوري الحالي واستثناءاته قبل الاعتماد.", "تصدير جميع الفحوص", "لم يُقيّم", "راجع الإصدار الحالي", "تقدير المحتوى فقط · n عدد الحقن · B الحد الأعلى للمحتوى (%) ناقص 100", "تفاصيل التقرير", "طريقة الاختبار", "معرّف السجل"], "nl": ["Volgens monografie", "Geen universele grens", "Standaardoplossing · gehaltepiek", "Onzuiverheid bij de rapportagegrens", "Bioanalyse · blanco na ULOQ ten opzichte van analiet bij LLOQ", "Alleen ter vergelijking. Controleer de actuele monografie en uitzonderingen voor vrijgave.", "Alle controles exporteren", "Niet beoordeeld", "Controleer de actuele editie", "Alleen gehalte · n = injecties · B = bovengrens gehalte (%) − 100", "Rapportgegevens", "Testmethode", "Registratienummer"], "es": ["Según la monografía", "Sin límite universal", "Solución patrón · pico de valoración", "Impureza en el umbral de notificación", "Bioanálisis · blanco tras ULOQ respecto al analito en LLOQ", "Solo comparación. Revise la monografía vigente y sus excepciones antes de aprobar.", "Exportar todos los controles", "Sin evaluar", "Verifique la edición vigente", "Solo valoración · n = inyecciones · B = límite superior de contenido (%) − 100", "Detalles del informe", "Método de ensayo", "ID del registro"], "pt-BR": ["Conforme a monografia", "Sem limite universal", "Solução padrão · pico de teor", "Impureza no limite de notificação", "Bioanálise · branco após ULOQ em relação ao analito no LLOQ", "Apenas comparação. Confira a monografia vigente e suas exceções antes da liberação.", "Exportar todas as verificações", "Não avaliado", "Confira a edição vigente", "Somente teor · n = injeções · B = limite superior de teor (%) − 100", "Detalhes do relatório", "Método de ensaio", "ID do registro"], "fr": ["Selon la monographie", "Pas de limite universelle", "Solution étalon · pic du dosage", "Impureté au seuil de déclaration", "Bioanalyse · blanc après ULOQ rapporté à l’analyte à la LLOQ", "Comparaison indicative. Vérifiez la monographie en vigueur et ses exceptions avant validation.", "Exporter tous les contrôles", "Non évalué", "Vérifiez l’édition en vigueur", "Dosage seul · n = injections · B = limite supérieure de teneur (%) − 100", "Détails du rapport", "Méthode d’essai", "Identifiant du dossier"], "zh-Hans": ["依各论规定", "无统一限值", "对照溶液 · 含量测定峰", "报告阈值处的杂质", "生物分析 · ULOQ 后空白响应相对于 LLOQ 分析物响应", "仅供对照。放行前请核对现行各论及例外情况。", "导出全部检查", "未评估", "请核对现行版本", "仅限含量测定 · n 为进样次数 · B 为含量上限 (%) − 100", "报告详情", "检测方法", "记录编号"], "de": ["Monographieabhängig", "Kein allgemeiner Grenzwert", "Standardlösung · Gehaltspeak", "Verunreinigung an der Berichtsgrenze", "Bioanalytik · Blindwert nach ULOQ bezogen auf Analyt an der LLOQ", "Nur zum Vergleich. Vor Freigabe aktuelle Monographie und Ausnahmen prüfen.", "Alle Prüfungen exportieren", "Nicht bewertet", "Aktuelle Ausgabe prüfen", "Nur Gehalt · n = Injektionen · B = obere Gehaltsgrenze (%) − 100", "Berichtsdetails", "Prüfverfahren", "Datensatz-ID"], "it": ["Secondo la monografia", "Nessun limite universale", "Soluzione standard · picco del dosaggio", "Impurezza alla soglia di segnalazione", "Bioanalisi · bianco dopo ULOQ rispetto all’analita a LLOQ", "Solo confronto. Verificare la monografia vigente e le eccezioni prima del rilascio.", "Esporta tutti i controlli", "Non valutato", "Verificare l’edizione vigente", "Solo dosaggio · n = iniezioni · B = limite superiore del titolo (%) − 100", "Dettagli del rapporto", "Metodo di prova", "ID del record"], "pl": ["Według monografii", "Brak uniwersalnej granicy", "Roztwór wzorcowy · pik oznaczenia zawartości", "Zanieczyszczenie na progu raportowania", "Bioanaliza · próba ślepa po ULOQ względem analitu przy LLOQ", "Tylko porównanie. Przed zatwierdzeniem sprawdź aktualną monografię i wyjątki.", "Eksportuj wszystkie kontrole", "Nie oceniono", "Sprawdź aktualne wydanie", "Tylko zawartość · n = wstrzyknięcia · B = górna granica zawartości (%) − 100", "Szczegóły raportu", "Metoda badania", "ID wpisu"], "te": ["మోనోగ్రాఫ్ ఆధారంగా", "సార్వత్రిక పరిమితి లేదు", "ప్రమాణ ద్రావణం · అసే శిఖరం", "నివేదన పరిమితి వద్ద మలినం", "జీవ విశ్లేషణ · ULOQ తర్వాత బ్లాంక్ స్పందనను LLOQ వద్ద విశ్లేష్య స్పందనతో పోల్చండి", "పోలిక కోసం మాత్రమే. ఆమోదానికి ముందు ప్రస్తుత మోనోగ్రాఫ్, మినహాయింపులు తనిఖీ చేయండి.", "అన్ని తనిఖీలను ఎగుమతి చేయండి", "అంచనా వేయలేదు", "ప్రస్తుత సంచిక చూడండి", "అసే మాత్రమే · n = ఇంజెక్షన్లు · B = అసే గరిష్ఠ పరిమితి (%) − 100", "నివేదిక వివరాలు", "పరీక్షా పద్ధతి", "రికార్డు ID"], "hi": ["मोनोग्राफ के अनुसार", "कोई सार्वभौमिक सीमा नहीं", "मानक विलयन · आमापन शिखर", "रिपोर्टिंग सीमा पर अशुद्धि", "जैवविश्लेषण · ULOQ के बाद ब्लैंक और LLOQ पर विश्लेष्य की प्रतिक्रिया का अनुपात", "केवल तुलना। अनुमोदन से पहले वर्तमान मोनोग्राफ और अपवाद जाँचें।", "सभी जाँच निर्यात करें", "मूल्यांकन नहीं हुआ", "वर्तमान संस्करण जाँचें", "केवल आमापन · n = इंजेक्शन · B = ऊपरी आमापन सीमा (%) − 100", "रिपोर्ट विवरण", "परीक्षण विधि", "रिकॉर्ड आईडी"], "ml": ["മോണോഗ്രാഫ് അനുസരിച്ച്", "പൊതുവായ പരിധിയില്ല", "സ്റ്റാൻഡേർഡ് ലായനി · അസേ പീക്ക്", "റിപ്പോർട്ടിങ് പരിധിയിലെ അശുദ്ധി", "ജൈവവിശകലനം · ULOQ കഴിഞ്ഞുള്ള ബ്ലാങ്ക് പ്രതികരണം LLOQ ലെ വിശകല്യവുമായി താരതമ്യം ചെയ്യുക", "താരതമ്യത്തിന് മാത്രം. അംഗീകാരത്തിനു മുമ്പ് നിലവിലെ മോണോഗ്രാഫും ഒഴിവുകളും പരിശോധിക്കുക.", "എല്ലാ പരിശോധനകളും എക്സ്പോർട്ട് ചെയ്യുക", "വിലയിരുത്തിയിട്ടില്ല", "നിലവിലെ പതിപ്പ് പരിശോധിക്കുക", "അസേ മാത്രം · n = ഇൻജക്ഷനുകൾ · B = ഉയർന്ന അസേ പരിധി (%) − 100", "റിപ്പോർട്ട് വിവരങ്ങൾ", "പരിശോധനാ രീതി", "രേഖയുടെ ഐഡി"], "ta": ["தனிக்குறிப்பின்படி", "பொதுவான வரம்பு இல்லை", "தரக் கரைசல் · அளவீட்டு உச்சம்", "அறிக்கையிடும் வரம்பில் உள்ள மாசு", "உயிரியல் பகுப்பாய்வு · ULOQ பின் வெற்று மாதிரியின் பதிலை LLOQ பகுப்பொருள் பதிலுடன் ஒப்பிடவும்", "ஒப்பீட்டுக்கு மட்டும். அனுமதிக்கும் முன் தற்போதைய தனிக்குறிப்பையும் விதிவிலக்குகளையும் சரிபார்க்கவும்.", "எல்லாச் சோதனைகளையும் ஏற்றுமதி செய்க", "மதிப்பிடவில்லை", "தற்போதைய பதிப்பைச் சரிபார்க்கவும்", "அளவீடு மட்டும் · n = ஊசிகள் · B = அளவீட்டு உச்சவரம்பு (%) − 100", "அறிக்கை விவரங்கள்", "சோதனை முறை", "பதிவு எண்"]}
 function words(){
  const lang=document.documentElement.lang
  return dictionary[lang]||dictionary.en
@@ -56,35 +55,27 @@ function bindHelp(){
  if(d&&d.id.startsWith('mlDesc')&&d.textContent!==s)d.textContent=s
  }
  const time=tech==='CE'?31:2
- const labels={precision:[1],resolution:[time,time,3,3],plates:[time,3],shape:[4,5],retention:[2,6],selectivity:[6,2,2],sn:[7,8],rrt:[2,9],ratio:[10,11],drift:[12,13],blank:[14,11],mass:[15,16],power:[15,17],lambda:[15,16],wave:[15,16],absorb:[15,16],rf:[21,22],factor:[23,24],bias:[15,16]}
+ const labels={precision:[1],resolution:[time,time,3,3],plates:[time,3],shape:[4,5],retention:[2,6],selectivity:[6,2,2],sn:[7,8],rrt:[2,9],ratio:[10,11],drift:[12,13],internal:[14,11],blank:[14,11],mass:[15,16],power:[15,17],lambda:[15,16],wave:[15,16],absorb:[15,16],rf:[21,22],factor:[23,24],bias:[15,16]}
  const measure={lambda:t[18],wave:t[19],absorb:t[20],mass:'m/z',power:'m/z',bias:t[25]}[key]
  const unit={lambda:'nm',wave:'cm⁻¹',rf:'mm',factor:'mol/L',resolution:'min',shape:'min',selectivity:'min',plates:'min',retention:'min',rrt:'min'}[key]
  const sample=tests[key][3],outUnit=tests[key][5]||''
  fields.forEach((el,i)=>{
  const peak=key==='resolution'?1+i%2:key==='selectivity'?i:0
- const terms=[peak?t[29]+' '+peak:'',measure,t[labels[key][i]]].filter(Boolean)
+ const terms=[key==='internal'?'IS':key==='blank'&&menu.value==='ICH'&&canM10(tech)?(i?'LLOQ':'UL0Q'.replace('0','O')):'',peak?t[29]+' '+peak:'',measure,t[labels[key][i]]].filter(Boolean)
  const example=String(sample[i]).replaceAll('\n',' · ')+(unit?' '+unit:'')
  put(el,(key==='precision'?t[1]:t[0]+' — '+terms.join(' · '))+'\n'+t[30]+'  ⁦'+example+'⁩')
  })
- put(rule,t[26])
- for(const [el,j,op] of [[l,27,'≥'],[h,28,'≤']])put(el,t[0]+' — '+t[j]+(outUnit?' ('+outUnit+')':'')+' · '+$('ruleLabel').textContent+' ⁦(x '+op+' …)⁩')
 }
 
 function localize(){
+ refresh66()
  const w=words(),text=(el,s)=>{if(el.textContent!==s)el.textContent=s}
- for(const [id,i] of Object.entries({explainLabel:0,caution:1,ruleLabel:2,none:3,range:4}))text($(id),w[i])
+ text($('explainLabel'),w[0])
  if(!key)return
- const msg=w[6+Object.keys(tests).indexOf(key)]
+ const msg=key==='internal'?words67()[2]:key==='plates'&&tech==='CE'?hints64[document.documentElement.lang]?.[31]+' · N = 5.54 (tₘ / w½)²':w[6+Object.keys(tests).indexOf(key)]
  text($('explain'),msg)
  bindHelp()
- for(const id of ['min','max'])text($(id),globalThis.mlText?.(id==='min'?'Minimum':'Maximum')||$(id==='min'?'lowLabel':'highLabel').textContent)
- if($('decision').dataset.need)text($('decision'),w[5])
-}
-function show(){
- const type=rule.value
- l.parentElement.hidden=!['min','range'].includes(type);h.parentElement.hidden=!['max','range'].includes(type)
- $('bounds').classList.toggle('single',type!=='range')
- $('caution').hidden=!demoLimit
+ calc()
 }
 function pretty(x){return String(+x.toFixed(3)||(x?+x.toPrecision(4):0))}
 function steps(v,z){
@@ -94,38 +85,152 @@ function steps(v,z){
  return 'n = '+v.length+'   ·   x̄ ≈ '+pretty(m)+'   ·   s ≈ '+pretty(s)+'\ns = √[Σ(xᵢ − x̄)² / (n − 1)]\nRSD ≈ 100 × '+(+s.toPrecision(7))+' / '+(+Math.abs(m).toPrecision(7))+' ≈ '+pretty(z)+' %'
  }
  const div=a+' / '+b,diff=a+' − '+b
- return ({resolution:'1.18 × ('+b+' − '+a+') / ('+c+' + '+d+')',plates:'5.54 × ('+div+')²',shape:a+' / (2 × '+b+')',retention:'('+diff+') / '+b,selectivity:'('+c+' − '+a+') / ('+b+' − '+a+')',sn:'2 × '+div,rrt:div,ratio:'100 × '+div,drift:'100 × ('+b+' − '+a+') / |'+a+'|',blank:'100 × '+div,mass:'10⁶ × ('+diff+') / '+b,power:div,lambda:diff,wave:diff,absorb:diff,rf:div,factor:div,bias:'100 × ('+diff+') / |'+b+'|'})[key]+' ≈ '+pretty(z)+' '+(tests[key][5]||'')
+ return ({resolution:'1.18 × ('+b+' − '+a+') / ('+c+' + '+d+')',plates:'5.54 × ('+div+')²',shape:a+' / (2 × '+b+')',retention:'('+diff+') / '+b,selectivity:'('+c+' − '+a+') / ('+b+' − '+a+')',sn:'2 × '+div,rrt:div,ratio:'100 × '+div,drift:'100 × ('+b+' − '+a+') / |'+a+'|',internal:'100 × '+div,blank:'100 × '+div,mass:'10⁶ × ('+diff+') / '+b,power:div,lambda:diff,wave:diff,absorb:diff,rf:div,factor:div,bias:'100 × ('+diff+') / |'+b+'|'})[key]+' ≈ '+pretty(z)+' '+(tests[key][5]||'')
+}
+const lang65=()=>copy65[document.documentElement.lang]||copy65.en
+const precisionTable=[[2,.41,.59,.73,.85],[2.5,.52,.74,.92,1.06],[3,.62,.89,1.10,1.27]]
+const translations67={"en": ["I verified this criterion applies under the current method and edition.", "Active substance or excipient · 100% target · reference injections · no separate repeatability requirement", "Blank after ULOQ relative to internal standard response", "Select the assessment standard", "Review required"], "ar": ["تحققت من انطباق هذا المعيار وفق الطريقة والإصدار الحاليين.", "مادة فعالة أو سواغ · الهدف 100٪ · حقن مرجعية · لا يوجد شرط تكرارية منفصل", "استجابة العينة الفارغة بعد ULOQ نسبة إلى استجابة المعيار الداخلي", "اختر معيار التقييم", "تلزم المراجعة"], "nl": ["Ik heb de toepasbaarheid volgens de huidige methode en editie gecontroleerd.", "Werkzame stof of hulpstof · doel 100% · referentie-injecties · geen aparte herhaalbaarheidseis", "Blanco na ULOQ ten opzichte van de interne standaard", "Kies de beoordelingsnorm", "Beoordeling vereist"], "es": ["He verificado que este criterio se aplica según el método y la edición vigentes.", "Principio activo o excipiente · objetivo 100 % · inyecciones de referencia · sin otro requisito de repetibilidad", "Blanco tras ULOQ respecto al patrón interno", "Seleccione la norma de evaluación", "Requiere revisión"], "pt-BR": ["Confirmei a aplicabilidade deste critério conforme o método e a edição vigentes.", "Insumo ativo ou excipiente · alvo 100% · injeções de referência · sem outro requisito de repetibilidade", "Branco após ULOQ em relação ao padrão interno", "Selecione a norma de avaliação", "Revisão necessária"], "fr": ["J’ai vérifié que ce critère s’applique selon la méthode et l’édition en vigueur.", "Substance active ou excipient · cible 100 % · injections de référence · sans autre exigence de répétabilité", "Blanc après ULOQ par rapport à l’étalon interne", "Choisissez la norme d’évaluation", "Vérification requise"], "zh-Hans": ["我已核实此标准适用于现行方法和版本。", "活性成分或辅料 · 目标100% · 对照液进样 · 无其他重复性要求", "ULOQ 后空白响应相对于内标响应", "选择评估标准", "需要审核"], "de": ["Ich habe die Anwendbarkeit nach aktueller Methode und Ausgabe geprüft.", "Wirkstoff oder Hilfsstoff · Soll 100 % · Referenzinjektionen · keine gesonderte Wiederholbarkeitsvorgabe", "Blindwert nach ULOQ bezogen auf den internen Standard", "Prüfstandard wählen", "Prüfung erforderlich"], "it": ["Ho verificato l’applicabilità del criterio secondo il metodo e l’edizione vigenti.", "Principio attivo o eccipiente · obiettivo 100% · iniezioni di riferimento · nessun altro requisito di ripetibilità", "Bianco dopo ULOQ rispetto allo standard interno", "Seleziona la norma di valutazione", "Verifica necessaria"], "pl": ["Sprawdzono zastosowanie kryterium według aktualnej metody i wydania.", "Substancja czynna lub pomocnicza · cel 100% · wstrzyknięcia odniesienia · brak odrębnego wymogu powtarzalności", "Próba ślepa po ULOQ względem wzorca wewnętrznego", "Wybierz normę oceny", "Wymagana weryfikacja"], "te": ["ప్రస్తుత పద్ధతి, సంచిక ప్రకారం ఈ ప్రమాణం వర్తిస్తుందని తనిఖీ చేశాను.", "క్రియాశీల పదార్థం లేదా సహాయక పదార్థం · లక్ష్యం 100% · సూచన ఇంజెక్షన్లు · ప్రత్యేక పునరావృత నిబంధన లేదు", "అంతర్గత ప్రమాణంతో పోలిస్తే ULOQ తర్వాత బ్లాంక్ స్పందన", "మూల్యాంకన ప్రమాణాన్ని ఎంచుకోండి", "సమీక్ష అవసరం"], "hi": ["मैंने वर्तमान विधि और संस्करण में इस मानदंड की प्रासंगिकता जाँची है।", "सक्रिय पदार्थ या सहायक पदार्थ · लक्ष्य 100% · संदर्भ इंजेक्शन · अलग पुनरावृत्ति शर्त नहीं", "आंतरिक मानक के सापेक्ष ULOQ के बाद ब्लैंक प्रतिक्रिया", "मूल्यांकन मानक चुनें", "समीक्षा आवश्यक"], "ml": ["നിലവിലെ രീതിയിലും പതിപ്പിലും ഈ മാനദണ്ഡം ബാധകമാണെന്ന് പരിശോധിച്ചു.", "സജീവ ഘടകം അല്ലെങ്കിൽ സഹായക ഘടകം · ലക്ഷ്യം 100% · റഫറൻസ് ഇൻജക്ഷനുകൾ · പ്രത്യേക ആവർത്തന നിബന്ധനയില്ല", "ആന്തരിക മാനദണ്ഡവുമായി താരതമ്യം ചെയ്തുള്ള ULOQ ശേഷമുള്ള ബ്ലാങ്ക് പ്രതികരണം", "വിലയിരുത്തൽ മാനദണ്ഡം തിരഞ്ഞെടുക്കുക", "അവലോകനം ആവശ്യമാണ്"], "ta": ["தற்போதைய முறை மற்றும் பதிப்பில் இந்த விதி பொருந்துவதைச் சரிபார்த்தேன்.", "செயற்பொருள் அல்லது துணைப்பொருள் · இலக்கு 100% · குறிப்பீட்டு ஊசிகள் · தனி மீள்திறன் நிபந்தனை இல்லை", "உள் தரத்துடன் ஒப்பிட்ட ULOQ பிந்தைய வெற்று மாதிரி பதில்", "மதிப்பீட்டுத் தரநிலையைத் தேர்ந்தெடுக்கவும்", "மதிப்பாய்வு தேவை"]}
+const words67=()=>translations67[document.documentElement.lang]||translations67.en
+const verified=new Set()
+const canM10=t=>['HPLC / UHPLC','GC','LC–MS / GC–MS'].includes(t)
+const allKeys=t=>groups[t][0].split(' ').concat(canM10(t)&&menu.value==='ICH'?['internal']:[])
+function criterion(k,t,n,english){
+ const mode=menu.value,lc=['HPLC / UHPLC','GC'].includes(t)
+ const w=english?copy65.en:lang65(),msg=english?translations67.en:words67()
+ const ref=mode==='USP'?'USP 〈'+groups[t][1]+'〉':mode==='EP'?'Ph. Eur.'+(lc?' 2.2.46':''):'ICH Q14'
+ const id=[mode,t,k,k==='precision'?assay.value+'-'+n:''].join('/')
+ const general=scope=>({scope,rows:mode?[[ref,scope]]:[],comparison:null,label:null})
+ const fixed=(src,label,scope,limits)=>{
+ const confirmed=verified.has(id)
+ return {id,scope,comparison:confirmed?limits:null,rows:[[src,label]],label:confirmed?label:null,confirmed}
+ }
+ if(!mode)return general(msg[3])
+ if(mode==='ICH'){
+ if(canM10(t)&&k==='blank')return fixed('ICH M10 §3.2.6','≤ 20%',w[4],[null,20])
+ if(canM10(t)&&k==='internal')return fixed('ICH M10 §3.2.6','≤ 5%',msg[2],[null,5])
+ return general(w[1])
+ }
+ if(!lc)return general(w[0])
+ if(k==='shape')return fixed(ref,'0.8 ≤ Aₛ ≤ 1.8',w[2],[.8,1.8])
+ if(k==='sn')return fixed(ref,'S/N ≥ 10',w[3],[10,null])
+ if(k==='precision'){
+ const line=precisionTable.find(v=>String(v[0])===assay.value)
+ if(!line||n<3||n>6)return general(w[0]+' · 3 ≤ n ≤ 6 · B = 2 / 2.5 / 3 %')
+ const max=line[n-2]
+ return fixed(ref+(mode==='USP'?' · Table 2':' · 2.2.46-1'),'RSD ≤ '+max.toFixed(2)+'%',msg[1]+' · n = '+n+' · B = '+line[0]+'%', [null,max])
+ }
+ return general(w[0])
+}
+function verdict(x,[lo,hi]){
+ const y=Number(x.toFixed(Math.abs(x)>=10?13:14))
+ return (lo!=null&&y<lo)||(hi!=null&&y>hi)?'outside':'inside'
+}
+function assess(k,t,raw,example,mode=null){
+ let [name,formula,labels,ex,fn,unit='']=tests[k]
+ if(t==='CE'){labels=labels.map(a=>a.replace('tᴿ','tₘ'));formula=formula.replace('tᴿ','tₘ')}
+ if(k==='blank'&&menu.value==='ICH'&&canM10(t)){labels=['Blank after ULOQ','Analyte at LLOQ'];formula='100 × Ablank / ALLOQ'}
+ if(k==='rrt'&&mode)name='RRT (unadjusted)'
+ const res={k,name,formula,labels,unit,raw,example,values:[],state:'empty'}
+ if(raw.some(x=>x.trim())){
+ try{
+ if(raw.some(x=>!x.trim()))throw Error()
+ const v=k==='precision'?numericRows(raw[0],commaFor(t)):raw.map(Number)
+ if(!v.every(Number.isFinite)||(k==='precision'?v.length<2:!['absorb','drift','bias'].includes(k)&&v.some((x,j)=>x<0||(!x&&(j||!['rf','blank','internal','ratio','sn'].includes(k))))))throw Error()
+ const z=k==='precision'?fn(v):fn(...v)
+ if(!Number.isFinite(z))throw Error()
+ Object.assign(res,{values:v,z,state:'review'})
+ }catch{res.state='invalid'}
+ }
+ Object.assign(res,criterion(k,t,res.values.length,!!mode))
+ if(res.comparison&&res.z!==undefined)res.state=verdict(res.z,res.comparison)
+ return res
 }
 function calc(){
- const [name,formula,labels,example,fn,unit]=tests[key],out=$('decision')
- $('answer').textContent='—';$('answer').title='';$('worked').textContent='';$('comparison').textContent='';out.textContent='';out.removeAttribute('data-need');out.className=''
- const min=!l.parentElement.hidden,max=!h.parentElement.hidden,lo=min?l.valueAsNumber:-Infinity,hi=max?h.valueAsNumber:Infinity
- try{
- if(fields.some(x=>x.validity.badInput)||(min&&l.validity.badInput)||(max&&h.validity.badInput)||lo>hi)throw Error()
- if(fields.some(x=>!x.value.trim()))return
- const v=key==='precision'?numericRows(fields[0].value):fields.map(x=>x.valueAsNumber)
- if(key==='precision'?v.length<2:!['absorb','drift','bias'].includes(key)&&v.some((x,j)=>x<0||(!x&&(j||!['rf','blank','ratio','sn'].includes(key)))))throw Error()
- const z=key==='precision'?fn(v):fn(...v)
- if(!Number.isFinite(z))throw Error()
- $('answer').textContent=pretty(z)+' '+(unit||'');$('answer').title=String(z)
- $('worked').textContent=steps(v,z)
- if(!min&&!max)return
- if(Number.isNaN(lo)||Number.isNaN(hi)){out.dataset.need='1';out.textContent=words()[5];return}
- const tol=t=>Math.min(1e-12,16*Number.EPSILON*Math.max(Math.abs(z),Math.abs(t),...(['lambda','wave','absorb'].includes(key)?v.map(Math.abs):[0])))
- const fail=(min&&z<lo-tol(lo))||(max&&z>hi+tol(hi))
- const q=pretty(z)
- if((min&&(+q<lo)!==(z<lo-tol(lo)))||(max&&(+q>hi)!==(z>hi+tol(hi))))$('answer').textContent=String(z)+' '+(unit||'')
- $('comparison').textContent=(min&&max?lo+' ≤ x ≤ '+hi:min?'x ≥ '+lo:'x ≤ '+hi)+' '+(unit||'')
- out.textContent=fail?'Outside limits':'Within limits';out.className=fail?'outside':'inside'
- }catch{out.textContent='Check inputs'}
+ const r=assess(key,tech,fields.map(f=>f.validity.badInput?'?':f.value),!$('demo').hidden),w=lang65()
+ const out=$('decision'),z=r.z
+ $('confirm67').hidden=!r.id
+ $('confirmText67').textContent=words67()[0]
+ $('ok67').checked=!!r.confirmed
+ $('ok67').dataset.help=r.scope
+ $('ok67').onchange=()=>{if($('ok67').checked)verified.add(r.id);else verified.delete(r.id);calc()}
+ $('decimalBox67').hidden=key!=='precision'
+ $('formula').textContent=r.formula
+ $('decimal67').dataset.help='1,25 → 1.25 · Tab / Enter'
+ 
+ const hint=hints64[document.documentElement.lang]||hints64.en
+ $('methodText').dataset.help=hint[0]+' · '+w[11]+' · '+hint[30]+' SOP-012 Rev. 03'
+ $('idText').dataset.help=hint[0]+' · '+w[12]+' · '+hint[30]+' SST-001'
+ $('answer').textContent=z===undefined?'—':(r.state==='outside'&&r.comparison.includes(+pretty(z))?String(z):pretty(z))+' '+r.unit
+ $('answer').title=z===undefined?'':String(z)
+ $('answer').classList.toggle('fail65',r.state==='outside')
+ $('worked').textContent=z===undefined?'':steps(r.values,z)
+ $('comparison').textContent=r.label||''
+ out.className=r.state
+ out.textContent=({outside:'Outside limits',inside:'Within limits',invalid:'Check inputs',review:words67()[4],empty:''})[r.state]
+ $('scope65').textContent=r.scope
+ $('limits65').replaceChildren()
+ for(const [title,value] of r.rows){
+ const tr=document.createElement('div'),a=document.createElement('b'),b=document.createElement('span')
+ a.textContent=title;b.textContent=value;tr.append(a,b);$('limits65').append(tr)
+ if(r.state==='outside')b.className='fail65'
+ }
+ $('note65').textContent=w[5];$('export65').textContent=w[6]+' · '+tech
+ $('details65').textContent=w[10];$('method65').textContent=w[11];$('record65').textContent=w[12]
 }
 function reset(example=false){
- const [lo,hi]=limits[key]
- fields.forEach((x,i)=>x.value=example?tests[key][3][i]:'')
- rule.value=lo===null?'max':hi===null?'min':'range'
- l.value=example&&lo!==null?lo:'';h.value=example&&hi!==null?hi:''
- demoLimit=example;$('demo').hidden=!example;show();calc()
+ revoke67();$('decimal67').checked=false;fields.forEach((x,i)=>x.value=example?tests[key][3][i]:'')
+ $('demo').hidden=!example;calc()
 }
+const ids65=new Map()
+const labels66={"en": ["Choose export standard", "Only the selected standard will appear in the report."], "ar": ["اختر معيار التصدير", "سيظهر في التقرير المعيار المحدد فقط."], "nl": ["Kies de norm voor het rapport", "Alleen de gekozen norm verschijnt in het rapport."], "es": ["Elija la norma para exportar", "El informe solo incluirá la norma seleccionada."], "pt-BR": ["Escolha a norma para exportar", "O relatório incluirá apenas a norma selecionada."], "fr": ["Choisissez la norme du rapport", "Seule la norme choisie figurera dans le rapport."], "zh-Hans": ["选择导出标准", "报告仅包含所选标准。"], "de": ["Standard für den Export wählen", "Der Bericht enthält nur den gewählten Standard."], "it": ["Seleziona la norma da esportare", "Il rapporto includerà solo la norma selezionata."], "pl": ["Wybierz normę do eksportu", "Raport będzie zawierać tylko wybraną normę."], "te": ["నివేదికకు ప్రమాణాన్ని ఎంచుకోండి", "ఎంచుకున్న ప్రమాణం మాత్రమే నివేదికలో కనిపిస్తుంది."], "hi": ["निर्यात के लिए मानक चुनें", "रिपोर्ट में केवल चुना गया मानक दिखेगा।"], "ml": ["റിപ്പോർട്ടിനുള്ള മാനദണ്ഡം തിരഞ്ഞെടുക്കുക", "തിരഞ്ഞെടുത്ത മാനദണ്ഡം മാത്രമേ റിപ്പോർട്ടിൽ കാണൂ."], "ta": ["அறிக்கைக்கான தரநிலையைத் தேர்ந்தெடுக்கவும்", "தேர்ந்தெடுத்த தரநிலை மட்டுமே அறிக்கையில் இடம்பெறும்."]}
+const modes66={EP:'Ph. Eur. (EU)',USP:'USP',ICH:'ICH'}
+const chosen66=new Map()
+const menu=$('standard66'),assay=$('assay66')
+function refresh66(){
+ const lang=document.documentElement.lang,words=labels66[lang]||labels66.en
+ $('pick66').textContent=words67()[3]
+ $('basis66').textContent=lang65()[9]
+ $('noB66').textContent='— '+lang65()[7]
+ menu.dataset.help=words[1];assay.dataset.help=lang65()[9]
+ $('hint66').textContent=words[1]
+ const show=['USP','EP'].includes(menu.value)&&['HPLC / UHPLC','GC'].includes(tech)
+ $('assayBox66').hidden=!show
+ for(const ext of ['xlsx','docx'])$(ext).disabled=!modes66[menu.value]||$(ext).dataset.busy==='1'
+}
+function switch66(){
+ const prev=chosen66.get(tech)||['','']
+ menu.value=prev[0];assay.value=prev[1];refresh66()
+}
+function revoke67(){for(const id of verified)if(id.split('/').slice(1,-1).join('/')===tech+'/'+key)verified.delete(id)}
+menu.onchange=assay.onchange=e=>{
+ chosen66.set(tech,[menu.value,assay.value]);refresh66()
+ if(e.target===menu){
+ const prior=key;verified.clear()
+ const list=allKeys(tech)
+ tabs('checks',list,select,k=>tests[k][0])
+ if(list.includes(prior))$('checks').children[list.indexOf(prior)].click()
+ }else{verified.clear();calc()}
+}
+$('decimal67').onchange=()=>{revoke67();calc()}
+function commaFor(t){return t===tech&&key==='precision'?$('decimal67').checked:saved.get(t+'/precision')?.comma||false}
+function refs66(mode){
+ if(mode==='USP'&&groups[tech][1]===621)return [['USP–NF · 621','https://www.uspnf.com/']]
+ if(mode==='EP')return [['Ph. Eur. · EDQM','https://pheur.edqm.eu/'],...[...$('refs').querySelectorAll('a')].filter(a=>a.textContent.startsWith('EDQM')).map(a=>[a.textContent,a.href])]
+ return [...$('refs').querySelectorAll('a')].filter(a=>a.textContent.startsWith(mode+' ')).map(a=>[a.textContent,a.href])
+}
+async function export65(ext){
+ const mode=menu.value
+ if(!modes66[mode])return
+ stash()
+ const records=allKeys(tech).map(k=>{
+ const old=saved.get(tech+'/'+k)
+ return assess(k,tech,old?.values||tests[k][2].map(()=>''),!!old&&!old.hidden,mode)
+ })
+ const data={mode,standard:modes66[mode],tech,records,method:$('methodText').value,id:$('idText').value,sector:globalThis.MLSector?.name||'General',date:new Date().toISOString(),refs:refs66(mode)}
+ const button=$(ext);button.dataset.busy="1";refresh66()
+ try{await (await import('./suitability-office.js?v=670')).save(data,ext)}catch(err){console.error(err);alert('⚠ '+err.message)}finally{button.dataset.busy="";refresh66()}
+}
+for(const ext of ['xlsx','docx'])$(ext).onclick=()=>export65(ext)
 function select(k){
  for(const x of fields||[]){const desc=x.getAttribute('aria-describedby');if(desc?.startsWith('mlDesc'))$(desc)?.remove()}
  stash();key=k;const [name,formula,labels]=tests[k];$('formula').textContent=formula;$('metric').textContent=name;$('params').replaceChildren()
@@ -134,27 +239,18 @@ function select(k){
  x.dir='ltr';label.append(t,x);$('params').append(label);return x})
  const prev=saved.get(tech+'/'+key)
  if(!prev)reset()
- else{fields.forEach((x,i)=>x.value=prev.values[i]);l.value=prev.lo;h.value=prev.hi;rule.value=prev.rule;demoLimit=prev.demo;$('demo').hidden=prev.hidden;show();calc()}
+ else{$('decimal67').checked=prev.comma;fields.forEach((x,i)=>x.value=prev.values[i]);$('demo').hidden=prev.hidden;calc()}
  localize()
 }
 $('example').onclick=()=>reset(true);$('clear').onclick=()=>reset()
-document.querySelector('main').addEventListener('input',e=>{
- if(e.target===rule){l.value=h.value='';demoLimit=false}
- if(fields.includes(e.target)){
- if(demoLimit){l.value=h.value='';demoLimit=false}
- $('demo').hidden=true
- }
- if(demoLimit&&(e.target===l||e.target===h)){
- if(e.target===l)h.value='';else l.value=''
- demoLimit=false
- }
- show();calc()
-})
+$('params').addEventListener('input',()=>{revoke67();if(fields.every(f=>!f.value))$('demo').hidden=true;calc()})
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 window.addEventListener('load',localize)
 tabs('tech',names,x=>{
- stash();for(const x of fields||[]){const desc=x.getAttribute('aria-describedby');if(desc?.startsWith('mlDesc'))$(desc)?.remove()}fields=null;tech=x;const [keys,ref]=groups[x]
+ stash();for(const x of fields||[]){const desc=x.getAttribute('aria-describedby');if(desc?.startsWith('mlDesc'))$(desc)?.remove()}fields=null;if(tech)ids65.set(tech,[$('methodText').value,$('idText').value]);tech=x;switch66();[$('methodText').value,$('idText').value]=ids65.get(tech)||['',''];const [keys,ref]=groups[x]
  $('refs').innerHTML='<a target="_blank" rel="noopener" href="https://doi.usp.org/USPNF/USPNF_'+docs[ref]+'.html">USP 〈'+ref+'〉 ↗</a> · <a href="https://database.ich.org/sites/default/files/ICH_Q14_Guideline_2023_1116.pdf" target="_blank" rel="noopener">ICH Q14 ↗</a>'
- tabs('checks',keys.split(' '),select,k=>tests[k][0])
+ if(['HPLC / UHPLC','GC'].includes(x))$('refs').innerHTML+=' · <a href="https://www.edqm.eu/documents/52006/2567513/Module%2B3%2BImpurity%2BControl%2Bin%2Bthe%2BPhEur%2Bby%2BAurelie%2BBarth%2B%26%2BJ.%2BAcevska2026.pdf/f911c39c-c91c-7b9b-c1e0-d1dd6c30458d#page=16" target="_blank" rel="noopener">EDQM · Ph. Eur. 2.2.46 ↗</a>'
+ if(keys.includes('blank')&&x!=='IC'&&x!=='AAS'&&x!=='UV–Vis')$('refs').innerHTML+=' · <a href="https://database.ich.org/sites/default/files/M10_Guideline_Step4_2022_0524.pdf#page=14" target="_blank" rel="noopener">ICH M10 ↗</a>'
+ tabs('checks',allKeys(tech),select,k=>tests[k][0])
 },x=>x)
 })()
