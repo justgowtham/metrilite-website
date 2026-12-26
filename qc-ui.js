@@ -179,7 +179,7 @@ for(const type of ["csv","json","svg"])$(type).onclick=()=>{
 $('compare').onclick=()=>{$('patterns').open=true;$('patterns').scrollIntoView({block:'start'})};
 for(const ext of ['xlsx','docx'])$(ext).onclick=async()=>{
  const data=report;if(!data)return;
- try{(await import('./qc-office.js?v=610')).save(data,ext)}catch(e){console.error(e);alert('⚠ '+ext+' · '+e.message)}
+ try{(await import('./qc-office.js?v=680')).save(data,ext)}catch(e){console.error(e);alert('⚠ '+ext+' · '+e.message)}
 };
 if(globalThis.MLSector?.id==='clinical')mode(false);else update();
 })();

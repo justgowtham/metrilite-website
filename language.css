@@ -114,3 +114,8 @@ html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .searchArea.expanded,
 }
 }
 @media(min-width:900px){html:is(:lang(te),:lang(hi),:lang(ml),:lang(ta)) body .nav .searchArea{width:clamp(275px,30vw,360px)}}
+
+@media(max-width:480px){
+ html:is(:lang(ml),:lang(ta)) .quick .tile,html:is(:lang(ml),:lang(ta)) .quick .tile *{min-width:0;overflow-wrap:anywhere!important;white-space:normal}
+ html:lang(ml) main{overflow-wrap:anywhere}
+}
