@@ -16,6 +16,7 @@ const page=location.pathname.split('/').pop().replace(/\.html$/,'');
 const pages=new Set(('tools workspace documents-library guides uncertainty-guide privacy editorial contact metrilite-unit-converter statistics methods comparison outliers uncertainty decision type-a quality proficiency equipment volume-calibration dashboard '+extra).split(' '));
 if(!['mechanical','microbiology'].includes(id))pages.add('suitability');
 if(units.includes('concentration'))pages.add('concentration-guide');
+if(['clinical','chemical','food','products','petroleum'].includes(id))pages.add('backcalc');
 const key=u=>u.split(/[?#]/)[0].replace(/\.html$/,'');
 const allows=u=>pages.has(key(u));
 if(id==='microbiology'||id==='petroleum')pages.delete('documents-library');
