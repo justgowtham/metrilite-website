@@ -2,7 +2,16 @@
  const $=id=>document.getElementById(id);
  const titles={known:"Standard uncertainty of bias (%)",gum:"Name, code, magnitude, sensitivity, certificate k",one:"Bias, SD, n, reference u",many:"Bias, reference u",lab:"Relative sR",spike:"Recoveries, stock u, volume u"};
  let sample=null,fromExample=false;
- let view="top",precision="within",bias="one",record=null,mode;
+ $('toDecision').onclick=()=>{
+ if(!record)return;
+ const sector=globalThis.MLSector?.id||'';
+ const target=globalThis.MLSector?.route('decision.html')||'decision.html';
+ try{
+ sessionStorage.setItem('ml.decision.transfer',JSON.stringify({sector,time:Date.now(),u:record.expanded,relative:record.method!=='gum',unit:record.unit,example:record.example}));
+ location.assign(target+'#budget')
+ }catch{location.assign(target)}
+};
+let view="top" ,precision="within",bias="one",record=null,mode;
  const set=(id,x)=>$(id).value=x??"";
  const val=id=>$(id).valueAsNumber;
  const status=t=>$("source").textContent=t;

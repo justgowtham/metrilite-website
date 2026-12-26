@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f8fc">
+<title>Decision Rule and Guard Band Calculator | Metrilite</title>
+<meta name="description" content="Compare a measurement with one or two specification limits using expanded uncertainty, simple acceptance or a guard band.">
+<link rel="canonical" href="https://www.metrilite.com/decision">
+<meta property="og:title" content="Decision Rule and Guard Band Calculator | Metrilite">
+<meta property="og:description" content="Compare a measurement with one or two specification limits using expanded uncertainty, simple acceptance or a guard band.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.metrilite.com/decision">
+<meta property="og:site_name" content="Metrilite">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "url": "https://www.metrilite.com/decision", "name": "Decision Rule and Guard Band Calculator", "description": "Compare a measurement with one or two specification limits using expanded uncertainty, simple acceptance or a guard band.", "inLanguage": "en", "operatingSystem": "Any", "applicationCategory": "UtilitiesApplication"}</script>
+<link rel="stylesheet" href="metrilite.css?v=670"><link rel="stylesheet" href="field-help.css"><link rel="stylesheet" href="language.css?v=680"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Metrilite">
+<meta name="application-name" content="Metrilite">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+#decisionForm .pair70{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#decisionForm :is(label,.tab,.outputs){min-width:0;overflow-wrap:anywhere;white-space:normal}
+#decisionForm .tabs{flex-wrap:wrap}#decisionForm .tab{flex:1 1 145px}
+#decisionForm [hidden]{display:none!important}
+#decisionOut{gap:12px}#decisionOut .metric{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:10px}
+#decisionOut .metric bdi{font-weight:650;font-size:1.08rem;font-variant-numeric:tabular-nums}
+#decisionOut .decisionVerdict{font-weight:750;font-size:clamp(1.4rem,3vw,2rem);line-height:1.25}
+#decisionOut .decision-pass{color:#087447!important}#decisionOut .decision-fail{color:#c02f45!important}#decisionOut .decision-unclear{color:#965200!important}
+.dark #decisionOut .decision-pass{color:#54ecac!important}.dark #decisionOut .decision-fail{color:#ff9ca6!important}.dark #decisionOut .decision-unclear{color:#ffd077!important}
+@media(max-width:520px){#decisionForm .pair70{grid-template-columns:1fr;gap:0}}
+</style></head><body class="calc"><header class="nav"><div class="wrap navin">
+<a class="brand" href="index.html"><span class="logo"><i></i><i></i><i></i></span><span>Metrilite<small>Explore · Validate · Comply</small></span></a>
+<nav class="links" aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav><div class="navtools"><button class="theme compactSearch" id="openSearch" aria-label="Search" aria-controls="searchArea" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg></button><div class="searchArea" id="searchArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5"/></svg><input class="search" aria-controls="matches" aria-expanded="false" id="search" type="search" aria-label="Search tools and sectors" placeholder="Search tools or sectors…" autocomplete="off"><div class="matches" id="matches" hidden></div></div><button class="theme" id="theme" aria-label="Toggle dark mode">☾</button><button id="menu" aria-controls="mobile" aria-label="Navigation" aria-expanded="false" class="theme menuButton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav class="mobileMenu" id="mobile" hidden><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="index.html#sectors">Sectors</a><a href="index.html#resources">Resources</a><a href="index.html#about">About</a></nav></div></div></header><script src="theme.js?v=290"></script><script src="sector.js?v=700"></script><script src="navigation.js?v=700"></script><main><a class="eyebrow" href="tools.html#validation"><span class="dot"></span>Method validation &amp; uncertainty</a>
+<h1>Decision rule <span class="gradient">&amp; guard band</span></h1>
+<p>Use the rule agreed for this test. Limits are inclusive.</p>
+<div id="decisionForm">
+<div class="tabs">
+<button class="tab active" data-rule="interval" aria-pressed="true" data-help="Three outcomes · w = U">Three outcomes</button>
+<button class="tab" data-rule="binary" aria-pressed="false" data-help="Binary guard band · w = U">Binary guard band</button>
+<button class="tab" data-rule="simple" aria-pressed="false" data-help="Simple acceptance · w = 0">Simple acceptance</button>
+</div>
+<section class="card"><div class="card-body"><div>
+<label><span>Specification</span><select id="side" data-help="Specification"><option data-ml-original="" value="upper">Upper limit</option><option data-ml-original="" value="lower">Lower limit</option><option data-ml-original="" value="both">Two limits</option></select></label>
+<div class="pair70">
+<label><span>Measured result</span><input type="text" inputmode="decimal" id="reading" data-help="Measured result" placeholder="y"></label>
+<label><span>Unit (optional)</span><input type="text" id="measureUnit" maxlength="36" data-help="Unit (optional)"></label>
+</div>
+<div class="pair70">
+<label><span>Expanded uncertainty</span> <bdi data-local id="unitBasis"></bdi><input type="text" inputmode="decimal" id="expanded" data-help="Expanded uncertainty" placeholder="U"></label>
+<label><span>Basis</span><select id="basis" data-help="U = |y| × U% / 100"><option data-ml-original="" value="absolute">Absolute</option><option data-ml-original="" value="relative">Relative (%)</option></select></label>
+</div>
+<label id="lowBox" hidden><span>Lower limit</span><input type="text" inputmode="decimal" id="lower" data-help="Lower limit" placeholder="L"></label>
+<label id="highBox"><span>Upper limit</span><input type="text" inputmode="decimal" id="upper" data-help="Upper limit" placeholder="H"></label>
+<div class="controls"><button id="demo">Load example</button><button id="erase">Clear</button></div>
+<p id="transferNote" hidden>Imported U. Confirm the basis and units.</p><p id="exampleNote" hidden>Illustrative example · verify before use</p>
+</div><div class="outputs" id="decisionOut" aria-live="polite"></div></div>
+<details class="refs" open><summary>Decision rule</summary>
+<p>Use the rule agreed for this test. Limits are inclusive.</p>
+<p><b>Three outcomes</b> · <span>Pass if the full interval is inside. Fail if entirely outside. Otherwise inconclusive.</span></p>
+<p><b>Binary guard band</b> · <span>Pass only inside the acceptance interval. Otherwise fail.</span> <bdi dir="ltr">w = U</bdi></p>
+<p><b>Simple acceptance</b> · <span>Compare the result alone with the limits.</span> <bdi dir="ltr">w = 0</bdi></p>
+</details>
+<details class="refs"><summary>Formulas and interpretation</summary>
+<p dir="ltr">U = |y| × U% / 100</p>
+<p><span>Acceptance interval</span> · <bdi dir="ltr">L + w ≤ y ≤ H − w</bdi></p>
+<p><span>Lower limit</span> · <bdi dir="ltr">y ≥ L + w</bdi></p>
+<p><span>Upper limit</span> · <bdi dir="ltr">y ≤ H − w</bdi></p>
+</details>
+<details class="refs"><summary>International references</summary>
+<p><a href="https://www.iasonline.org/wp-content/uploads/2021/03/ILAC_G8_09_2019.pdf#page=10">ILAC-G8:09/2019 §4</a> · <a href="https://www.iso.org/standard/66912.html">ISO/IEC 17025:2017 §§7.1.3, 7.8.6</a></p>
+<p>The three-outcome model groups conditional results. Document the rule and risk before reporting.</p></details>
+</section></div>
+<div class="controls"><a href="uncertainty.html">Measurement uncertainty</a></div>
+</main><footer class="footer"><div class="wrap footin"><div><b>Metrilite</b> · Explore. Validate. Comply.<div class="home-notice">Independent educational and technical resource. Verify requirements against current official standards.</div><nav aria-label="Site information" style="display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px"><a href="documents-library.html">Documents</a><a href="guides.html">Guides</a><a href="about.html">About Metrilite</a><a href="editorial.html">Editorial standards</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="contact.html">Contact</a></nav></div><div>© 2026 Metrilite · Built for curious minds and quality professionals</div></div></footer><script src="metrilite-core.js?v=570"></script><script src="readings.js?v=360"></script><script src="decision.js?v=700"></script><script src="field-help.js?v=290"></script><script src="workspace.js?v=700"></script><script src="counts.js?v=290"></script><script src="language.js?v=700"></script></body></html>
