@@ -65,7 +65,7 @@ function compareQC(r){
 }
 function detailsQC(r){
  const id=globalThis.MLSector?.id;
- const code=({clinical:r.base?'IQC · I-MR':'IQC · Levey–Jennings',petroleum:'QC · ISO 4259-4',mechanical:'IQC',manufacturing:'SPC',chemical:'IQC',food:'IQC',products:'QC',microbiology:'IQC'})[id]||'IQC';
+ const code=({clinical:r.base?'IQC':'IQC · Levey–Jennings',petroleum:'QC · ISO 4259-4',mechanical:'IQC',manufacturing:'SPC',chemical:'IQC',food:'IQC',products:'QC',microbiology:'IQC'})[id]||'IQC';
  r.profile=code+(r.base?' · I-MR':'');
  r.sector=globalThis.MLSector?.name||'Metrilite';
  r.reference=(id==='clinical'?'ISO 15189:2022':id==='manufacturing'?'ISO 9001:2015':'ISO/IEC 17025:2017')+' · ISO 7870-2:2023';
@@ -179,7 +179,7 @@ for(const type of ["csv","json","svg"])$(type).onclick=()=>{
 $('compare').onclick=()=>{$('patterns').open=true;$('patterns').scrollIntoView({block:'start'})};
 for(const ext of ['xlsx','docx'])$(ext).onclick=async()=>{
  const data=report;if(!data)return;
- try{(await import('./qc-office.js?v=680')).save(data,ext)}catch(e){console.error(e);alert('⚠ '+ext+' · '+e.message)}
+ try{(await import('./qc-office.js?v=690')).save(data,ext)}catch(e){console.error(e);alert('⚠ '+ext+' · '+e.message)}
 };
 if(globalThis.MLSector?.id==='clinical')mode(false);else update();
 })();

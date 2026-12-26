@@ -78,4 +78,4 @@ for(const type of ["csv","json","svg"])$(type).onclick=()=>{
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",json:"application/json",svg:"image/svg+xml"}[type]}));a.download="metrilite-statistics."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 update();
-</script><script src="field-help.js?v=290"></script><script src="workspace.js?v=600"></script><script src="counts.js?v=290"></script><script src="language.js?v=680"></script></body></html>
+</script><script src="field-help.js?v=290"></script><script src="workspace.js?v=600"></script><script src="counts.js?v=290"></script><script src="language.js?v=690"></script></body></html>
