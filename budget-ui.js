@@ -171,7 +171,12 @@
    label(635,y+4,fmt(p.percent)+"%");
   });
  }
- for(const type of ["csv","json","svg"])$(type).onclick=()=>{
+ for(const [key,ext] of [['ux','xlsx'],['uw','docx']])$(key).onclick=async()=>{
+ if(!record)return;
+ const r={...record,test:$('utest').value,id:$('uid').value};
+ try{(await import('./budget-office.js?v=620')).save(r,ext)}catch(e){console.error(e);alert('⚠ '+e.message)}
+ };
+ for(const type of ["csv" ,"json","svg"])$(type).onclick=()=>{
   if(!record)return;
   const r=record;
   const rows=[["Example data",String(r.example)],["Model",mode],["Guidance field",r.field],["Reference",r.reference],["Unit",r.unit],["Coverage factor",r.k],["Combined u",r.uc],["Expanded U",r.expanded],[r.method==="lab"?"Reproducibility RSD":"Within-lab u",r.rw],["u(bias)",r.uBias],[],["Input",titles[r.method]],...r.lines,[],["Source","u","Sensitivity","Absolute contribution","Variance share (%)"],...r.parts.map(p=>Object.values(p))];
@@ -222,7 +227,7 @@
  importItems(items)
  }catch(e){status("Import failed. "+e.message)}finally{$("file").value=""}
  };
- function clear(){
+ function clear(){$('utest').value=$('uid').value='';
  sample=null;fromExample=false;
  for(const k of Object.keys(choices)){choose(k,"manual");set(k+"Data","")}set("crmValue","");set("knownBias","");
  $("decomp").textContent=$("labcalc").textContent=$("tableIssue").textContent="";
@@ -302,7 +307,7 @@
  $("example").onclick=()=>loadExample(mode);
  $("demoLoad").onclick=()=>loadExample($("demoModel").value);
  $("work").addEventListener("input",e=>{
- if(["file","demoModel"].includes(e.target.id))return;
+ if(["file","demoModel","uid","utest"].includes(e.target.id))return;
  if(sample){sample=null;status("Edited example. Clear all before entering a real study or verify every input and review the assumptions.")}
  update()
  });

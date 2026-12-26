@@ -14,6 +14,7 @@ if(!Object.hasOwn(profiles,id))return;
 const [name,extra,cats,fields,qc,audits]=profiles[id],units=cats.split(' ');
 const page=location.pathname.split('/').pop().replace(/\.html$/,'');
 const pages=new Set(('tools workspace documents-library guides uncertainty-guide privacy editorial contact metrilite-unit-converter statistics uncertainty type-a quality proficiency equipment volume-calibration dashboard '+extra).split(' '));
+if(!['mechanical','microbiology'].includes(id))pages.add('suitability');
 if(units.includes('concentration'))pages.add('concentration-guide');
 const key=u=>u.split(/[?#]/)[0].replace(/\.html$/,'');
 const allows=u=>pages.has(key(u));
