@@ -102,7 +102,7 @@ function update(){
  for(const p of r.points.filter(p=>p.flag!=="Inside").slice(0,4))row("Run "+p.run+" · "+p.flag);
  if(r.signals>4)row("See individual runs for the full list.");
  $("qcRows").innerHTML=r.points.map(p=>"<tr><td>"+p.run+"</td><td>"+(p.date||"—")+"</td><td>"+p.value+"</td><td title=\""+p.z+"\">"+fmt(p.z)+"</td><td>"+p.status+"</td></tr>").join("");
- draw(r);report=r;$("qcResults").hidden=false;
+ draw(r);report=r;advanced77(r);$("qcResults").hidden=false;
  }catch(e){
   panel.textContent=e.message;
   try{
@@ -121,7 +121,7 @@ function mode(b){
  update()
 }
 $("past").onclick=()=>mode(true);$("fixed").onclick=()=>mode(false);
-function reset(){runDates=null;$('pql').value='';
+function reset(){advanced77(null);runDates=null;$('pql').value='';
  for(const key of ["baseline","monitoring","qcMean","qcSD","unit","testType","testMethod"])$(key).value="";
  $("skip").checked=false;$("decimal").value="dot";$("importNote").textContent="Use historical readings in time order.";
 }
@@ -159,7 +159,7 @@ for(const id of ["baseline","monitoring"])$(id).onpaste=e=>{const t=e.clipboardD
  }catch{ /* update displays the original input error */ }
  }
  update()}};
-document.querySelector("main").addEventListener("input",e=>{if(["monitoring","skip","decimal"].includes(e.target.id))runDates=null;if(e.target.id!=="qcFile")update()});
+document.querySelector("main").addEventListener("input",e=>{if(e.target.closest("#adv77"))return;if(["monitoring","skip","decimal"].includes(e.target.id))runDates=null;if(e.target.id!=="qcFile")update()});
 $("import").onclick=()=>$("qcFile").click();
 $("qcFile").onchange=async()=>{
  try{
