@@ -6,6 +6,11 @@
  function reset(){token='';send.disabled=true;if(widget!==null)window.turnstile.reset(widget)}
  function clear(){el('topic').selectedIndex=0;for(const k of fields.slice(1))el(k).value='';status('');reset()}
  el('clear').onclick=clear;
+ el('mail').onclick=()=>{
+  const subject='Metrilite | '+el('topic').value;
+  const body=[el('page').value.trim(),el('text').value.trim()].filter(Boolean).join('\r\n\r\n').replace(/\r?\n/g,'\r\n');
+  location.href='mailto:info@metrilite.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ };
  el('draft').onclick=()=>{
   const body=el('text').value.trim();
   if(!body)return status('Write a message first.');
