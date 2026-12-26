@@ -25,7 +25,7 @@ function draw(r){
  const x=i=>n===1?580:224+710*(i-1)/(n-1),y=v=>422-284*((v-lo)/(hi-lo));
  const label=(x,y,t,size=15,color="#334264",anchor="start")=>shape("text",{x,y,"font-size":size,"font-family":"system-ui","text-anchor":anchor,fill:color},t);
  shape("rect",{width:1000,height:530,rx:18,fill:"#f5f8ff"});
- label(24,30,"METRILITE    /    INDIVIDUALS CHART",14,"#365db7");
+ label(24,30,"METRILITE    /    CONTROL CHARTS    /    "+r.profile,14,"#365db7");
  label(974,30,r.rules==="weco"?"3 SD + WECO":"3 SD",14,"#365db7","end");
  label(24,60,"Test · "+(r.test||"Unspecified"),20);
  label(24,86,"Method · "+(r.method||"Unspecified"),16);
@@ -51,15 +51,49 @@ function draw(r){
  label(24,497,"Amber · warning only (±2 SD)       Red diamond · investigate       Control limits · ±3 SD",15);
  label(24,518,"Equal spacing by run order. Apply your approved release procedure.",13);
 }
+function compareQC(r){
+ const a=r.points.map(p=>p.value),m=r.center,s=r.sd;
+ const side=(w,n,d)=>[1,-1].some(k=>w.filter(x=>k*(x-(m+k*d*s))>0).length>=n);
+ return [1,3,5,8,6,14].map((n,i)=>{
+ const hits=[];
+ for(let j=n;j<=a.length;j++){
+ const w=a.slice(j-n,j),d=w.slice(1).map((x,k)=>Math.sign(x-w[k]));
+ if([()=>side(w,1,3),()=>side(w,2,2),()=>side(w,4,1),()=>side(w,8,0),()=>d[0]&&d.every(x=>x===d[0]),()=>d[0]&&d.every((x,k)=>!k||x===-d[k-1])][i]())hits.push(n===1?String(j):(j-n+1)+'–'+j)
+ }
+ return {hits,n}
+ })
+}
+function detailsQC(r){
+ const id=globalThis.MLSector?.id;
+ const code=({clinical:r.base?'IQC · I-MR':'IQC · Levey–Jennings',petroleum:'QC · ISO 4259-4',mechanical:'IQC',manufacturing:'SPC',chemical:'IQC',food:'IQC',products:'QC',microbiology:'IQC'})[id]||'IQC';
+ r.profile=code+(r.base?' · I-MR':'');
+ r.sector=globalThis.MLSector?.name||'Metrilite';
+ r.reference=(id==='clinical'?'ISO 15189:2022':id==='manufacturing'?'ISO 9001:2015':'ISO/IEC 17025:2017')+' · ISO 7870-2:2023';
+ r.pql=$('pql').valueAsNumber;
+ if($('pql').validity.badInput||r.pql<0)throw Error('PQL ≥ 0');
+ if(!Number.isFinite(r.pql))r.pql=null;
+ r.matches=compareQC(r);
+ $('patterns').open=false;
+ document.querySelectorAll('#patterns figure').forEach((f,i)=>{
+ const {hits,n}=r.matches[i];
+ let out=f.querySelector('output')||document.createElement('output');
+ out.style.cssText='display:block;padding:8px;max-height:100px;overflow:auto;border-radius:8px;background:'+(hits.length?'#ffe6b9;color:#703d00':'#edf3ff;color:#224470');
+ out.replaceChildren();let label=document.createElement('strong');label.textContent=r.points.length<n?'More readings needed':hits.length?'Matching runs':'No match';out.append(label,document.createTextNode(' · '+(r.points.length<n?r.points.length+'/'+n:hits.join(', ')||'0')));f.append(out)
+ })
+}
+
 function update(){
  const panel=$("summary");report=null;$("qcResults").hidden=true;
  try{
  const dated=datedRuns($("monitoring").value,$("skip").checked,$("decimal").value==="comma");
  const r=qcStudy(historyMode?parse("baseline"):null,dated?.values??parse("monitoring"),$("qcMean").valueAsNumber,$("qcSD").valueAsNumber,$("rules").value);
  annotateQC(r,dated?.dates??runDates,$("testType").value.trim(),$("testMethod").value.trim(),$("unit").value.trim());
+ detailsQC(r);
  $("readingHeader").textContent="Reading"+(r.unit?" · "+r.unit:"");
  panel.replaceChildren();
  const row=(text,cls="")=>{const a=document.createElement("div");a.textContent=text;a.className=cls;panel.append(a);return a};
+ row(r.profile+" · "+(globalThis.mlText?.(r.sector)||r.sector),"result-label");
+ row("PQL · "+(r.pql===null?"—":r.pql+" "+r.unit));
  row("Runs to investigate","result-label");row(r.signals+" of "+r.points.length,"result-value");
  for(const [label,value] of [["UCL",r.upper],["UWL",r.uwl],["Mean",r.center],["LWL",r.lwl],["LCL",r.lower],["SD",r.sd]])row(label+" · "+fmt(value)+" "+r.unit).title=String(value);
  row("Warnings only · "+r.warnings);
@@ -87,7 +121,7 @@ function mode(b){
  update()
 }
 $("past").onclick=()=>mode(true);$("fixed").onclick=()=>mode(false);
-function reset(){runDates=null;
+function reset(){runDates=null;$('pql').value='';
  for(const key of ["baseline","monitoring","qcMean","qcSD","unit","testType","testMethod"])$(key).value="";
  $("skip").checked=false;$("decimal").value="dot";$("importNote").textContent="Use historical readings in time order.";
 }
@@ -142,5 +176,10 @@ for(const type of ["csv","json","svg"])$(type).onclick=()=>{
  const data=type==="csv"?csv:type==="json"?JSON.stringify(r,null,2):$("plot").outerHTML;
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:{csv:"text/csv",json:"application/json",svg:"image/svg+xml"}[type]}));a.download="metrilite-qc."+type;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-update();
+$('compare').onclick=()=>{$('patterns').open=true;$('patterns').scrollIntoView({block:'start'})};
+for(const ext of ['xlsx','docx'])$(ext).onclick=async()=>{
+ const data=report;if(!data)return;
+ try{(await import('./qc-office.js?v=610')).save(data,ext)}catch(e){console.error(e);alert('⚠ '+ext+' · '+e.message)}
+};
+if(globalThis.MLSector?.id==='clinical')mode(false);else update();
 })();
