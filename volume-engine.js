@@ -26,9 +26,9 @@ const positive=n=>Number.isFinite(n)&&n>0;
 const close=(a,b)=>Math.abs(a-b)<=1e-10*Math.max(Math.abs(a),Math.abs(b));
 function factors(c){
  const {tw:t,ta:a,h,p,ref,gamma}=c;
- if(!(t>=0&&t<=40&&a>=15&&a<=27&&p>=600&&p<=1100&&h>=20&&h<=80&&[20,27].includes(ref)&&gamma>=0&&gamma<=1000))throw Error('Check the conditions');
+ if(!(t>=0&&t<=40&&a>=15&&a<=27&&p>=60&&p<=110&&h>=20&&h<=80&&[20,27].includes(ref)&&gamma>=0&&gamma<=1000))throw Error('Check the conditions');
  const water=999.974950*(1-(t-3.983035)**2*(t+301.797)/(522528.9*(t+69.34881)))+(-4.612+.106*t)*.001;
- const air=(.34848*p-.009*h*Math.exp(.061*a))/(a+273.15);
+ const air=(3.4848*p-.009*h*Math.exp(.061*a))/(a+273.15);
  const z=1000*(1-air/8000)/(water-air),thermal=1-gamma*1e-6*(t-ref);
  return {water,air,z,thermal}
 }
